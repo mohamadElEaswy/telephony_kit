@@ -23,6 +23,31 @@ public final class SmsNotifications {
   private static final String KEY_ENABLED = "notifications";
   private static final int MMS_ID = 0x7e20;
 
+  // Labels, replaceable with setLabels for other languages.
+  private static String labelCopyCode = "Copy code";
+  private static String labelCodeCopied = "Code copied";
+
+  /**
+   * Replaces the labels of the "Copy code" button and of the message shown
+   * after copying, for example with translations. Not saved.
+   */
+  public static void setLabels(String copyCode, String codeCopied) {
+    if (copyCode != null && !copyCode.isEmpty()) labelCopyCode = copyCode;
+    if (codeCopied != null && !codeCopied.isEmpty()) labelCodeCopied = codeCopied;
+  }
+
+  static String codeCopiedLabel() {
+    return labelCodeCopied;
+  }
+
+  /**
+   * The one-time code (OTP) in a message, digits only, or an empty string.
+   * New message notifications offer a "Copy code" button when there is one.
+   */
+  public static String findOneTimeCode(String body) {
+    return OneTimeCodes.find(body);
+  }
+
   private static SharedPreferences prefs(Context context) {
     return context.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE);
   }
@@ -68,15 +93,17 @@ public final class SmsNotifications {
 
   static void show(Context context, String address, String body) {
     String name = MissedCallNotifications.callerName(context, address);
-    post(context, idFor(address), name.isEmpty() ? address : name, body, address);
+    post(context, idFor(address), name.isEmpty() ? address : name, body, address,
+        OneTimeCodes.find(body));
   }
 
   static void showMms(Context context) {
-    post(context, MMS_ID, "Multimedia message", "Open your messages app to view it.", "");
+    post(context, MMS_ID, "Multimedia message", "Open your messages app to view it.", "", "");
   }
 
   @SuppressWarnings("deprecation")
-  private static void post(Context context, int id, String title, String text, String address) {
+  private static void post(
+      Context context, int id, String title, String text, String address, String code) {
     if (!isEnabled(context)) return;
     NotificationManager nm = context.getSystemService(NotificationManager.class);
     if (nm == null) return;
@@ -88,19 +115,37 @@ public final class SmsNotifications {
         Build.VERSION.SDK_INT >= 26
             ? new Notification.Builder(context, CHANNEL)
             : new Notification.Builder(context).setPriority(Notification.PRIORITY_HIGH);
-    b.setSmallIcon(android.R.drawable.stat_notify_chat)
+    b.setSmallIcon(
+            code.isEmpty() ? R.drawable.telephony_kit_ic_message : R.drawable.telephony_kit_ic_message_code)
         .setContentTitle(title)
         .setContentText(text)
         .setStyle(new Notification.BigTextStyle().bigText(text))
         .setCategory(Notification.CATEGORY_MESSAGE)
         .setAutoCancel(true)
         .setContentIntent(openIntent(context, id, address));
+    if (!code.isEmpty()) {
+      b.addAction(
+          new Notification.Action.Builder(
+                  R.drawable.telephony_kit_ic_copy,
+                  labelCopyCode + " " + code,
+                  copyIntent(context, id, code))
+              .build());
+    }
     if (Build.VERSION.SDK_INT < 26) b.setDefaults(Notification.DEFAULT_ALL);
     try {
       nm.notify(id, b.build());
     } catch (RuntimeException ignored) {
       // POST_NOTIFICATIONS not granted.
     }
+  }
+
+  /** Copies {@code code} through {@link CallActionReceiver}, without opening the app. */
+  private static PendingIntent copyIntent(Context context, int id, String code) {
+    Intent intent = new Intent(context, CallActionReceiver.class);
+    intent.setAction(CallActionReceiver.ACTION_COPY_CODE);
+    intent.putExtra(CallActionReceiver.EXTRA_CODE, code);
+    return PendingIntent.getBroadcast(
+        context, id, intent, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
   }
 
   private static PendingIntent openIntent(Context context, int id, String address) {

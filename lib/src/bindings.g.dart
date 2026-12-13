@@ -6475,9 +6475,11 @@ final class $TimeZone$Type$ extends jni$_.JType<TimeZone> {
 /// from: `dev.telephonykit.telephony_kit.CallBubble`
 ///
 /// A small floating button shown over other apps while a call is live and the
-///app is in the background. Tapping it opens a panel with mute, speaker and
+///app is in the background. Tapping it opens a panel with the in-call
+///actions: mute, speaker, Bluetooth, hold or resume, swap, a DTMF keypad,
 ///hang up (answer and decline while ringing) and a button back to the call
-///screen. It can be dragged and snaps to the nearest screen edge.
+///screen. Tapping outside the panel closes it. It can be dragged and snaps
+///to the nearest screen edge.
 ///
 ///Needs the "display over other apps" permission ({@code
 ///SYSTEM_ALERT_WINDOW}, declared by the app and granted by the user in
@@ -6637,7 +6639,7 @@ extension type CallBubble._(jni$_.JObject _$this) implements jni$_.JObject {
 
   /// from: `static public void setLabels(java.lang.String answer, java.lang.String decline, java.lang.String mute, java.lang.String unmute, java.lang.String speaker, java.lang.String end, java.lang.String open)`
   ///
-  /// Replaces the button labels, for example with translations.
+  /// Replaces the main button labels, for example with translations.
   static void setLabels(
     jni$_.JString? answer,
     jni$_.JString? decline,
@@ -6665,6 +6667,49 @@ extension type CallBubble._(jni$_.JObject _$this) implements jni$_.JObject {
       _$speaker.pointer,
       _$end.pointer,
       _$open.pointer,
+    ).check();
+  }
+
+  static final _id_setLabel = _class.staticMethodId(
+    r'setLabel',
+    r'(Ljava/lang/String;Ljava/lang/String;)V',
+  );
+
+  static final _setLabel =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (jni$_.Pointer<jni$_.Void>, jni$_.Pointer<jni$_.Void>)
+                >,
+              )
+            >
+          >('globalEnv_CallStaticVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public void setLabel(java.lang.String key, java.lang.String value)`
+  ///
+  /// Replaces one label. Keys: answer, decline, mute, unmute, speaker, end,
+  ///open, hold, resume, bluetooth, swap, keypad, endAndAnswer, incoming,
+  ///onHold, calling. Unknown keys are ignored.
+  static void setLabel(jni$_.JString? key, jni$_.JString? value) {
+    final _$$classRef = _class.reference;
+    final _$key = key?.reference ?? jni$_.jNullReference;
+    final _$value = value?.reference ?? jni$_.jNullReference;
+    _setLabel(
+      _$$classRef.pointer,
+      _id_setLabel.pointer,
+      _$key.pointer,
+      _$value.pointer,
     ).check();
   }
 
@@ -13034,6 +13079,86 @@ extension type SmsNotifications._(jni$_.JObject _$this)
 
   /// The type which includes information such as the signature of this class.
   static const jni$_.JType<SmsNotifications> type = $SmsNotifications$Type$();
+  static final _id_setLabels = _class.staticMethodId(
+    r'setLabels',
+    r'(Ljava/lang/String;Ljava/lang/String;)V',
+  );
+
+  static final _setLabels =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (jni$_.Pointer<jni$_.Void>, jni$_.Pointer<jni$_.Void>)
+                >,
+              )
+            >
+          >('globalEnv_CallStaticVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public void setLabels(java.lang.String copyCode, java.lang.String codeCopied)`
+  ///
+  /// Replaces the labels of the "Copy code" button and of the message shown
+  ///after copying, for example with translations. Not saved.
+  static void setLabels(jni$_.JString? copyCode, jni$_.JString? codeCopied) {
+    final _$$classRef = _class.reference;
+    final _$copyCode = copyCode?.reference ?? jni$_.jNullReference;
+    final _$codeCopied = codeCopied?.reference ?? jni$_.jNullReference;
+    _setLabels(
+      _$$classRef.pointer,
+      _id_setLabels.pointer,
+      _$copyCode.pointer,
+      _$codeCopied.pointer,
+    ).check();
+  }
+
+  static final _id_findOneTimeCode = _class.staticMethodId(
+    r'findOneTimeCode',
+    r'(Ljava/lang/String;)Ljava/lang/String;',
+  );
+
+  static final _findOneTimeCode =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallStaticObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public java.lang.String findOneTimeCode(java.lang.String body)`
+  /// The returned object must be released after use, by calling the [release] method.
+  ///
+  /// The one-time code (OTP) in a message, digits only, or an empty string.
+  ///New message notifications offer a "Copy code" button when there is one.
+  static jni$_.JString? findOneTimeCode(jni$_.JString? body) {
+    final _$$classRef = _class.reference;
+    final _$body = body?.reference ?? jni$_.jNullReference;
+    return _findOneTimeCode(
+      _$$classRef.pointer,
+      _id_findOneTimeCode.pointer,
+      _$body.pointer,
+    ).object<jni$_.JString?>();
+  }
+
   static final _id_isEnabled = _class.staticMethodId(
     r'isEnabled',
     r'(Landroid/content/Context;)Z',

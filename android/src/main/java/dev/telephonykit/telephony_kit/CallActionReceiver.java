@@ -1,26 +1,37 @@
 package dev.telephonykit.telephony_kit;
 
 import android.content.BroadcastReceiver;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.net.Uri;
+import android.os.Build;
+import android.os.PersistableBundle;
 import android.telecom.TelecomManager;
+import android.widget.Toast;
 
-/** Handles the buttons on call and missed call notifications. */
+/** Handles the buttons on call, missed call and new message notifications. */
 public class CallActionReceiver extends BroadcastReceiver {
   static final String ACTION_ANSWER = "dev.telephonykit.telephony_kit.ANSWER";
   static final String ACTION_DECLINE = "dev.telephonykit.telephony_kit.DECLINE";
   static final String ACTION_HANG_UP = "dev.telephonykit.telephony_kit.HANG_UP";
   static final String ACTION_CALL_BACK = "dev.telephonykit.telephony_kit.CALL_BACK";
   static final String EXTRA_CALL_ID = "callId";
+  static final String ACTION_COPY_CODE = "dev.telephonykit.telephony_kit.COPY_CODE";
   static final String EXTRA_NUMBER = "number";
+  static final String EXTRA_CODE = "code";
 
   @Override
   public void onReceive(Context context, Intent intent) {
     String action = intent.getAction();
     if (ACTION_CALL_BACK.equals(action)) {
       callBack(context, intent.getStringExtra(EXTRA_NUMBER));
+      return;
+    }
+    if (ACTION_COPY_CODE.equals(action)) {
+      copyCode(context, intent.getStringExtra(EXTRA_CODE));
       return;
     }
     String id = intent.getStringExtra(EXTRA_CALL_ID);
@@ -38,6 +49,31 @@ public class CallActionReceiver extends BroadcastReceiver {
         break;
       default:
         break;
+    }
+  }
+
+  /**
+   * Puts a one-time code on the clipboard, marked sensitive so Android 13+
+   * hides it in the clipboard preview. Android 13+ confirms the copy itself;
+   * older versions get a toast.
+   */
+  private static void copyCode(Context context, String code) {
+    if (code == null || code.isEmpty()) return;
+    ClipboardManager clipboard = context.getSystemService(ClipboardManager.class);
+    if (clipboard == null) return;
+    ClipData clip = ClipData.newPlainText("Code", code);
+    PersistableBundle extras = new PersistableBundle();
+    // ClipDescription.EXTRA_IS_SENSITIVE (Android 13); ignored before.
+    extras.putBoolean("android.content.extra.IS_SENSITIVE", true);
+    clip.getDescription().setExtras(extras);
+    try {
+      clipboard.setPrimaryClip(clip);
+    } catch (RuntimeException ignored) {
+      return;
+    }
+    if (Build.VERSION.SDK_INT < 33) {
+      Toast.makeText(context, SmsNotifications.codeCopiedLabel() + ": " + code, Toast.LENGTH_SHORT)
+          .show();
     }
   }
 

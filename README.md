@@ -385,10 +385,14 @@ To show the call over the lock screen, give your activity
 
 When the user leaves your app during a call (home button, another app), a
 small round bubble can float over other apps. Tapping it opens a panel with
-**Mute**, **Speaker**, **End** and **Open** (back to your call screen);
-while a call rings it shows **Answer** and **Decline**. The bubble can be
-dragged, snaps to the nearest edge, remembers its place, and hides when your
-app comes back or the call ends.
+the in-call actions: **Mute**, **Speaker**, **Bluetooth** (when a headset
+is connected; tap again for the next device), **Hold**/**Resume**, **Swap**
+(with a second call), a DTMF **Keypad**, **End** and **Open** (back to your
+call screen). While a call rings it shows **Answer**, **Decline** and, with
+another call live, **End & answer**. Tapping outside closes the panel, which
+opens towards the larger free part of the screen. The bubble can be dragged,
+snaps to the nearest edge, remembers its place, and hides when your app
+comes back or the call ends.
 
 It needs the "display over other apps" permission. Declare it:
 
@@ -420,6 +424,23 @@ bubble.labels = const CallBubbleLabels(mute: 'كتم', end: 'إنهاء'); // tr
 not running. Some phones (Xiaomi, Realme/ColorOS, Huawei) add their own
 "floating window" switch; if the bubble does not appear after granting the
 permission, check that one too. Android Go devices do not allow overlays.
+
+### Notification icons
+
+Each notification has its own small icon: incoming call, ongoing call,
+missed call, new message and message with a code. To use your own, add a
+drawable with the same name to your app (`android/app/src/main/res/drawable/`);
+Android takes the app's resource over the package's:
+
+| Notification | Drawable |
+| --- | --- |
+| Incoming call | `telephony_kit_ic_call_incoming` |
+| Ongoing call | `telephony_kit_ic_call_ongoing` |
+| Missed call | `telephony_kit_ic_call_missed` |
+| New message | `telephony_kit_ic_message` |
+| Message with a one-time code | `telephony_kit_ic_message_code` |
+
+Small icons must be white shapes on a transparent background.
 
 ### Choosing the SIM (dual SIM)
 
@@ -974,6 +995,11 @@ While your app holds the role, the package:
 - stores each incoming SMS in the inbox (unread) and shows a notification
   per sender; turn them off with `smsNotificationsEnabled = false` and use
   `incomingSms` to show your own;
+- adds a **Copy code** button to notifications of messages with a one-time
+  code (OTP), which copies the code without opening the app. The same rules
+  are available in Dart as `extractOneTimeCode(body)`, for example for a
+  copy button in your conversation screen. Translate the button with
+  `telephony.smsNotificationLabels = SmsNotificationLabels(copyCode: 'نسخ الرمز')`;
 - stores what `sendSms` sends: in the outbox while sending, then sent or
   failed;
 - sends "respond via message" quick replies when a call is rejected with a

@@ -81,7 +81,7 @@ public final class MissedCallNotifications {
         Build.VERSION.SDK_INT >= 26
             ? new Notification.Builder(context, CHANNEL)
             : new Notification.Builder(context);
-    b.setSmallIcon(android.R.drawable.stat_notify_missed_call)
+    b.setSmallIcon(R.drawable.telephony_kit_ic_call_missed)
         .setContentTitle(title)
         .setContentText(text)
         .setCategory(Notification.CATEGORY_MISSED_CALL)
@@ -96,7 +96,7 @@ public final class MissedCallNotifications {
           PendingIntent.getBroadcast(
               context, 10, callBack, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
       b.addAction(
-          new Notification.Action.Builder(android.R.drawable.sym_action_call, "Call back", pi)
+          new Notification.Action.Builder(R.drawable.telephony_kit_ic_call, "Call back", pi)
               .build());
     }
     try {

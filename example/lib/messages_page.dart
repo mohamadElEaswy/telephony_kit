@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:telephony_kit/telephony_kit.dart';
 
@@ -315,7 +317,14 @@ class _ConversationPageState extends State<ConversationPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(m.body),
+                        SelectableText(m.body),
+                        if (extractOneTimeCode(m.body) case final code?)
+                          TextButton.icon(
+                            onPressed: () =>
+                                Clipboard.setData(ClipboardData(text: code)),
+                            icon: const Icon(Icons.copy_rounded, size: 16),
+                            label: Text('Copy code $code'),
+                          ),
                         const SizedBox(height: 4),
                         Text(
                           [
