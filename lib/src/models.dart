@@ -1708,6 +1708,15 @@ class CallBubbleLabels {
     this.speaker = 'Speaker',
     this.end = 'End',
     this.open = 'Open',
+    this.hold = 'Hold',
+    this.resume = 'Resume',
+    this.bluetooth = 'Bluetooth',
+    this.swap = 'Swap',
+    this.keypad = 'Keypad',
+    this.endAndAnswer = 'End & answer',
+    this.incoming = 'Incoming call',
+    this.onHold = 'On hold',
+    this.calling = 'Calling…',
   });
 
   final String answer;
@@ -1719,6 +1728,44 @@ class CallBubbleLabels {
 
   /// Back to the app's call screen.
   final String open;
+
+  final String hold;
+  final String resume;
+
+  /// Shown when Bluetooth is available but not in use; the device name is
+  /// shown while it is.
+  final String bluetooth;
+
+  /// Switches to the held call.
+  final String swap;
+
+  /// Opens the DTMF keypad.
+  final String keypad;
+
+  /// Ends the current call and answers the waiting one.
+  final String endAndAnswer;
+
+  /// Status lines under the caller's name.
+  final String incoming;
+  final String onHold;
+  final String calling;
+}
+
+/// Labels of new message notifications. Set them with
+/// `TelephonyKit.smsNotificationLabels` to translate them.
+class SmsNotificationLabels {
+  const SmsNotificationLabels({
+    this.copyCode = 'Copy code',
+    this.codeCopied = 'Code copied',
+  });
+
+  /// The button on a message with a one-time code. The code follows it, as
+  /// in "Copy code 123456".
+  final String copyCode;
+
+  /// Shown after copying, on Android 12 and older (Android 13+ shows its own
+  /// confirmation).
+  final String codeCopied;
 }
 
 /// The country of an international phone number. See

@@ -2033,6 +2033,16 @@ class TelephonyKit {
     () => android.SmsNotifications.cancel(_context, address.toJString()),
   );
 
+  /// Replaces the labels of new message notifications, for example with
+  /// translations. Not saved: set them each time the app starts.
+  set smsNotificationLabels(SmsNotificationLabels value) => _guard(
+    'Setting SMS notification labels',
+    () => android.SmsNotifications.setLabels(
+      value.copyCode.toJString(),
+      value.codeCopied.toJString(),
+    ),
+  );
+
   /// Removes every new message notification.
   void clearSmsNotifications() => _guard(
     'Clearing SMS notifications',
@@ -3294,8 +3304,10 @@ class PhoneCall {
 ///
 /// When [enabled], a small round button appears over other apps while a call
 /// is live and no screen of this app is visible. Tapping it opens a panel
-/// with mute, speaker and hang up (answer and decline while ringing) and an
-/// Open button back to the call screen. The user can drag it; it snaps to
+/// with the in-call actions: mute, speaker, Bluetooth (when connected), hold
+/// or resume, swap (with a second call), a DTMF keypad, hang up (answer,
+/// decline and end & answer while ringing) and an Open button back to the
+/// call screen. Tapping outside closes the panel. The user can drag it; it snaps to
 /// the nearest screen edge and remembers its place. It hides when the app
 /// comes back or the call ends.
 ///
@@ -3350,15 +3362,31 @@ class CallBubbleSettings {
 
   /// Replaces the button labels, for example with translations. Not saved:
   /// set them each time the app starts.
-  set labels(CallBubbleLabels value) => android.CallBubble.setLabels(
-    value.answer.toJString(),
-    value.decline.toJString(),
-    value.mute.toJString(),
-    value.unmute.toJString(),
-    value.speaker.toJString(),
-    value.end.toJString(),
-    value.open.toJString(),
-  );
+  set labels(CallBubbleLabels value) {
+    android.CallBubble.setLabels(
+      value.answer.toJString(),
+      value.decline.toJString(),
+      value.mute.toJString(),
+      value.unmute.toJString(),
+      value.speaker.toJString(),
+      value.end.toJString(),
+      value.open.toJString(),
+    );
+    final more = {
+      'hold': value.hold,
+      'resume': value.resume,
+      'bluetooth': value.bluetooth,
+      'swap': value.swap,
+      'keypad': value.keypad,
+      'endAndAnswer': value.endAndAnswer,
+      'incoming': value.incoming,
+      'onHold': value.onHold,
+      'calling': value.calling,
+    };
+    for (final e in more.entries) {
+      android.CallBubble.setLabel(e.key.toJString(), e.value.toJString());
+    }
+  }
 }
 
 /// Rules used by the call screening service. Read and change them through

@@ -87,7 +87,7 @@ final class CallNotifications {
 
     Notification.Builder b =
         builder(context, CHANNEL_INCOMING)
-            .setSmallIcon(android.R.drawable.sym_call_incoming)
+            .setSmallIcon(R.drawable.telephony_kit_ic_call_incoming)
             .setContentTitle(caller)
             .setContentText(waiting ? "Call waiting: answering holds the current call" : "Incoming call")
             .setCategory(Notification.CATEGORY_CALL)
@@ -99,15 +99,15 @@ final class CallNotifications {
       b.setStyle(Notification.CallStyle.forIncomingCall(person, decline, answer));
     } else {
       b.setPriority(Notification.PRIORITY_MAX);
-      b.addAction(new Notification.Action.Builder(android.R.drawable.sym_call_missed, "Decline", decline).build());
-      b.addAction(new Notification.Action.Builder(android.R.drawable.sym_action_call, "Answer", answer).build());
+      b.addAction(new Notification.Action.Builder(R.drawable.telephony_kit_ic_call_end, "Decline", decline).build());
+      b.addAction(new Notification.Action.Builder(R.drawable.telephony_kit_ic_call, "Answer", answer).build());
     }
     if (waiting) {
       PendingIntent endAndAnswer =
           callScreenIntent(context, CallActionActivity.ACTION_END_AND_ANSWER, callId, 6);
       b.addAction(
           new Notification.Action.Builder(
-                  android.R.drawable.sym_action_call, "End & answer", endAndAnswer)
+                  R.drawable.telephony_kit_ic_call, "End & answer", endAndAnswer)
               .build());
     }
     notify(nm, b.build());
@@ -121,7 +121,7 @@ final class CallNotifications {
     PendingIntent hangUp = actionIntent(context, CallActionReceiver.ACTION_HANG_UP, callId, 3);
     Notification.Builder b =
         builder(context, CHANNEL_ONGOING)
-            .setSmallIcon(android.R.drawable.sym_action_call)
+            .setSmallIcon(R.drawable.telephony_kit_ic_call_ongoing)
             .setContentTitle(caller)
             .setContentText(status)
             .setCategory(Notification.CATEGORY_CALL)
@@ -130,7 +130,7 @@ final class CallNotifications {
             .setContentIntent(
                 callScreenIntent(context, CallActionActivity.ACTION_SHOW_CALL, callId, 5))
             .addAction(
-                new Notification.Action.Builder(android.R.drawable.sym_call_missed, "Hang up", hangUp)
+                new Notification.Action.Builder(R.drawable.telephony_kit_ic_call_end, "Hang up", hangUp)
                     .build());
     if (connectedAt > 0) {
       b.setWhen(connectedAt).setShowWhen(true).setUsesChronometer(true);

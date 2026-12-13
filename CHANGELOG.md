@@ -1,3 +1,31 @@
+## 0.13.0
+
+Call bubble
+* The panel has every in-call action: Mute, Speaker, Bluetooth (cycles
+  through connected devices, then back to the earpiece), Hold/Resume, Swap,
+  a DTMF Keypad, End and Open; while ringing Answer, Decline and End &
+  answer.
+* Fixed: the panel could open off screen (bubble on the right edge or in
+  the lower half), so its buttons could not be reached. It now opens
+  towards the larger free part of the screen and stays inside it.
+* Tapping outside the panel closes it.
+* `CallBubbleLabels` has labels for the new buttons and status lines;
+  `CallBubble.setLabel(key, value)` in Java.
+
+Notifications
+* Each notification has its own icon (incoming, ongoing and missed call,
+  message, message with a code), shipped as drawables an app can replace.
+  The system icons used before showed as plain squares on many phones.
+* New message notifications of messages with a one-time code get a
+  "Copy code 123456" button that copies the code (marked sensitive on
+  Android 13+) without opening the app. Translate it with
+  `smsNotificationLabels` (`SmsNotificationLabels`).
+* `extractOneTimeCode(body)` and `asciiDigits(text)`: the same OTP rules in
+  Dart (English and Arabic keywords, Arabic-Indic digits, `123-456`).
+
+Example
+* Conversation bubbles are selectable and offer "Copy code".
+
 ## 0.12.0
 
 Call waiting (a call ringing while you are on another call)

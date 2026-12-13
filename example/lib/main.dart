@@ -115,9 +115,11 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   }
 
   /// The floating call bubble is switched on in the Device tab. Its
-  /// labels are English by default; pass translations here.
+  /// labels, and those of new message notifications, are English by
+  /// default; pass translations here.
   void _setUpCallBubble() {
     telephony.callBubble.labels = const CallBubbleLabels();
+    telephony.smsNotificationLabels = const SmsNotificationLabels();
   }
 
   /// Opens Messages for an sms: link from another app or a tapped new
