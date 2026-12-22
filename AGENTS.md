@@ -35,6 +35,9 @@ tool/jnigen.dart                  Binding generator config + method allow list.
 android/src/main/java/...         The only Java: services, receivers, helpers.
 example/                          A full dialer app that exercises every API.
 test/                             Unit tests for pure Dart code.
+android/src/test/java/...         Java unit tests (JUnit and Robolectric).
+example/integration_test/         Tests that run on an emulator, also in CI.
+tool/run_emulator_tests.sh        Runs those with permissions and roles granted.
 skills/telephony-kit/             Agent skill for apps that use the package.
 ```
 
@@ -112,15 +115,26 @@ set in `tool/jnigen.dart`.
 ## Checks before you commit
 
 ```sh
-dart format lib test example/lib tool
-flutter analyze                      # root
-(cd example && flutter analyze)
+dart format lib test tool example/lib example/test example/integration_test
+flutter analyze                      # covers the example too
 flutter test
+(cd example && flutter test)
+(cd example/android && ./gradlew :telephony_kit:testDebugUnitTest)  # Java tests
 flutter pub publish --dry-run        # must report 0 warnings
 ```
 
+`gradlew` is created by the first `flutter build apk` in `example/`.
+
 All must pass. Commit generated `lib/src/bindings.g.dart` together with the
 Java or config change that produced it.
+
+## Releasing
+
+1. Merge the pull request that sets `version` in `pubspec.yaml`.
+2. Push the matching tag: `git tag v0.14.0 && git push origin v0.14.0`.
+
+The tag starts `.github/workflows/publish.yaml`, which publishes to pub.dev.
+Do not also run `flutter pub publish` by hand.
 
 ## Testing on a device or emulator
 

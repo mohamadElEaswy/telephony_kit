@@ -37,5 +37,15 @@ android {
         minSdk = 24
     }
 
+    testOptions {
+        // Robolectric needs the package's drawables.
+        unitTests.isIncludeAndroidResources = true
+    }
 }
 
+// Java unit tests. Run them from example/android:
+//   ./gradlew :telephony_kit:testDebugUnitTest
+dependencies {
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.robolectric:robolectric:4.18.1")
+}
