@@ -3472,6 +3472,41 @@ extension ContentResolver$$Methods on ContentResolver {
     ).object<Uri?>();
   }
 
+  static final _id_openInputStream = ContentResolver._class.instanceMethodId(
+    r'openInputStream',
+    r'(Landroid/net/Uri;)Ljava/io/InputStream;',
+  );
+
+  static final _openInputStream =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public final java.io.InputStream openInputStream(android.net.Uri uri)`
+  /// The returned object must be released after use, by calling the [release] method.
+  InputStream? openInputStream(Uri? uri) {
+    final _$$selfRef = reference;
+    final _$uri = uri?.reference ?? jni$_.jNullReference;
+    return _openInputStream(
+      _$$selfRef.pointer,
+      _id_openInputStream.pointer,
+      _$uri.pointer,
+    ).object<InputStream?>();
+  }
+
   static final _id_query = ContentResolver._class.instanceMethodId(
     r'query',
     r'(Landroid/net/Uri;[Ljava/lang/String;Landroid/os/Bundle;Landroid/os/CancellationSignal;)Landroid/database/Cursor;',
@@ -6094,6 +6129,2043 @@ final class $Ringtone$Type$ extends jni$_.JType<Ringtone> {
   String get signature => r'Landroid/media/Ringtone;';
 }
 
+/// from: `android.media.ExifInterface`
+extension type ExifInterface._(jni$_.JObject _$this) implements jni$_.JObject {
+  static final _class = jni$_.JClass.forName(r'android/media/ExifInterface');
+
+  /// The type which includes information such as the signature of this class.
+  static const jni$_.JType<ExifInterface> type = $ExifInterface$Type$();
+  static final _id_new$ = _class.constructorId(r'(Ljava/io/File;)V');
+
+  static final _new$ =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_NewObject')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public void <init>(java.io.File file)`
+  /// The returned object must be released after use, by calling the [release] method.
+  factory ExifInterface(File? file) {
+    final _$$classRef = _class.reference;
+    final _$file = file?.reference ?? jni$_.jNullReference;
+    return _new$(
+      _$$classRef.pointer,
+      _id_new$.pointer,
+      _$file.pointer,
+    ).object<ExifInterface>();
+  }
+
+  static final _id_new$1 = _class.constructorId(r'(Ljava/io/FileDescriptor;)V');
+
+  static final _new$1 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_NewObject')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public void <init>(java.io.FileDescriptor fileDescriptor)`
+  /// The returned object must be released after use, by calling the [release] method.
+  factory ExifInterface.new$1(FileDescriptor? fileDescriptor) {
+    final _$$classRef = _class.reference;
+    final _$fileDescriptor = fileDescriptor?.reference ?? jni$_.jNullReference;
+    return _new$1(
+      _$$classRef.pointer,
+      _id_new$1.pointer,
+      _$fileDescriptor.pointer,
+    ).object<ExifInterface>();
+  }
+
+  static final _id_new$2 = _class.constructorId(r'(Ljava/io/InputStream;)V');
+
+  static final _new$2 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_NewObject')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public void <init>(java.io.InputStream inputStream)`
+  /// The returned object must be released after use, by calling the [release] method.
+  factory ExifInterface.new$2(InputStream? inputStream) {
+    final _$$classRef = _class.reference;
+    final _$inputStream = inputStream?.reference ?? jni$_.jNullReference;
+    return _new$2(
+      _$$classRef.pointer,
+      _id_new$2.pointer,
+      _$inputStream.pointer,
+    ).object<ExifInterface>();
+  }
+
+  static final _id_new$3 = _class.constructorId(r'(Ljava/io/InputStream;I)V');
+
+  static final _new$3 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>, jni$_.Int32)>,
+              )
+            >
+          >('globalEnv_NewObject')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public void <init>(java.io.InputStream inputStream, int i)`
+  /// The returned object must be released after use, by calling the [release] method.
+  factory ExifInterface.new$3(InputStream? inputStream, core$_.int i) {
+    final _$$classRef = _class.reference;
+    final _$inputStream = inputStream?.reference ?? jni$_.jNullReference;
+    return _new$3(
+      _$$classRef.pointer,
+      _id_new$3.pointer,
+      _$inputStream.pointer,
+      i,
+    ).object<ExifInterface>();
+  }
+
+  static final _id_new$4 = _class.constructorId(r'(Ljava/lang/String;)V');
+
+  static final _new$4 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_NewObject')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public void <init>(java.lang.String string)`
+  /// The returned object must be released after use, by calling the [release] method.
+  factory ExifInterface.new$4(jni$_.JString? string) {
+    final _$$classRef = _class.reference;
+    final _$string = string?.reference ?? jni$_.jNullReference;
+    return _new$4(
+      _$$classRef.pointer,
+      _id_new$4.pointer,
+      _$string.pointer,
+    ).object<ExifInterface>();
+  }
+}
+
+extension ExifInterface$$Methods on ExifInterface {
+  static final _id_getAttributeInt = ExifInterface._class.instanceMethodId(
+    r'getAttributeInt',
+    r'(Ljava/lang/String;I)I',
+  );
+
+  static final _getAttributeInt =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>, jni$_.Int32)>,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public int getAttributeInt(java.lang.String string, int i)`
+  core$_.int getAttributeInt(jni$_.JString? string, core$_.int i) {
+    final _$$selfRef = reference;
+    final _$string = string?.reference ?? jni$_.jNullReference;
+    return _getAttributeInt(
+      _$$selfRef.pointer,
+      _id_getAttributeInt.pointer,
+      _$string.pointer,
+      i,
+    ).integer;
+  }
+}
+
+final class $ExifInterface$Type$ extends jni$_.JType<ExifInterface> {
+  @jni$_.internal
+  const $ExifInterface$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Landroid/media/ExifInterface;';
+}
+
+/// from: `android.graphics.BitmapFactory$Options`
+extension type BitmapFactory$Options._(jni$_.JObject _$this)
+    implements jni$_.JObject {
+  static final _class = jni$_.JClass.forName(
+    r'android/graphics/BitmapFactory$Options',
+  );
+
+  /// The type which includes information such as the signature of this class.
+  static const jni$_.JType<BitmapFactory$Options> type =
+      $BitmapFactory$Options$Type$();
+  static final _id_new$ = _class.constructorId(r'()V');
+
+  static final _new$ =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_NewObject')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public void <init>()`
+  /// The returned object must be released after use, by calling the [release] method.
+  factory BitmapFactory$Options() {
+    final _$$classRef = _class.reference;
+    return _new$(
+      _$$classRef.pointer,
+      _id_new$.pointer,
+    ).object<BitmapFactory$Options>();
+  }
+}
+
+extension BitmapFactory$Options$$Methods on BitmapFactory$Options {
+  static final _id_inJustDecodeBounds = BitmapFactory$Options._class
+      .instanceFieldId(r'inJustDecodeBounds', r'Z');
+
+  /// from: `public boolean inJustDecodeBounds`
+  core$_.bool get inJustDecodeBounds =>
+      _id_inJustDecodeBounds.getNullable(this, jni$_.jboolean.type)
+          as core$_.bool;
+
+  /// from: `public boolean inJustDecodeBounds`
+  set inJustDecodeBounds(core$_.bool value) =>
+      _id_inJustDecodeBounds.set(this, jni$_.jboolean.type, value);
+
+  static final _id_inSampleSize = BitmapFactory$Options._class.instanceFieldId(
+    r'inSampleSize',
+    r'I',
+  );
+
+  /// from: `public int inSampleSize`
+  core$_.int get inSampleSize =>
+      _id_inSampleSize.getNullable(this, jni$_.jint.type) as core$_.int;
+
+  /// from: `public int inSampleSize`
+  set inSampleSize(core$_.int value) =>
+      _id_inSampleSize.set(this, jni$_.jint.type, value);
+
+  static final _id_outHeight = BitmapFactory$Options._class.instanceFieldId(
+    r'outHeight',
+    r'I',
+  );
+
+  /// from: `public int outHeight`
+  core$_.int get outHeight =>
+      _id_outHeight.getNullable(this, jni$_.jint.type) as core$_.int;
+
+  /// from: `public int outHeight`
+  set outHeight(core$_.int value) =>
+      _id_outHeight.set(this, jni$_.jint.type, value);
+
+  static final _id_outWidth = BitmapFactory$Options._class.instanceFieldId(
+    r'outWidth',
+    r'I',
+  );
+
+  /// from: `public int outWidth`
+  core$_.int get outWidth =>
+      _id_outWidth.getNullable(this, jni$_.jint.type) as core$_.int;
+
+  /// from: `public int outWidth`
+  set outWidth(core$_.int value) =>
+      _id_outWidth.set(this, jni$_.jint.type, value);
+}
+
+final class $BitmapFactory$Options$Type$
+    extends jni$_.JType<BitmapFactory$Options> {
+  @jni$_.internal
+  const $BitmapFactory$Options$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Landroid/graphics/BitmapFactory$Options;';
+}
+
+/// from: `android.graphics.BitmapFactory`
+extension type BitmapFactory._(jni$_.JObject _$this) implements jni$_.JObject {
+  static final _class = jni$_.JClass.forName(r'android/graphics/BitmapFactory');
+
+  /// The type which includes information such as the signature of this class.
+  static const jni$_.JType<BitmapFactory> type = $BitmapFactory$Type$();
+  static final _id_decodeByteArray = _class.staticMethodId(
+    r'decodeByteArray',
+    r'([BII)Landroid/graphics/Bitmap;',
+  );
+
+  static final _decodeByteArray =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (jni$_.Pointer<jni$_.Void>, jni$_.Int32, jni$_.Int32)
+                >,
+              )
+            >
+          >('globalEnv_CallStaticObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+              core$_.int,
+            )
+          >();
+
+  /// from: `static public android.graphics.Bitmap decodeByteArray(byte[] bs, int i, int i1)`
+  /// The returned object must be released after use, by calling the [release] method.
+  static Bitmap? decodeByteArray(
+    jni$_.JByteArray? bs,
+    core$_.int i,
+    core$_.int i1,
+  ) {
+    final _$$classRef = _class.reference;
+    final _$bs = bs?.reference ?? jni$_.jNullReference;
+    return _decodeByteArray(
+      _$$classRef.pointer,
+      _id_decodeByteArray.pointer,
+      _$bs.pointer,
+      i,
+      i1,
+    ).object<Bitmap?>();
+  }
+
+  static final _id_decodeByteArray$1 = _class.staticMethodId(
+    r'decodeByteArray',
+    r'([BIILandroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;',
+  );
+
+  static final _decodeByteArray$1 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Int32,
+                    jni$_.Int32,
+                    jni$_.Pointer<jni$_.Void>,
+                  )
+                >,
+              )
+            >
+          >('globalEnv_CallStaticObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+              core$_.int,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public android.graphics.Bitmap decodeByteArray(byte[] bs, int i, int i1, android.graphics.BitmapFactory$Options options)`
+  /// The returned object must be released after use, by calling the [release] method.
+  static Bitmap? decodeByteArray$1(
+    jni$_.JByteArray? bs,
+    core$_.int i,
+    core$_.int i1,
+    BitmapFactory$Options? options,
+  ) {
+    final _$$classRef = _class.reference;
+    final _$bs = bs?.reference ?? jni$_.jNullReference;
+    final _$options = options?.reference ?? jni$_.jNullReference;
+    return _decodeByteArray$1(
+      _$$classRef.pointer,
+      _id_decodeByteArray$1.pointer,
+      _$bs.pointer,
+      i,
+      i1,
+      _$options.pointer,
+    ).object<Bitmap?>();
+  }
+}
+
+final class $BitmapFactory$Type$ extends jni$_.JType<BitmapFactory> {
+  @jni$_.internal
+  const $BitmapFactory$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Landroid/graphics/BitmapFactory;';
+}
+
+/// from: `android.graphics.Bitmap$CompressFormat`
+extension type Bitmap$CompressFormat._(jni$_.JObject _$this) implements Enum {
+  static final _class = jni$_.JClass.forName(
+    r'android/graphics/Bitmap$CompressFormat',
+  );
+
+  /// The type which includes information such as the signature of this class.
+  static const jni$_.JType<Bitmap$CompressFormat> type =
+      $Bitmap$CompressFormat$Type$();
+  static final _id_JPEG = _class.staticFieldId(
+    r'JPEG',
+    r'Landroid/graphics/Bitmap$CompressFormat;',
+  );
+
+  /// from: `static public final android.graphics.Bitmap$CompressFormat JPEG`
+  /// The returned object must be released after use, by calling the [release] method.
+  static Bitmap$CompressFormat get JPEG =>
+      _id_JPEG.get(_class, Bitmap$CompressFormat.type) as Bitmap$CompressFormat;
+}
+
+final class $Bitmap$CompressFormat$Type$
+    extends jni$_.JType<Bitmap$CompressFormat> {
+  @jni$_.internal
+  const $Bitmap$CompressFormat$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Landroid/graphics/Bitmap$CompressFormat;';
+}
+
+/// from: `android.graphics.Bitmap$Config`
+///
+/// WARNING: Bitmap$Config is a stub. To generate bindings for this class, include
+/// android.graphics.Bitmap$Config in your config's classes list.
+///
+extension type Bitmap$Config._(jni$_.JObject _$this) implements Enum {
+  static const jni$_.JType<Bitmap$Config> type = $Bitmap$Config$Type$();
+}
+
+final class $Bitmap$Config$Type$ extends jni$_.JType<Bitmap$Config> {
+  @jni$_.internal
+  const $Bitmap$Config$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Landroid/graphics/Bitmap$Config;';
+}
+
+/// from: `android.graphics.Bitmap`
+extension type Bitmap._(jni$_.JObject _$this)
+    implements jni$_.JObject, Parcelable {
+  static final _class = jni$_.JClass.forName(r'android/graphics/Bitmap');
+
+  /// The type which includes information such as the signature of this class.
+  static const jni$_.JType<Bitmap> type = $Bitmap$Type$();
+  static final _id_createBitmap = _class.staticMethodId(
+    r'createBitmap',
+    r'(Landroid/graphics/Bitmap;)Landroid/graphics/Bitmap;',
+  );
+
+  static final _createBitmap =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallStaticObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public android.graphics.Bitmap createBitmap(android.graphics.Bitmap bitmap)`
+  /// The returned object must be released after use, by calling the [release] method.
+  static Bitmap? createBitmap(Bitmap? bitmap) {
+    final _$$classRef = _class.reference;
+    final _$bitmap = bitmap?.reference ?? jni$_.jNullReference;
+    return _createBitmap(
+      _$$classRef.pointer,
+      _id_createBitmap.pointer,
+      _$bitmap.pointer,
+    ).object<Bitmap?>();
+  }
+
+  static final _id_createBitmap$1 = _class.staticMethodId(
+    r'createBitmap',
+    r'(Landroid/graphics/Bitmap;IIII)Landroid/graphics/Bitmap;',
+  );
+
+  static final _createBitmap$1 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Int32,
+                    jni$_.Int32,
+                    jni$_.Int32,
+                    jni$_.Int32,
+                  )
+                >,
+              )
+            >
+          >('globalEnv_CallStaticObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+              core$_.int,
+              core$_.int,
+              core$_.int,
+            )
+          >();
+
+  /// from: `static public android.graphics.Bitmap createBitmap(android.graphics.Bitmap bitmap, int i, int i1, int i2, int i3)`
+  /// The returned object must be released after use, by calling the [release] method.
+  static Bitmap? createBitmap$1(
+    Bitmap? bitmap,
+    core$_.int i,
+    core$_.int i1,
+    core$_.int i2,
+    core$_.int i3,
+  ) {
+    final _$$classRef = _class.reference;
+    final _$bitmap = bitmap?.reference ?? jni$_.jNullReference;
+    return _createBitmap$1(
+      _$$classRef.pointer,
+      _id_createBitmap$1.pointer,
+      _$bitmap.pointer,
+      i,
+      i1,
+      i2,
+      i3,
+    ).object<Bitmap?>();
+  }
+
+  static final _id_createBitmap$2 = _class.staticMethodId(
+    r'createBitmap',
+    r'(Landroid/graphics/Bitmap;IIIILandroid/graphics/Matrix;Z)Landroid/graphics/Bitmap;',
+  );
+
+  static final _createBitmap$2 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Int32,
+                    jni$_.Int32,
+                    jni$_.Int32,
+                    jni$_.Int32,
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Int32,
+                  )
+                >,
+              )
+            >
+          >('globalEnv_CallStaticObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+              core$_.int,
+              core$_.int,
+              core$_.int,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+            )
+          >();
+
+  /// from: `static public android.graphics.Bitmap createBitmap(android.graphics.Bitmap bitmap, int i, int i1, int i2, int i3, android.graphics.Matrix matrix, boolean z)`
+  /// The returned object must be released after use, by calling the [release] method.
+  static Bitmap? createBitmap$2(
+    Bitmap? bitmap,
+    core$_.int i,
+    core$_.int i1,
+    core$_.int i2,
+    core$_.int i3,
+    Matrix? matrix,
+    core$_.bool z,
+  ) {
+    final _$$classRef = _class.reference;
+    final _$bitmap = bitmap?.reference ?? jni$_.jNullReference;
+    final _$matrix = matrix?.reference ?? jni$_.jNullReference;
+    return _createBitmap$2(
+      _$$classRef.pointer,
+      _id_createBitmap$2.pointer,
+      _$bitmap.pointer,
+      i,
+      i1,
+      i2,
+      i3,
+      _$matrix.pointer,
+      z ? 1 : 0,
+    ).object<Bitmap?>();
+  }
+
+  static final _id_createBitmap$3 = _class.staticMethodId(
+    r'createBitmap',
+    r'(Landroid/graphics/Picture;)Landroid/graphics/Bitmap;',
+  );
+
+  static final _createBitmap$3 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallStaticObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public android.graphics.Bitmap createBitmap(android.graphics.Picture picture)`
+  /// The returned object must be released after use, by calling the [release] method.
+  static Bitmap? createBitmap$3(Picture? picture) {
+    final _$$classRef = _class.reference;
+    final _$picture = picture?.reference ?? jni$_.jNullReference;
+    return _createBitmap$3(
+      _$$classRef.pointer,
+      _id_createBitmap$3.pointer,
+      _$picture.pointer,
+    ).object<Bitmap?>();
+  }
+
+  static final _id_createBitmap$4 = _class.staticMethodId(
+    r'createBitmap',
+    r'(Landroid/graphics/Picture;IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;',
+  );
+
+  static final _createBitmap$4 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Int32,
+                    jni$_.Int32,
+                    jni$_.Pointer<jni$_.Void>,
+                  )
+                >,
+              )
+            >
+          >('globalEnv_CallStaticObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+              core$_.int,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public android.graphics.Bitmap createBitmap(android.graphics.Picture picture, int i, int i1, android.graphics.Bitmap$Config config)`
+  /// The returned object must be released after use, by calling the [release] method.
+  static Bitmap? createBitmap$4(
+    Picture? picture,
+    core$_.int i,
+    core$_.int i1,
+    Bitmap$Config? config,
+  ) {
+    final _$$classRef = _class.reference;
+    final _$picture = picture?.reference ?? jni$_.jNullReference;
+    final _$config = config?.reference ?? jni$_.jNullReference;
+    return _createBitmap$4(
+      _$$classRef.pointer,
+      _id_createBitmap$4.pointer,
+      _$picture.pointer,
+      i,
+      i1,
+      _$config.pointer,
+    ).object<Bitmap?>();
+  }
+
+  static final _id_createBitmap$5 = _class.staticMethodId(
+    r'createBitmap',
+    r'(Landroid/util/DisplayMetrics;IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;',
+  );
+
+  static final _createBitmap$5 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Int32,
+                    jni$_.Int32,
+                    jni$_.Pointer<jni$_.Void>,
+                  )
+                >,
+              )
+            >
+          >('globalEnv_CallStaticObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+              core$_.int,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public android.graphics.Bitmap createBitmap(android.util.DisplayMetrics displayMetrics, int i, int i1, android.graphics.Bitmap$Config config)`
+  /// The returned object must be released after use, by calling the [release] method.
+  static Bitmap? createBitmap$5(
+    DisplayMetrics? displayMetrics,
+    core$_.int i,
+    core$_.int i1,
+    Bitmap$Config? config,
+  ) {
+    final _$$classRef = _class.reference;
+    final _$displayMetrics = displayMetrics?.reference ?? jni$_.jNullReference;
+    final _$config = config?.reference ?? jni$_.jNullReference;
+    return _createBitmap$5(
+      _$$classRef.pointer,
+      _id_createBitmap$5.pointer,
+      _$displayMetrics.pointer,
+      i,
+      i1,
+      _$config.pointer,
+    ).object<Bitmap?>();
+  }
+
+  static final _id_createBitmap$6 = _class.staticMethodId(
+    r'createBitmap',
+    r'(Landroid/util/DisplayMetrics;IILandroid/graphics/Bitmap$Config;Z)Landroid/graphics/Bitmap;',
+  );
+
+  static final _createBitmap$6 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Int32,
+                    jni$_.Int32,
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Int32,
+                  )
+                >,
+              )
+            >
+          >('globalEnv_CallStaticObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+              core$_.int,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+            )
+          >();
+
+  /// from: `static public android.graphics.Bitmap createBitmap(android.util.DisplayMetrics displayMetrics, int i, int i1, android.graphics.Bitmap$Config config, boolean z)`
+  /// The returned object must be released after use, by calling the [release] method.
+  static Bitmap? createBitmap$6(
+    DisplayMetrics? displayMetrics,
+    core$_.int i,
+    core$_.int i1,
+    Bitmap$Config? config,
+    core$_.bool z,
+  ) {
+    final _$$classRef = _class.reference;
+    final _$displayMetrics = displayMetrics?.reference ?? jni$_.jNullReference;
+    final _$config = config?.reference ?? jni$_.jNullReference;
+    return _createBitmap$6(
+      _$$classRef.pointer,
+      _id_createBitmap$6.pointer,
+      _$displayMetrics.pointer,
+      i,
+      i1,
+      _$config.pointer,
+      z ? 1 : 0,
+    ).object<Bitmap?>();
+  }
+
+  static final _id_createBitmap$7 = _class.staticMethodId(
+    r'createBitmap',
+    r'(Landroid/util/DisplayMetrics;IILandroid/graphics/Bitmap$Config;ZLandroid/graphics/ColorSpace;)Landroid/graphics/Bitmap;',
+  );
+
+  static final _createBitmap$7 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Int32,
+                    jni$_.Int32,
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Int32,
+                    jni$_.Pointer<jni$_.Void>,
+                  )
+                >,
+              )
+            >
+          >('globalEnv_CallStaticObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+              core$_.int,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public android.graphics.Bitmap createBitmap(android.util.DisplayMetrics displayMetrics, int i, int i1, android.graphics.Bitmap$Config config, boolean z, android.graphics.ColorSpace colorSpace)`
+  /// The returned object must be released after use, by calling the [release] method.
+  static Bitmap? createBitmap$7(
+    DisplayMetrics? displayMetrics,
+    core$_.int i,
+    core$_.int i1,
+    Bitmap$Config? config,
+    core$_.bool z,
+    ColorSpace? colorSpace,
+  ) {
+    final _$$classRef = _class.reference;
+    final _$displayMetrics = displayMetrics?.reference ?? jni$_.jNullReference;
+    final _$config = config?.reference ?? jni$_.jNullReference;
+    final _$colorSpace = colorSpace?.reference ?? jni$_.jNullReference;
+    return _createBitmap$7(
+      _$$classRef.pointer,
+      _id_createBitmap$7.pointer,
+      _$displayMetrics.pointer,
+      i,
+      i1,
+      _$config.pointer,
+      z ? 1 : 0,
+      _$colorSpace.pointer,
+    ).object<Bitmap?>();
+  }
+
+  static final _id_createBitmap$8 = _class.staticMethodId(
+    r'createBitmap',
+    r'(Landroid/util/DisplayMetrics;[IIILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;',
+  );
+
+  static final _createBitmap$8 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Int32,
+                    jni$_.Int32,
+                    jni$_.Pointer<jni$_.Void>,
+                  )
+                >,
+              )
+            >
+          >('globalEnv_CallStaticObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+              core$_.int,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public android.graphics.Bitmap createBitmap(android.util.DisplayMetrics displayMetrics, int[] is, int i, int i1, android.graphics.Bitmap$Config config)`
+  /// The returned object must be released after use, by calling the [release] method.
+  static Bitmap? createBitmap$8(
+    DisplayMetrics? displayMetrics,
+    jni$_.JIntArray? is$,
+    core$_.int i,
+    core$_.int i1,
+    Bitmap$Config? config,
+  ) {
+    final _$$classRef = _class.reference;
+    final _$displayMetrics = displayMetrics?.reference ?? jni$_.jNullReference;
+    final _$is$ = is$?.reference ?? jni$_.jNullReference;
+    final _$config = config?.reference ?? jni$_.jNullReference;
+    return _createBitmap$8(
+      _$$classRef.pointer,
+      _id_createBitmap$8.pointer,
+      _$displayMetrics.pointer,
+      _$is$.pointer,
+      i,
+      i1,
+      _$config.pointer,
+    ).object<Bitmap?>();
+  }
+
+  static final _id_createBitmap$9 = _class.staticMethodId(
+    r'createBitmap',
+    r'(Landroid/util/DisplayMetrics;[IIIIILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;',
+  );
+
+  static final _createBitmap$9 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Int32,
+                    jni$_.Int32,
+                    jni$_.Int32,
+                    jni$_.Int32,
+                    jni$_.Pointer<jni$_.Void>,
+                  )
+                >,
+              )
+            >
+          >('globalEnv_CallStaticObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+              core$_.int,
+              core$_.int,
+              core$_.int,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public android.graphics.Bitmap createBitmap(android.util.DisplayMetrics displayMetrics, int[] is, int i, int i1, int i2, int i3, android.graphics.Bitmap$Config config)`
+  /// The returned object must be released after use, by calling the [release] method.
+  static Bitmap? createBitmap$9(
+    DisplayMetrics? displayMetrics,
+    jni$_.JIntArray? is$,
+    core$_.int i,
+    core$_.int i1,
+    core$_.int i2,
+    core$_.int i3,
+    Bitmap$Config? config,
+  ) {
+    final _$$classRef = _class.reference;
+    final _$displayMetrics = displayMetrics?.reference ?? jni$_.jNullReference;
+    final _$is$ = is$?.reference ?? jni$_.jNullReference;
+    final _$config = config?.reference ?? jni$_.jNullReference;
+    return _createBitmap$9(
+      _$$classRef.pointer,
+      _id_createBitmap$9.pointer,
+      _$displayMetrics.pointer,
+      _$is$.pointer,
+      i,
+      i1,
+      i2,
+      i3,
+      _$config.pointer,
+    ).object<Bitmap?>();
+  }
+
+  static final _id_createBitmap$10 = _class.staticMethodId(
+    r'createBitmap',
+    r'(IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;',
+  );
+
+  static final _createBitmap$10 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (jni$_.Int32, jni$_.Int32, jni$_.Pointer<jni$_.Void>)
+                >,
+              )
+            >
+          >('globalEnv_CallStaticObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+              core$_.int,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public android.graphics.Bitmap createBitmap(int i, int i1, android.graphics.Bitmap$Config config)`
+  /// The returned object must be released after use, by calling the [release] method.
+  static Bitmap? createBitmap$10(
+    core$_.int i,
+    core$_.int i1,
+    Bitmap$Config? config,
+  ) {
+    final _$$classRef = _class.reference;
+    final _$config = config?.reference ?? jni$_.jNullReference;
+    return _createBitmap$10(
+      _$$classRef.pointer,
+      _id_createBitmap$10.pointer,
+      i,
+      i1,
+      _$config.pointer,
+    ).object<Bitmap?>();
+  }
+
+  static final _id_createBitmap$11 = _class.staticMethodId(
+    r'createBitmap',
+    r'(IILandroid/graphics/Bitmap$Config;Z)Landroid/graphics/Bitmap;',
+  );
+
+  static final _createBitmap$11 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (
+                    jni$_.Int32,
+                    jni$_.Int32,
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Int32,
+                  )
+                >,
+              )
+            >
+          >('globalEnv_CallStaticObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+              core$_.int,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+            )
+          >();
+
+  /// from: `static public android.graphics.Bitmap createBitmap(int i, int i1, android.graphics.Bitmap$Config config, boolean z)`
+  /// The returned object must be released after use, by calling the [release] method.
+  static Bitmap? createBitmap$11(
+    core$_.int i,
+    core$_.int i1,
+    Bitmap$Config? config,
+    core$_.bool z,
+  ) {
+    final _$$classRef = _class.reference;
+    final _$config = config?.reference ?? jni$_.jNullReference;
+    return _createBitmap$11(
+      _$$classRef.pointer,
+      _id_createBitmap$11.pointer,
+      i,
+      i1,
+      _$config.pointer,
+      z ? 1 : 0,
+    ).object<Bitmap?>();
+  }
+
+  static final _id_createBitmap$12 = _class.staticMethodId(
+    r'createBitmap',
+    r'(IILandroid/graphics/Bitmap$Config;ZLandroid/graphics/ColorSpace;)Landroid/graphics/Bitmap;',
+  );
+
+  static final _createBitmap$12 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (
+                    jni$_.Int32,
+                    jni$_.Int32,
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Int32,
+                    jni$_.Pointer<jni$_.Void>,
+                  )
+                >,
+              )
+            >
+          >('globalEnv_CallStaticObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+              core$_.int,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public android.graphics.Bitmap createBitmap(int i, int i1, android.graphics.Bitmap$Config config, boolean z, android.graphics.ColorSpace colorSpace)`
+  /// The returned object must be released after use, by calling the [release] method.
+  static Bitmap? createBitmap$12(
+    core$_.int i,
+    core$_.int i1,
+    Bitmap$Config? config,
+    core$_.bool z,
+    ColorSpace? colorSpace,
+  ) {
+    final _$$classRef = _class.reference;
+    final _$config = config?.reference ?? jni$_.jNullReference;
+    final _$colorSpace = colorSpace?.reference ?? jni$_.jNullReference;
+    return _createBitmap$12(
+      _$$classRef.pointer,
+      _id_createBitmap$12.pointer,
+      i,
+      i1,
+      _$config.pointer,
+      z ? 1 : 0,
+      _$colorSpace.pointer,
+    ).object<Bitmap?>();
+  }
+
+  static final _id_createBitmap$13 = _class.staticMethodId(
+    r'createBitmap',
+    r'([IIILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;',
+  );
+
+  static final _createBitmap$13 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Int32,
+                    jni$_.Int32,
+                    jni$_.Pointer<jni$_.Void>,
+                  )
+                >,
+              )
+            >
+          >('globalEnv_CallStaticObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+              core$_.int,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public android.graphics.Bitmap createBitmap(int[] is, int i, int i1, android.graphics.Bitmap$Config config)`
+  /// The returned object must be released after use, by calling the [release] method.
+  static Bitmap? createBitmap$13(
+    jni$_.JIntArray? is$,
+    core$_.int i,
+    core$_.int i1,
+    Bitmap$Config? config,
+  ) {
+    final _$$classRef = _class.reference;
+    final _$is$ = is$?.reference ?? jni$_.jNullReference;
+    final _$config = config?.reference ?? jni$_.jNullReference;
+    return _createBitmap$13(
+      _$$classRef.pointer,
+      _id_createBitmap$13.pointer,
+      _$is$.pointer,
+      i,
+      i1,
+      _$config.pointer,
+    ).object<Bitmap?>();
+  }
+
+  static final _id_createBitmap$14 = _class.staticMethodId(
+    r'createBitmap',
+    r'([IIIIILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;',
+  );
+
+  static final _createBitmap$14 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Int32,
+                    jni$_.Int32,
+                    jni$_.Int32,
+                    jni$_.Int32,
+                    jni$_.Pointer<jni$_.Void>,
+                  )
+                >,
+              )
+            >
+          >('globalEnv_CallStaticObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+              core$_.int,
+              core$_.int,
+              core$_.int,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public android.graphics.Bitmap createBitmap(int[] is, int i, int i1, int i2, int i3, android.graphics.Bitmap$Config config)`
+  /// The returned object must be released after use, by calling the [release] method.
+  static Bitmap? createBitmap$14(
+    jni$_.JIntArray? is$,
+    core$_.int i,
+    core$_.int i1,
+    core$_.int i2,
+    core$_.int i3,
+    Bitmap$Config? config,
+  ) {
+    final _$$classRef = _class.reference;
+    final _$is$ = is$?.reference ?? jni$_.jNullReference;
+    final _$config = config?.reference ?? jni$_.jNullReference;
+    return _createBitmap$14(
+      _$$classRef.pointer,
+      _id_createBitmap$14.pointer,
+      _$is$.pointer,
+      i,
+      i1,
+      i2,
+      i3,
+      _$config.pointer,
+    ).object<Bitmap?>();
+  }
+}
+
+extension Bitmap$$Methods on Bitmap {
+  static final _id_compress = Bitmap._class.instanceMethodId(
+    r'compress',
+    r'(Landroid/graphics/Bitmap$CompressFormat;ILjava/io/OutputStream;)Z',
+  );
+
+  static final _compress =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Int32,
+                    jni$_.Pointer<jni$_.Void>,
+                  )
+                >,
+              )
+            >
+          >('globalEnv_CallBooleanMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public boolean compress(android.graphics.Bitmap$CompressFormat compressFormat, int i, java.io.OutputStream outputStream)`
+  core$_.bool compress(
+    Bitmap$CompressFormat? compressFormat,
+    core$_.int i,
+    OutputStream? outputStream,
+  ) {
+    final _$$selfRef = reference;
+    final _$compressFormat = compressFormat?.reference ?? jni$_.jNullReference;
+    final _$outputStream = outputStream?.reference ?? jni$_.jNullReference;
+    return _compress(
+      _$$selfRef.pointer,
+      _id_compress.pointer,
+      _$compressFormat.pointer,
+      i,
+      _$outputStream.pointer,
+    ).boolean;
+  }
+
+  static final _id_get$height = Bitmap._class.instanceMethodId(
+    r'getHeight',
+    r'()I',
+  );
+
+  static final _get$height =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public int getHeight()`
+  core$_.int get height {
+    final _$$selfRef = reference;
+    return _get$height(_$$selfRef.pointer, _id_get$height.pointer).integer;
+  }
+
+  static final _id_get$width = Bitmap._class.instanceMethodId(
+    r'getWidth',
+    r'()I',
+  );
+
+  static final _get$width =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public int getWidth()`
+  core$_.int get width {
+    final _$$selfRef = reference;
+    return _get$width(_$$selfRef.pointer, _id_get$width.pointer).integer;
+  }
+
+  static final _id_recycle = Bitmap._class.instanceMethodId(r'recycle', r'()V');
+
+  static final _recycle =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public void recycle()`
+  void recycle() {
+    final _$$selfRef = reference;
+    _recycle(_$$selfRef.pointer, _id_recycle.pointer).check();
+  }
+}
+
+final class $Bitmap$Type$ extends jni$_.JType<Bitmap> {
+  @jni$_.internal
+  const $Bitmap$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Landroid/graphics/Bitmap;';
+}
+
+/// from: `android.graphics.Matrix`
+extension type Matrix._(jni$_.JObject _$this) implements jni$_.JObject {
+  static final _class = jni$_.JClass.forName(r'android/graphics/Matrix');
+
+  /// The type which includes information such as the signature of this class.
+  static const jni$_.JType<Matrix> type = $Matrix$Type$();
+  static final _id_new$ = _class.constructorId(r'()V');
+
+  static final _new$ =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_NewObject')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public void <init>()`
+  /// The returned object must be released after use, by calling the [release] method.
+  factory Matrix() {
+    final _$$classRef = _class.reference;
+    return _new$(_$$classRef.pointer, _id_new$.pointer).object<Matrix>();
+  }
+
+  static final _id_new$1 = _class.constructorId(
+    r'(Landroid/graphics/Matrix;)V',
+  );
+
+  static final _new$1 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_NewObject')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public void <init>(android.graphics.Matrix matrix)`
+  /// The returned object must be released after use, by calling the [release] method.
+  factory Matrix.new$1(Matrix? matrix) {
+    final _$$classRef = _class.reference;
+    final _$matrix = matrix?.reference ?? jni$_.jNullReference;
+    return _new$1(
+      _$$classRef.pointer,
+      _id_new$1.pointer,
+      _$matrix.pointer,
+    ).object<Matrix>();
+  }
+}
+
+extension Matrix$$Methods on Matrix {
+  static final _id_postRotate = Matrix._class.instanceMethodId(
+    r'postRotate',
+    r'(F)Z',
+  );
+
+  static final _postRotate =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Double,)>,
+              )
+            >
+          >('globalEnv_CallBooleanMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.double,
+            )
+          >();
+
+  /// from: `public boolean postRotate(float f)`
+  core$_.bool postRotate(core$_.double f) {
+    final _$$selfRef = reference;
+    return _postRotate(_$$selfRef.pointer, _id_postRotate.pointer, f).boolean;
+  }
+
+  static final _id_postRotate$1 = Matrix._class.instanceMethodId(
+    r'postRotate',
+    r'(FFF)Z',
+  );
+
+  static final _postRotate$1 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Double, jni$_.Double, jni$_.Double)>,
+              )
+            >
+          >('globalEnv_CallBooleanMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.double,
+              core$_.double,
+              core$_.double,
+            )
+          >();
+
+  /// from: `public boolean postRotate(float f, float f1, float f2)`
+  core$_.bool postRotate$1(
+    core$_.double f,
+    core$_.double f1,
+    core$_.double f2,
+  ) {
+    final _$$selfRef = reference;
+    return _postRotate$1(
+      _$$selfRef.pointer,
+      _id_postRotate$1.pointer,
+      f,
+      f1,
+      f2,
+    ).boolean;
+  }
+
+  static final _id_postScale = Matrix._class.instanceMethodId(
+    r'postScale',
+    r'(FF)Z',
+  );
+
+  static final _postScale =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Double, jni$_.Double)>,
+              )
+            >
+          >('globalEnv_CallBooleanMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.double,
+              core$_.double,
+            )
+          >();
+
+  /// from: `public boolean postScale(float f, float f1)`
+  core$_.bool postScale(core$_.double f, core$_.double f1) {
+    final _$$selfRef = reference;
+    return _postScale(_$$selfRef.pointer, _id_postScale.pointer, f, f1).boolean;
+  }
+
+  static final _id_postScale$1 = Matrix._class.instanceMethodId(
+    r'postScale',
+    r'(FFFF)Z',
+  );
+
+  static final _postScale$1 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (jni$_.Double, jni$_.Double, jni$_.Double, jni$_.Double)
+                >,
+              )
+            >
+          >('globalEnv_CallBooleanMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.double,
+              core$_.double,
+              core$_.double,
+              core$_.double,
+            )
+          >();
+
+  /// from: `public boolean postScale(float f, float f1, float f2, float f3)`
+  core$_.bool postScale$1(
+    core$_.double f,
+    core$_.double f1,
+    core$_.double f2,
+    core$_.double f3,
+  ) {
+    final _$$selfRef = reference;
+    return _postScale$1(
+      _$$selfRef.pointer,
+      _id_postScale$1.pointer,
+      f,
+      f1,
+      f2,
+      f3,
+    ).boolean;
+  }
+}
+
+final class $Matrix$Type$ extends jni$_.JType<Matrix> {
+  @jni$_.internal
+  const $Matrix$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Landroid/graphics/Matrix;';
+}
+
+/// from: `java.io.InputStream`
+extension type InputStream._(jni$_.JObject _$this)
+    implements jni$_.JObject, Closeable {
+  static final _class = jni$_.JClass.forName(r'java/io/InputStream');
+
+  /// The type which includes information such as the signature of this class.
+  static const jni$_.JType<InputStream> type = $InputStream$Type$();
+}
+
+extension InputStream$$Methods on InputStream {
+  static final _id_close = InputStream._class.instanceMethodId(
+    r'close',
+    r'()V',
+  );
+
+  static final _close =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public void close()`
+  void close() {
+    final _$$selfRef = reference;
+    _close(_$$selfRef.pointer, _id_close.pointer).check();
+  }
+
+  static final _id_read = InputStream._class.instanceMethodId(r'read', r'()I');
+
+  static final _read =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public abstract int read()`
+  core$_.int read() {
+    final _$$selfRef = reference;
+    return _read(_$$selfRef.pointer, _id_read.pointer).integer;
+  }
+
+  static final _id_read$1 = InputStream._class.instanceMethodId(
+    r'read',
+    r'([B)I',
+  );
+
+  static final _read$1 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public int read(byte[] bs)`
+  core$_.int read$1(jni$_.JByteArray? bs) {
+    final _$$selfRef = reference;
+    final _$bs = bs?.reference ?? jni$_.jNullReference;
+    return _read$1(
+      _$$selfRef.pointer,
+      _id_read$1.pointer,
+      _$bs.pointer,
+    ).integer;
+  }
+
+  static final _id_read$2 = InputStream._class.instanceMethodId(
+    r'read',
+    r'([BII)I',
+  );
+
+  static final _read$2 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (jni$_.Pointer<jni$_.Void>, jni$_.Int32, jni$_.Int32)
+                >,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public int read(byte[] bs, int i, int i1)`
+  core$_.int read$2(jni$_.JByteArray? bs, core$_.int i, core$_.int i1) {
+    final _$$selfRef = reference;
+    final _$bs = bs?.reference ?? jni$_.jNullReference;
+    return _read$2(
+      _$$selfRef.pointer,
+      _id_read$2.pointer,
+      _$bs.pointer,
+      i,
+      i1,
+    ).integer;
+  }
+}
+
+final class $InputStream$Type$ extends jni$_.JType<InputStream> {
+  @jni$_.internal
+  const $InputStream$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Ljava/io/InputStream;';
+}
+
+/// from: `java.io.OutputStream`
+extension type OutputStream._(jni$_.JObject _$this)
+    implements jni$_.JObject, Closeable, Flushable {
+  static final _class = jni$_.JClass.forName(r'java/io/OutputStream');
+
+  /// The type which includes information such as the signature of this class.
+  static const jni$_.JType<OutputStream> type = $OutputStream$Type$();
+}
+
+final class $OutputStream$Type$ extends jni$_.JType<OutputStream> {
+  @jni$_.internal
+  const $OutputStream$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Ljava/io/OutputStream;';
+}
+
+/// from: `java.io.ByteArrayInputStream`
+extension type ByteArrayInputStream._(jni$_.JObject _$this)
+    implements InputStream {
+  static final _class = jni$_.JClass.forName(r'java/io/ByteArrayInputStream');
+
+  /// The type which includes information such as the signature of this class.
+  static const jni$_.JType<ByteArrayInputStream> type =
+      $ByteArrayInputStream$Type$();
+  static final _id_new$ = _class.constructorId(r'([B)V');
+
+  static final _new$ =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_NewObject')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public void <init>(byte[] bs)`
+  /// The returned object must be released after use, by calling the [release] method.
+  factory ByteArrayInputStream(jni$_.JByteArray? bs) {
+    final _$$classRef = _class.reference;
+    final _$bs = bs?.reference ?? jni$_.jNullReference;
+    return _new$(
+      _$$classRef.pointer,
+      _id_new$.pointer,
+      _$bs.pointer,
+    ).object<ByteArrayInputStream>();
+  }
+
+  static final _id_new$1 = _class.constructorId(r'([BII)V');
+
+  static final _new$1 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (jni$_.Pointer<jni$_.Void>, jni$_.Int32, jni$_.Int32)
+                >,
+              )
+            >
+          >('globalEnv_NewObject')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public void <init>(byte[] bs, int i, int i1)`
+  /// The returned object must be released after use, by calling the [release] method.
+  factory ByteArrayInputStream.new$1(
+    jni$_.JByteArray? bs,
+    core$_.int i,
+    core$_.int i1,
+  ) {
+    final _$$classRef = _class.reference;
+    final _$bs = bs?.reference ?? jni$_.jNullReference;
+    return _new$1(
+      _$$classRef.pointer,
+      _id_new$1.pointer,
+      _$bs.pointer,
+      i,
+      i1,
+    ).object<ByteArrayInputStream>();
+  }
+}
+
+final class $ByteArrayInputStream$Type$
+    extends jni$_.JType<ByteArrayInputStream> {
+  @jni$_.internal
+  const $ByteArrayInputStream$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Ljava/io/ByteArrayInputStream;';
+}
+
+/// from: `java.io.ByteArrayOutputStream`
+extension type ByteArrayOutputStream._(jni$_.JObject _$this)
+    implements OutputStream {
+  static final _class = jni$_.JClass.forName(r'java/io/ByteArrayOutputStream');
+
+  /// The type which includes information such as the signature of this class.
+  static const jni$_.JType<ByteArrayOutputStream> type =
+      $ByteArrayOutputStream$Type$();
+  static final _id_new$ = _class.constructorId(r'()V');
+
+  static final _new$ =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_NewObject')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public void <init>()`
+  /// The returned object must be released after use, by calling the [release] method.
+  factory ByteArrayOutputStream() {
+    final _$$classRef = _class.reference;
+    return _new$(
+      _$$classRef.pointer,
+      _id_new$.pointer,
+    ).object<ByteArrayOutputStream>();
+  }
+
+  static final _id_new$1 = _class.constructorId(r'(I)V');
+
+  static final _new$1 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_NewObject')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public void <init>(int i)`
+  /// The returned object must be released after use, by calling the [release] method.
+  factory ByteArrayOutputStream.new$1(core$_.int i) {
+    final _$$classRef = _class.reference;
+    return _new$1(
+      _$$classRef.pointer,
+      _id_new$1.pointer,
+      i,
+    ).object<ByteArrayOutputStream>();
+  }
+}
+
+extension ByteArrayOutputStream$$Methods on ByteArrayOutputStream {
+  static final _id_toByteArray = ByteArrayOutputStream._class.instanceMethodId(
+    r'toByteArray',
+    r'()[B',
+  );
+
+  static final _toByteArray =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public byte[] toByteArray()`
+  /// The returned object must be released after use, by calling the [release] method.
+  jni$_.JByteArray? toByteArray() {
+    final _$$selfRef = reference;
+    return _toByteArray(
+      _$$selfRef.pointer,
+      _id_toByteArray.pointer,
+    ).object<jni$_.JByteArray?>();
+  }
+}
+
+final class $ByteArrayOutputStream$Type$
+    extends jni$_.JType<ByteArrayOutputStream> {
+  @jni$_.internal
+  const $ByteArrayOutputStream$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Ljava/io/ByteArrayOutputStream;';
+}
+
 /// from: `java.util.TimeZone`
 extension type TimeZone._(jni$_.JObject _$this)
     implements jni$_.JObject, Cloneable, Serializable {
@@ -6475,19 +8547,19 @@ final class $TimeZone$Type$ extends jni$_.JType<TimeZone> {
 /// from: `dev.telephonykit.telephony_kit.CallBubble`
 ///
 /// A small floating button shown over other apps while a call is live and the
-///app is in the background. Tapping it opens a panel with the in-call
-///actions: mute, speaker, Bluetooth, hold or resume, swap, a DTMF keypad,
-///hang up (answer and decline while ringing) and a button back to the call
-///screen. Tapping outside the panel closes it. It can be dragged and snaps
-///to the nearest screen edge.
+/// app is in the background. Tapping it opens a panel with the in-call
+/// actions: mute, speaker, Bluetooth, hold or resume, swap, a DTMF keypad,
+/// hang up (answer and decline while ringing) and a button back to the call
+/// screen. Tapping outside the panel closes it. It can be dragged and snaps
+/// to the nearest screen edge.
 ///
-///Needs the "display over other apps" permission ({@code
-///SYSTEM_ALERT_WINDOW}, declared by the app and granted by the user in
-///Settings). Without it the bubble is simply not shown.
+/// Needs the "display over other apps" permission ({@code
+/// SYSTEM_ALERT_WINDOW}, declared by the app and granted by the user in
+/// Settings). Without it the bubble is simply not shown.
 ///
-///The setting is saved, so the bubble also works when Flutter is not
-///running. The process stays alive during a call because the system is bound
-///to the in-call service.
+/// The setting is saved, so the bubble also works when Flutter is not
+/// running. The process stays alive during a call because the system is bound
+/// to the in-call service.
 extension type CallBubble._(jni$_.JObject _$this) implements jni$_.JObject {
   static final _class = jni$_.JClass.forName(
     r'dev/telephonykit/telephony_kit/CallBubble',
@@ -6699,8 +8771,8 @@ extension type CallBubble._(jni$_.JObject _$this) implements jni$_.JObject {
   /// from: `static public void setLabel(java.lang.String key, java.lang.String value)`
   ///
   /// Replaces one label. Keys: answer, decline, mute, unmute, speaker, end,
-  ///open, hold, resume, bluetooth, swap, keypad, endAndAnswer, incoming,
-  ///onHold, calling. Unknown keys are ignored.
+  /// open, hold, resume, bluetooth, swap, keypad, endAndAnswer, incoming,
+  /// onHold, calling. Unknown keys are ignored.
   static void setLabel(jni$_.JString? key, jni$_.JString? value) {
     final _$$classRef = _class.reference;
     final _$key = key?.reference ?? jni$_.jNullReference;
@@ -6785,8 +8857,8 @@ final class $CallBubble$Type$ extends jni$_.JType<CallBubble> {
 ///
 /// Receives call events from CallManager.
 ///
-///Implemented from Dart through jnigen. All callbacks are delivered on the
-///Android main thread and must return quickly.
+/// Implemented from Dart through jnigen. All callbacks are delivered on the
+/// Android main thread and must return quickly.
 extension type CallEventListener._(jni$_.JObject _$this)
     implements jni$_.JObject {
   static final _class = jni$_.JClass.forName(
@@ -7027,8 +9099,8 @@ extension CallEventListener$$Methods on CallEventListener {
   /// from: `public abstract void onCallDisconnected(java.lang.String callId, int code, java.lang.String label, java.lang.String reason)`
   ///
   /// A call ended. {@code code} is one of {@code android.telecom.DisconnectCause}
-  ///codes, {@code label} a short text for the user (may be empty) and {@code
-  ///reason} a technical reason for logs. Sent just before \#onCallRemoved.
+  /// codes, {@code label} a short text for the user (may be empty) and {@code
+  /// reason} a technical reason for logs. Sent just before \#onCallRemoved.
   void onCallDisconnected(
     jni$_.JString? callId,
     core$_.int code,
@@ -7078,8 +9150,8 @@ extension CallEventListener$$Methods on CallEventListener {
   /// from: `public abstract void onPostDialWait(java.lang.String callId, java.lang.String remaining)`
   ///
   /// The dialed number had a wait character (';'). Ask the user, then call
-  ///CallManager\#continuePostDial. {@code remaining} is the digits
-  ///still to send.
+  /// CallManager\#continuePostDial. {@code remaining} is the digits
+  /// still to send.
   void onPostDialWait(jni$_.JString? callId, jni$_.JString? remaining) {
     final _$$selfRef = reference;
     final _$callId = callId?.reference ?? jni$_.jNullReference;
@@ -7153,7 +9225,7 @@ extension CallEventListener$$Methods on CallEventListener {
   /// from: `public abstract void onAudioStateChanged(boolean muted, int route)`
   ///
   /// The audio state changed. {@code route} is one of
-  ///{@code android.telecom.CallAudioState.ROUTE_*}.
+  /// {@code android.telecom.CallAudioState.ROUTE_*}.
   void onAudioStateChanged(core$_.bool muted, core$_.int route) {
     final _$$selfRef = reference;
     _onAudioStateChanged(
@@ -7190,9 +9262,9 @@ extension CallEventListener$$Methods on CallEventListener {
   /// from: `public abstract void onShowCallScreen(java.lang.String callId)`
   ///
   /// The user asked to see the call screen: they answered from the
-  ///notification, tapped the call notification, or tapped Open on the call
-  ///bubble. {@code callId} is the call to show, or empty for the current
-  ///call. The app is being brought to the front.
+  /// notification, tapped the call notification, or tapped Open on the call
+  /// bubble. {@code callId} is the call to show, or empty for the current
+  /// call. The app is being brought to the front.
   void onShowCallScreen(jni$_.JString? callId) {
     final _$$selfRef = reference;
     final _$callId = callId?.reference ?? jni$_.jNullReference;
@@ -7354,7 +9426,7 @@ final class $CallEventListener$Type$ extends jni$_.JType<CallEventListener> {
 /// from: `dev.telephonykit.telephony_kit.CallManager`
 ///
 /// Tracks calls reported by TelephonyKitInCallService and exposes
-///simple, id based controls that are easy to call from Dart through jnigen.
+/// simple, id based controls that are easy to call from Dart through jnigen.
 extension type CallManager._(jni$_.JObject _$this) implements jni$_.JObject {
   static final _class = jni$_.JClass.forName(
     r'dev/telephonykit/telephony_kit/CallManager',
@@ -7472,8 +9544,8 @@ extension type CallManager._(jni$_.JObject _$this) implements jni$_.JObject {
   /// from: `static public void setShowCallNotifications(boolean enabled)`
   ///
   /// Whether incoming and ongoing call notifications are shown (default true).
-  ///The incoming notification has answer and decline buttons and opens the
-  ///app full screen on the lock screen.
+  /// The incoming notification has answer and decline buttons and opens the
+  /// app full screen on the lock screen.
   static set showCallNotifications(core$_.bool enabled) {
     final _$$classRef = _class.reference;
     _set$showCallNotifications(
@@ -7509,8 +9581,8 @@ extension type CallManager._(jni$_.JObject _$this) implements jni$_.JObject {
   /// from: `static public void setProximitySensorEnabled(boolean enabled)`
   ///
   /// Whether the screen turns off when the phone is near the ear during a
-  ///call (default true). Only applies to calls that are active or dialing
-  ///with audio on the earpiece or a wired headset.
+  /// call (default true). Only applies to calls that are active or dialing
+  /// with audio on the earpiece or a wired headset.
   static set proximitySensorEnabled(core$_.bool enabled) {
     final _$$classRef = _class.reference;
     _set$proximitySensorEnabled(
@@ -7948,8 +10020,8 @@ extension type CallManager._(jni$_.JObject _$this) implements jni$_.JObject {
   /// The returned object must be released after use, by calling the [release] method.
   ///
   /// The id of a call that rings while another call is live (call waiting),
-  ///or null. Android has no separate state for it: the call is ringing and
-  ///another top level call is active, on hold or dialing.
+  /// or null. Android has no separate state for it: the call is ringing and
+  /// another top level call is active, on hold or dialing.
   static jni$_.JString? get waitingCallId {
     final _$$classRef = _class.reference;
     return _get$waitingCallId(
@@ -7984,8 +10056,8 @@ extension type CallManager._(jni$_.JObject _$this) implements jni$_.JObject {
   /// from: `static public boolean answerAndEndActive(java.lang.String callId)`
   ///
   /// Answers a waiting call and ends the active call (and dialing ones)
-  ///first. Held calls stay on hold. Plain \#answer holds the active
-  ///call instead.
+  /// first. Held calls stay on hold. Plain \#answer holds the active
+  /// call instead.
   static core$_.bool answerAndEndActive(jni$_.JString? callId) {
     final _$$classRef = _class.reference;
     final _$callId = callId?.reference ?? jni$_.jNullReference;
@@ -8061,7 +10133,7 @@ extension type CallManager._(jni$_.JObject _$this) implements jni$_.JObject {
   /// from: `static public boolean rejectWithMessage(java.lang.String callId, java.lang.String message)`
   ///
   /// Rejects a ringing call and sends {@code message} to the caller as a text
-  ///message. Telecom sends it; the app needs no SMS permission.
+  /// message. Telecom sends it; the app needs no SMS permission.
   static core$_.bool rejectWithMessage(
     jni$_.JString? callId,
     jni$_.JString? message,
@@ -8104,7 +10176,7 @@ extension type CallManager._(jni$_.JObject _$this) implements jni$_.JObject {
   /// The returned object must be released after use, by calling the [release] method.
   ///
   /// The quick reply texts Telecom offers for a ringing call (the user's
-  ///"respond via message" settings), or an empty array if not loaded yet.
+  /// "respond via message" settings), or an empty array if not loaded yet.
   static jni$_.JArray<jni$_.JString?>? getCannedTextResponses(
     jni$_.JString? callId,
   ) {
@@ -8396,7 +10468,7 @@ extension type CallManager._(jni$_.JObject _$this) implements jni$_.JObject {
   /// The returned object must be released after use, by calling the [release] method.
   ///
   /// Digits waiting to be sent after a wait character (';') in the dialed
-  ///number, or "" when the call is not waiting.
+  /// number, or "" when the call is not waiting.
   static jni$_.JString? getPostDialRemaining(jni$_.JString? callId) {
     final _$$classRef = _class.reference;
     final _$callId = callId?.reference ?? jni$_.jNullReference;
@@ -8434,7 +10506,7 @@ extension type CallManager._(jni$_.JObject _$this) implements jni$_.JObject {
   /// from: `static public boolean continuePostDial(java.lang.String callId, boolean proceed)`
   ///
   /// Answers a post-dial wait: {@code proceed} true sends the remaining
-  ///digits, false drops them. Returns false if the call is unknown.
+  /// digits, false drops them. Returns false if the call is unknown.
   static core$_.bool continuePostDial(
     jni$_.JString? callId,
     core$_.bool proceed,
@@ -8475,8 +10547,8 @@ extension type CallManager._(jni$_.JObject _$this) implements jni$_.JObject {
   /// from: `static public int getDisconnectCode(java.lang.String callId)`
   ///
   /// Why the call ended, one of {@code android.telecom.DisconnectCause} codes
-  ///(for example BUSY is 7), or -1 if it has not ended. Still available for a
-  ///while after the call was removed.
+  /// (for example BUSY is 7), or -1 if it has not ended. Still available for a
+  /// while after the call was removed.
   static core$_.int getDisconnectCode(jni$_.JString? callId) {
     final _$$classRef = _class.reference;
     final _$callId = callId?.reference ?? jni$_.jNullReference;
@@ -8625,8 +10697,8 @@ extension type CallManager._(jni$_.JObject _$this) implements jni$_.JObject {
   /// The returned object must be released after use, by calling the [release] method.
   ///
   /// Ids of the phone accounts the user can pick for a call in {@code
-  ///STATE_SELECT_PHONE_ACCOUNT} (an outgoing call on a multi SIM device with
-  ///no default SIM). Empty if the call is unknown.
+  /// STATE_SELECT_PHONE_ACCOUNT} (an outgoing call on a multi SIM device with
+  /// no default SIM). Empty if the call is unknown.
   static jni$_.JArray<jni$_.JString?>? getSelectablePhoneAccountIds(
     jni$_.JString? callId,
   ) {
@@ -8713,7 +10785,7 @@ extension type CallManager._(jni$_.JObject _$this) implements jni$_.JObject {
   /// from: `static public int getPhoneAccountSlot(android.content.Context context, java.lang.String accountId)`
   ///
   /// The SIM slot (0 based) of a call capable phone account, or -1 when
-  ///unknown or before Android 11.
+  /// unknown or before Android 11.
   static core$_.int getPhoneAccountSlot(
     Context? context,
     jni$_.JString? accountId,
@@ -8873,8 +10945,8 @@ extension type CallManager._(jni$_.JObject _$this) implements jni$_.JObject {
   /// from: `static public boolean selectPhoneAccount(java.lang.String callId, java.lang.String accountId, boolean setDefault)`
   ///
   /// Places a call that waits in {@code STATE_SELECT_PHONE_ACCOUNT} on the
-  ///account with this id. {@code setDefault} also makes it the default for
-  ///calls. Returns false if the call or account is unknown.
+  /// account with this id. {@code setDefault} also makes it the default for
+  /// calls. Returns false if the call or account is unknown.
   static core$_.bool selectPhoneAccount(
     jni$_.JString? callId,
     jni$_.JString? accountId,
@@ -8995,7 +11067,7 @@ extension type CallManager._(jni$_.JObject _$this) implements jni$_.JObject {
   /// from: `static public int getNumberVerification(java.lang.String callId)`
   ///
   /// STIR/SHAKEN result for the caller's number: 0 not verified, 1 passed, 2
-  ///failed, or -1 when unknown or before Android 11.
+  /// failed, or -1 when unknown or before Android 11.
   static core$_.int getNumberVerification(jni$_.JString? callId) {
     final _$$classRef = _class.reference;
     final _$callId = callId?.reference ?? jni$_.jNullReference;
@@ -9701,7 +11773,7 @@ extension type CallManager._(jni$_.JObject _$this) implements jni$_.JObject {
   /// from: `static public boolean swapCalls()`
   ///
   /// Swaps between an active and a held call: holds the active one and
-  ///resumes the other. Use for call waiting.
+  /// resumes the other. Use for call waiting.
   static core$_.bool swapCalls() {
     final _$$classRef = _class.reference;
     return _swapCalls(_$$classRef.pointer, _id_swapCalls.pointer).boolean;
@@ -9834,7 +11906,7 @@ extension type CallManager._(jni$_.JObject _$this) implements jni$_.JObject {
   /// The returned object must be released after use, by calling the [release] method.
   ///
   /// The name of a Bluetooth device, or an empty string. Needs
-  ///BLUETOOTH_CONNECT on Android 12+.
+  /// BLUETOOTH_CONNECT on Android 12+.
   static jni$_.JString? getBluetoothDeviceName(jni$_.JString? address) {
     final _$$classRef = _class.reference;
     final _$address = address?.reference ?? jni$_.jNullReference;
@@ -9939,8 +12011,8 @@ extension type CallManager._(jni$_.JObject _$this) implements jni$_.JObject {
   /// The returned object must be released after use, by calling the [release] method.
   ///
   /// The call the user asked to see from a notification or the call bubble
-  ///since the last call, or null. An empty string means "the current call".
-  ///Clears the request, so each one is handled once.
+  /// since the last call, or null. An empty string means "the current call".
+  /// Clears the request, so each one is handled once.
   static jni$_.JString? takeCallScreenRequest() {
     final _$$classRef = _class.reference;
     return _takeCallScreenRequest(
@@ -9963,8 +12035,8 @@ final class $CallManager$Type$ extends jni$_.JType<CallManager> {
 ///
 /// Block rules applied by TelephonyKitCallScreeningService.
 ///
-///Rules are saved in SharedPreferences so they work even when the Flutter
-///app is not running.
+/// Rules are saved in SharedPreferences so they work even when the Flutter
+/// app is not running.
 extension type CallScreening._(jni$_.JObject _$this) implements jni$_.JObject {
   static final _class = jni$_.JClass.forName(
     r'dev/telephonykit/telephony_kit/CallScreening',
@@ -10562,8 +12634,8 @@ extension type CallScreening._(jni$_.JObject _$this) implements jni$_.JObject {
   /// from: `static public boolean isEmergencyNumber(android.content.Context context, java.lang.String number)`
   ///
   /// True if {@code number} is an emergency number in the current country,
-  ///such as 112 or 911. Uses {@code TelephonyManager.isEmergencyNumber} on
-  ///Android 10+ and {@code PhoneNumberUtils} before.
+  /// such as 112 or 911. Uses {@code TelephonyManager.isEmergencyNumber} on
+  /// Android 10+ and {@code PhoneNumberUtils} before.
   static core$_.bool isEmergencyNumber(
     Context? context,
     jni$_.JString? number,
@@ -10593,8 +12665,8 @@ final class $CallScreening$Type$ extends jni$_.JType<CallScreening> {
 ///
 /// Receives "something changed" notifications from ChangeMonitor.
 ///
-///Implemented from Dart through jnigen. Callbacks arrive on the Android
-///main thread and must return quickly.
+/// Implemented from Dart through jnigen. Callbacks arrive on the Android
+/// main thread and must return quickly.
 extension type ChangeListener._(jni$_.JObject _$this) implements jni$_.JObject {
   static final _class = jni$_.JClass.forName(
     r'dev/telephonykit/telephony_kit/ChangeListener',
@@ -10743,8 +12815,8 @@ final class $ChangeListener$Type$ extends jni$_.JType<ChangeListener> {
 /// from: `dev.telephonykit.telephony_kit.ChangeMonitor`
 ///
 /// Watches a content provider URI (contacts, call log, SMS) and reports
-///changes. ContentObserver is an abstract class, so it cannot be
-///implemented from Dart.
+/// changes. ContentObserver is an abstract class, so it cannot be
+/// implemented from Dart.
 extension type ChangeMonitor._(jni$_.JObject _$this) implements jni$_.JObject {
   static final _class = jni$_.JClass.forName(
     r'dev/telephonykit/telephony_kit/ChangeMonitor',
@@ -10786,7 +12858,7 @@ extension type ChangeMonitor._(jni$_.JObject _$this) implements jni$_.JObject {
   /// from: `synchronized static public int start(android.content.Context context, java.lang.String uri, dev.telephonykit.telephony_kit.ChangeListener listener)`
   ///
   /// Starts watching {@code uri} (including everything below it). Returns a
-  ///token for \#stop. The caller needs read access to the provider.
+  /// token for \#stop. The caller needs read access to the provider.
   static core$_.int start(
     Context? context,
     jni$_.JString? uri,
@@ -10856,15 +12928,15 @@ final class $ChangeMonitor$Type$ extends jni$_.JType<ChangeMonitor> {
 /// from: `dev.telephonykit.telephony_kit.ContactPager`
 ///
 /// Builds the ordered list of contact ids for a search once, natively, and
-///hands out pages of it.
+/// hands out pages of it.
 ///
-///Scanning thousands of rows through JNI one cell at a time would block
-///the UI, so this class does the scan in Java and keeps only the ids (a few
-///bytes per contact). Dart then loads the details of one page at a time.
+/// Scanning thousands of rows through JNI one cell at a time would block
+/// the UI, so this class does the scan in Java and keeps only the ids (a few
+/// bytes per contact). Dart then loads the details of one page at a time.
 ///
-///Each query keeps a snapshot until \#prepare is called again with
-///{@code refresh} set, so offsets stay stable while the user scrolls even if
-///contacts change. The four most recently used queries are cached.
+/// Each query keeps a snapshot until \#prepare is called again with
+/// {@code refresh} set, so offsets stay stable while the user scrolls even if
+/// contacts change. The four most recently used queries are cached.
 extension type ContactPager._(jni$_.JObject _$this) implements jni$_.JObject {
   static final _class = jni$_.JClass.forName(
     r'dev/telephonykit/telephony_kit/ContactPager',
@@ -10906,8 +12978,8 @@ extension type ContactPager._(jni$_.JObject _$this) implements jni$_.JObject {
   /// from: `synchronized static public int prepare(android.content.Context context, java.lang.String query, boolean refresh)`
   ///
   /// Builds (or, with {@code refresh} false, reuses) the snapshot for
-  ///{@code query} and returns how many contacts match. An empty query matches
-  ///every contact. Needs READ_CONTACTS.
+  /// {@code query} and returns how many contacts match. An empty query matches
+  /// every contact. Needs READ_CONTACTS.
   static core$_.int prepare(
     Context? context,
     jni$_.JString? query,
@@ -10962,7 +13034,7 @@ extension type ContactPager._(jni$_.JObject _$this) implements jni$_.JObject {
   /// The returned object must be released after use, by calling the [release] method.
   ///
   /// Up to {@code limit} contact ids starting at {@code offset}, in list order
-  ///(favorites first, then by name). Builds the snapshot first if needed.
+  /// (favorites first, then by name). Builds the snapshot first if needed.
   static jni$_.JArray<jni$_.JString?>? page(
     Context? context,
     jni$_.JString? query,
@@ -11063,8 +13135,8 @@ extension type ContactTools._(jni$_.JObject _$this) implements jni$_.JObject {
   /// The returned object must be released after use, by calling the [release] method.
   ///
   /// The contact's photo bytes (JPEG or PNG), or an empty array if it has
-  ///none. {@code full} reads the high resolution photo when there is one.
-  ///Needs READ_CONTACTS.
+  /// none. {@code full} reads the high resolution photo when there is one.
+  /// Needs READ_CONTACTS.
   static jni$_.JByteArray? readPhoto(
     Context? context,
     jni$_.JString? contactId,
@@ -11116,8 +13188,8 @@ extension type ContactTools._(jni$_.JObject _$this) implements jni$_.JObject {
   /// from: `static public boolean writePhoto(android.content.Context context, java.lang.String contactId, byte[] bytes)`
   ///
   /// Sets the contact's photo to {@code bytes} (an encoded image), or removes
-  ///it when {@code bytes} is empty. Returns false if the contact does not
-  ///exist. Needs WRITE_CONTACTS.
+  /// it when {@code bytes} is empty. Returns false if the contact does not
+  /// exist. Needs WRITE_CONTACTS.
   static core$_.bool writePhoto(
     Context? context,
     jni$_.JString? contactId,
@@ -11254,8 +13326,8 @@ extension type ContactTools._(jni$_.JObject _$this) implements jni$_.JObject {
   /// from: `static public void insert(android.content.Context context, java.lang.String name, java.lang.String phone, java.lang.String email)`
   ///
   /// Opens the system "new contact" screen, filled with whatever of {@code
-  ///name}, {@code phone} and {@code email} is not empty. The user saves it
-  ///there, so no permission is needed.
+  /// name}, {@code phone} and {@code email} is not empty. The user saves it
+  /// there, so no permission is needed.
   static void insert(
     Context? context,
     jni$_.JString? name,
@@ -11324,8 +13396,8 @@ extension type DeviceTools._(jni$_.JObject _$this) implements jni$_.JObject {
   /// The returned object must be released after use, by calling the [release] method.
   ///
   /// The device's own phone numbers, one {@code subscriptionId<TAB>slot<TAB>number}
-  ///line per active SIM. Numbers are often empty because the carrier did not
-  ///store them. Needs READ_PHONE_NUMBERS (or READ_PHONE_STATE before Android 13).
+  /// line per active SIM. Numbers are often empty because the carrier did not
+  /// store them. Needs READ_PHONE_NUMBERS (or READ_PHONE_STATE before Android 13).
   static jni$_.JArray<jni$_.JString?>? getPhoneNumbers(Context? context) {
     final _$$classRef = _class.reference;
     final _$context = context?.reference ?? jni$_.jNullReference;
@@ -11363,8 +13435,8 @@ extension type DeviceTools._(jni$_.JObject _$this) implements jni$_.JObject {
   /// The returned object must be released after use, by calling the [release] method.
   ///
   /// Nearby cells as a JSON array. Each item has {@code type} (lte, nr, gsm,
-  ///wcdma, cdma), {@code registered}, {@code dbm}, {@code level} and {@code
-  ///cellId} (-1 if unknown). Needs ACCESS_FINE_LOCATION.
+  /// wcdma, cdma), {@code registered}, {@code dbm}, {@code level} and {@code
+  /// cellId} (-1 if unknown). Needs ACCESS_FINE_LOCATION.
   static jni$_.JString? getCellInfoJson(Context? context) {
     final _$$classRef = _class.reference;
     final _$context = context?.reference ?? jni$_.jNullReference;
@@ -11401,7 +13473,7 @@ extension type DeviceTools._(jni$_.JObject _$this) implements jni$_.JObject {
   /// from: `static public int getSignalDbm(android.content.Context context)`
   ///
   /// The signal strength of the serving cell in dBm, or Integer\#MIN_VALUE
-  ///if unknown. Needs Android 10+ and READ_PHONE_STATE.
+  /// if unknown. Needs Android 10+ and READ_PHONE_STATE.
   static core$_.int getSignalDbm(Context? context) {
     final _$$classRef = _class.reference;
     final _$context = context?.reference ?? jni$_.jNullReference;
@@ -11606,10 +13678,10 @@ final class $DeviceTools$Type$ extends jni$_.JType<DeviceTools> {
 /// from: `dev.telephonykit.telephony_kit.DialIntents`
 ///
 /// Reads the number from a dial intent ({@code ACTION_DIAL} or {@code
-///ACTION_VIEW} with a {@code tel:} uri) that opened the activity.
+/// ACTION_VIEW} with a {@code tel:} uri) that opened the activity.
 ///
-///The default dialer must handle these intents. Other apps send them
-///when the user taps a phone number.
+/// The default dialer must handle these intents. Other apps send them
+/// when the user taps a phone number.
 extension type DialIntents._(jni$_.JObject _$this) implements jni$_.JObject {
   static final _class = jni$_.JClass.forName(
     r'dev/telephonykit/telephony_kit/DialIntents',
@@ -11644,8 +13716,8 @@ extension type DialIntents._(jni$_.JObject _$this) implements jni$_.JObject {
   /// The returned object must be released after use, by calling the [release] method.
   ///
   /// Returns the number of the dial intent the activity was started with, or
-  ///an empty string, and marks the intent as handled so the number is only
-  ///returned once. Returns "" for a dial intent without a number.
+  /// an empty string, and marks the intent as handled so the number is only
+  /// returned once. Returns "" for a dial intent without a number.
   static jni$_.JString? takeNumber(Activity? activity) {
     final _$$classRef = _class.reference;
     final _$activity = activity?.reference ?? jni$_.jNullReference;
@@ -11684,7 +13756,7 @@ extension type DialIntents._(jni$_.JObject _$this) implements jni$_.JObject {
   /// The returned object must be released after use, by calling the [release] method.
   ///
   /// Extras for {@code TelecomManager.placeCall}: the SIM to use (or null) and
-  ///the starting video state ({@code VideoProfile.STATE_*}; 0 for audio).
+  /// the starting video state ({@code VideoProfile.STATE_*}; 0 for audio).
   static Bundle? callExtras(PhoneAccountHandle? handle, core$_.int videoState) {
     final _$$classRef = _class.reference;
     final _$handle = handle?.reference ?? jni$_.jNullReference;
@@ -11709,8 +13781,8 @@ final class $DialIntents$Type$ extends jni$_.JType<DialIntents> {
 /// from: `dev.telephonykit.telephony_kit.MissedCallNotifications`
 ///
 /// The missed call notification. As the default dialer the app is asked to
-///show it through TelephonyKitMissedCallReceiver; Telecom then does not
-///show its own.
+/// show it through TelephonyKitMissedCallReceiver; Telecom then does not
+/// show its own.
 extension type MissedCallNotifications._(jni$_.JObject _$this)
     implements jni$_.JObject {
   static final _class = jni$_.JClass.forName(
@@ -11836,6 +13908,251 @@ final class $MissedCallNotifications$Type$
   @core$_.override
   String get signature =>
       r'Ldev/telephonykit/telephony_kit/MissedCallNotifications;';
+}
+
+/// from: `dev.telephonykit.telephony_kit.MmsHelper`
+///
+/// Sends and downloads MMS through Android's SmsManager. Android
+/// connects to the carrier; this class hands it the message file and stores
+/// the result. MmsResultReceiver gets the outcome.
+extension type MmsHelper._(jni$_.JObject _$this) implements jni$_.JObject {
+  static final _class = jni$_.JClass.forName(
+    r'dev/telephonykit/telephony_kit/MmsHelper',
+  );
+
+  /// The type which includes information such as the signature of this class.
+  static const jni$_.JType<MmsHelper> type = $MmsHelper$Type$();
+  static final _id_isAutoDownload = _class.staticMethodId(
+    r'isAutoDownload',
+    r'(Landroid/content/Context;)Z',
+  );
+
+  static final _isAutoDownload =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallStaticBooleanMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public boolean isAutoDownload(android.content.Context context)`
+  ///
+  /// Whether new MMS are downloaded as they arrive (default true).
+  static core$_.bool isAutoDownload(Context? context) {
+    final _$$classRef = _class.reference;
+    final _$context = context?.reference ?? jni$_.jNullReference;
+    return _isAutoDownload(
+      _$$classRef.pointer,
+      _id_isAutoDownload.pointer,
+      _$context.pointer,
+    ).boolean;
+  }
+
+  static final _id_setAutoDownload = _class.staticMethodId(
+    r'setAutoDownload',
+    r'(Landroid/content/Context;Z)V',
+  );
+
+  static final _setAutoDownload =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>, jni$_.Int32)>,
+              )
+            >
+          >('globalEnv_CallStaticVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+            )
+          >();
+
+  /// from: `static public void setAutoDownload(android.content.Context context, boolean enabled)`
+  static void setAutoDownload(Context? context, core$_.bool enabled) {
+    final _$$classRef = _class.reference;
+    final _$context = context?.reference ?? jni$_.jNullReference;
+    _setAutoDownload(
+      _$$classRef.pointer,
+      _id_setAutoDownload.pointer,
+      _$context.pointer,
+      enabled ? 1 : 0,
+    ).check();
+  }
+
+  static final _id_getMaxMessageSize = _class.staticMethodId(
+    r'getMaxMessageSize',
+    r'(Landroid/content/Context;I)I',
+  );
+
+  static final _getMaxMessageSize =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>, jni$_.Int32)>,
+              )
+            >
+          >('globalEnv_CallStaticIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+            )
+          >();
+
+  /// from: `static public int getMaxMessageSize(android.content.Context context, int subscriptionId)`
+  ///
+  /// The largest message in bytes that the carrier accepts.
+  static core$_.int getMaxMessageSize(
+    Context? context,
+    core$_.int subscriptionId,
+  ) {
+    final _$$classRef = _class.reference;
+    final _$context = context?.reference ?? jni$_.jNullReference;
+    return _getMaxMessageSize(
+      _$$classRef.pointer,
+      _id_getMaxMessageSize.pointer,
+      _$context.pointer,
+      subscriptionId,
+    ).integer;
+  }
+
+  static final _id_send = _class.staticMethodId(
+    r'send',
+    r'(Landroid/content/Context;[BILdev/telephonykit/telephony_kit/ResultListener;)V',
+  );
+
+  static final _send =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Int32,
+                    jni$_.Pointer<jni$_.Void>,
+                  )
+                >,
+              )
+            >
+          >('globalEnv_CallStaticVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public void send(android.content.Context context, byte[] pdu, int subscriptionId, dev.telephonykit.telephony_kit.ResultListener listener)`
+  ///
+  /// Sends an encoded MMS. Needs SEND_SMS. As the default SMS app, the
+  /// message is also stored: in the outbox while sending, then as sent or
+  /// failed. Android stores it for other apps.
+  static void send(
+    Context? context,
+    jni$_.JByteArray? pdu,
+    core$_.int subscriptionId,
+    ResultListener? listener,
+  ) {
+    final _$$classRef = _class.reference;
+    final _$context = context?.reference ?? jni$_.jNullReference;
+    final _$pdu = pdu?.reference ?? jni$_.jNullReference;
+    final _$listener = listener?.reference ?? jni$_.jNullReference;
+    _send(
+      _$$classRef.pointer,
+      _id_send.pointer,
+      _$context.pointer,
+      _$pdu.pointer,
+      subscriptionId,
+      _$listener.pointer,
+    ).check();
+  }
+
+  static final _id_download = _class.staticMethodId(
+    r'download',
+    r'(Landroid/content/Context;Ljava/lang/String;Ldev/telephonykit/telephony_kit/ResultListener;)V',
+  );
+
+  static final _download =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Pointer<jni$_.Void>,
+                  )
+                >,
+              )
+            >
+          >('globalEnv_CallStaticVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public void download(android.content.Context context, java.lang.String messageId, dev.telephonykit.telephony_kit.ResultListener listener)`
+  ///
+  /// Downloads a stored message that was not downloaded yet, by row id.
+  static void download(
+    Context? context,
+    jni$_.JString? messageId,
+    ResultListener? listener,
+  ) {
+    final _$$classRef = _class.reference;
+    final _$context = context?.reference ?? jni$_.jNullReference;
+    final _$messageId = messageId?.reference ?? jni$_.jNullReference;
+    final _$listener = listener?.reference ?? jni$_.jNullReference;
+    _download(
+      _$$classRef.pointer,
+      _id_download.pointer,
+      _$context.pointer,
+      _$messageId.pointer,
+      _$listener.pointer,
+    ).check();
+  }
+}
+
+final class $MmsHelper$Type$ extends jni$_.JType<MmsHelper> {
+  @jni$_.internal
+  const $MmsHelper$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Ldev/telephonykit/telephony_kit/MmsHelper;';
 }
 
 /// from: `dev.telephonykit.telephony_kit.NetworkEventListener`
@@ -12041,8 +14358,8 @@ extension NetworkEventListener$$Methods on NetworkEventListener {
   /// from: `public abstract void onNetworkTypeChanged(int networkType, int overrideType)`
   ///
   /// {@code networkType} is a {@code TelephonyManager.NETWORK_TYPE_*} value.
-  ///{@code overrideType} is a {@code TelephonyDisplayInfo.OVERRIDE_NETWORK_TYPE_*}
-  ///value (for example 5G NSA shown on LTE), or 0.
+  /// {@code overrideType} is a {@code TelephonyDisplayInfo.OVERRIDE_NETWORK_TYPE_*}
+  /// value (for example 5G NSA shown on LTE), or 0.
   void onNetworkTypeChanged(core$_.int networkType, core$_.int overrideType) {
     final _$$selfRef = reference;
     _onNetworkTypeChanged(
@@ -12078,8 +14395,8 @@ extension NetworkEventListener$$Methods on NetworkEventListener {
   /// from: `public abstract void onCallStateChanged(int state, java.lang.String number)`
   ///
   /// Device call state: 0 idle, 1 ringing, 2 off hook. Only delivered when
-  ///READ_PHONE_STATE is granted. {@code number} is usually empty on modern
-  ///Android.
+  /// READ_PHONE_STATE is granted. {@code number} is usually empty on modern
+  /// Android.
   void onCallStateChanged(core$_.int state, jni$_.JString? number) {
     final _$$selfRef = reference;
     final _$number = number?.reference ?? jni$_.jNullReference;
@@ -12311,7 +14628,7 @@ extension type NetworkMonitor._(jni$_.JObject _$this) implements jni$_.JObject {
   /// from: `static public int getDataNetworkType(android.content.Context context)`
   ///
   /// The current data network type ({@code TelephonyManager.NETWORK_TYPE_*}),
-  ///or 0 if unknown. Needs READ_PHONE_STATE.
+  /// or 0 if unknown. Needs READ_PHONE_STATE.
   static core$_.int getDataNetworkType(Context? context) {
     final _$$classRef = _class.reference;
     final _$context = context?.reference ?? jni$_.jNullReference;
@@ -12669,8 +14986,8 @@ extension ScreeningListener$$Methods on ScreeningListener {
   /// from: `public abstract void onCallScreened(java.lang.String number, int action, java.lang.String reason)`
   ///
   /// {@code action} is CallScreening\#ACTION_ALLOW,
-  ///CallScreening\#ACTION_SILENCE or CallScreening\#ACTION_REJECT.
-  ///{@code reason} is a short machine readable reason such as "blocked_number".
+  /// CallScreening\#ACTION_SILENCE or CallScreening\#ACTION_REJECT.
+  /// {@code reason} is a short machine readable reason such as "blocked_number".
   void onCallScreened(
     jni$_.JString? number,
     core$_.int action,
@@ -12748,9 +15065,9 @@ final class $ScreeningListener$Type$ extends jni$_.JType<ScreeningListener> {
 /// from: `dev.telephonykit.telephony_kit.SimMonitor`
 ///
 /// Reports when the active SIMs change (a SIM inserted, removed or swapped, an
-///eSIM profile turned on or off). SubscriptionManager.OnSubscriptionsChangedListener is a class, so it cannot
-///be implemented from Dart. Dart reads the SIM list again on each change and
-///works out what changed.
+/// eSIM profile turned on or off). SubscriptionManager.OnSubscriptionsChangedListener is a class, so it cannot
+/// be implemented from Dart. Dart reads the SIM list again on each change and
+/// works out what changed.
 extension type SimMonitor._(jni$_.JObject _$this) implements jni$_.JObject {
   static final _class = jni$_.JClass.forName(
     r'dev/telephonykit/telephony_kit/SimMonitor',
@@ -12787,8 +15104,8 @@ extension type SimMonitor._(jni$_.JObject _$this) implements jni$_.JObject {
   /// from: `static public void start(android.content.Context context, dev.telephonykit.telephony_kit.ChangeListener listener)`
   ///
   /// Starts sending changes to {@code listener} as {@code onChange("sim")}.
-  ///Android also calls it once right after registering. Replaces any earlier
-  ///listener.
+  /// Android also calls it once right after registering. Replaces any earlier
+  /// listener.
   static void start(Context? context, ChangeListener? listener) {
     final _$$classRef = _class.reference;
     final _$context = context?.reference ?? jni$_.jNullReference;
@@ -12885,10 +15202,10 @@ extension type SmsHelper._(jni$_.JObject _$this) implements jni$_.JObject {
   /// from: `static public void send(android.content.Context context, java.lang.String destination, java.lang.String text, int subscriptionId, dev.telephonykit.telephony_kit.ResultListener listener)`
   ///
   /// Sends {@code text} to {@code destination}. Long messages are split into
-  ///parts. Pass a subscription id to pick the SIM, or -1 for the default.
-  ///Needs SEND_SMS. The listener gets the number of parts on success. As
-  ///the default SMS app, the message is also stored: in the outbox while
-  ///sending, then in the sent box (or as failed).
+  /// parts. Pass a subscription id to pick the SIM, or -1 for the default.
+  /// Needs SEND_SMS. The listener gets the number of parts on success. As
+  /// the default SMS app, the message is also stored: in the outbox while
+  /// sending, then in the sent box (or as failed).
   static void send(
     Context? context,
     jni$_.JString? destination,
@@ -12976,8 +15293,8 @@ extension type SmsHelper._(jni$_.JObject _$this) implements jni$_.JObject {
   /// from: `static public boolean requestDefaultLegacy(android.app.Activity activity, int requestCode)`
   ///
   /// Shows the system prompt that makes this app the default SMS app. Use it
-  ///before Android 10; from Android 10 the SMS role is requested instead.
-  ///Returns false if there is no activity.
+  /// before Android 10; from Android 10 the SMS role is requested instead.
+  /// Returns false if there is no activity.
   static core$_.bool requestDefaultLegacy(
     Activity? activity,
     core$_.int requestCode,
@@ -13005,9 +15322,9 @@ final class $SmsHelper$Type$ extends jni$_.JType<SmsHelper> {
 /// from: `dev.telephonykit.telephony_kit.SmsIntents`
 ///
 /// Reads what an SMS intent that opened the activity asks for: a {@code
-///SENDTO}, {@code SEND} or {@code VIEW} intent with an {@code sms:}, {@code
-///smsto:}, {@code mms:} or {@code mmsto:} uri, or a tap on a message
-///notification.
+/// SENDTO}, {@code SEND} or {@code VIEW} intent with an {@code sms:}, {@code
+/// smsto:}, {@code mms:} or {@code mmsto:} uri, or a tap on a message
+/// notification.
 extension type SmsIntents._(jni$_.JObject _$this) implements jni$_.JObject {
   static final _class = jni$_.JClass.forName(
     r'dev/telephonykit/telephony_kit/SmsIntents',
@@ -13042,9 +15359,9 @@ extension type SmsIntents._(jni$_.JObject _$this) implements jni$_.JObject {
   /// The returned object must be released after use, by calling the [release] method.
   ///
   /// Returns {@code [recipients, body, fromNotification]} for an SMS intent
-  ///the activity was started with, or null, and marks it handled so it is
-  ///returned once. Recipients are separated by {@code ;}. {@code
-  ///fromNotification} is "1" when the user tapped a message notification.
+  /// the activity was started with, or null, and marks it handled so it is
+  /// returned once. Recipients are separated by {@code ;}. {@code
+  /// fromNotification} is "1" when the user tapped a message notification.
   static jni$_.JArray<jni$_.JString?>? takeRequest(Activity? activity) {
     final _$$classRef = _class.reference;
     final _$activity = activity?.reference ?? jni$_.jNullReference;
@@ -13068,9 +15385,9 @@ final class $SmsIntents$Type$ extends jni$_.JType<SmsIntents> {
 /// from: `dev.telephonykit.telephony_kit.SmsNotifications`
 ///
 /// New message notifications. Android shows none while the app is the default
-///SMS app, so TelephonyKitSmsDeliverReceiver shows them here, one per
-///sender. Tapping one opens the app; SmsIntents\#takeRequest then
-///returns the sender.
+/// SMS app, so TelephonyKitSmsDeliverReceiver shows them here, one per
+/// sender. Tapping one opens the app; SmsIntents\#takeRequest then
+/// returns the sender.
 extension type SmsNotifications._(jni$_.JObject _$this)
     implements jni$_.JObject {
   static final _class = jni$_.JClass.forName(
@@ -13081,7 +15398,7 @@ extension type SmsNotifications._(jni$_.JObject _$this)
   static const jni$_.JType<SmsNotifications> type = $SmsNotifications$Type$();
   static final _id_setLabels = _class.staticMethodId(
     r'setLabels',
-    r'(Ljava/lang/String;Ljava/lang/String;)V',
+    r'(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V',
   );
 
   static final _setLabels =
@@ -13091,7 +15408,11 @@ extension type SmsNotifications._(jni$_.JObject _$this)
                 jni$_.Pointer<jni$_.Void>,
                 jni$_.JMethodIDPtr,
                 jni$_.VarArgs<
-                  (jni$_.Pointer<jni$_.Void>, jni$_.Pointer<jni$_.Void>)
+                  (
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Pointer<jni$_.Void>,
+                  )
                 >,
               )
             >
@@ -13102,22 +15423,30 @@ extension type SmsNotifications._(jni$_.JObject _$this)
               jni$_.JMethodIDPtr,
               jni$_.Pointer<jni$_.Void>,
               jni$_.Pointer<jni$_.Void>,
+              jni$_.Pointer<jni$_.Void>,
             )
           >();
 
-  /// from: `static public void setLabels(java.lang.String copyCode, java.lang.String codeCopied)`
+  /// from: `static public void setLabels(java.lang.String copyCode, java.lang.String codeCopied, java.lang.String mms)`
   ///
-  /// Replaces the labels of the "Copy code" button and of the message shown
-  ///after copying, for example with translations. Not saved.
-  static void setLabels(jni$_.JString? copyCode, jni$_.JString? codeCopied) {
+  /// Replaces the labels of the "Copy code" button, of the message shown
+  /// after copying and of an MMS without text, for example with
+  /// translations. Not saved.
+  static void setLabels(
+    jni$_.JString? copyCode,
+    jni$_.JString? codeCopied,
+    jni$_.JString? mms,
+  ) {
     final _$$classRef = _class.reference;
     final _$copyCode = copyCode?.reference ?? jni$_.jNullReference;
     final _$codeCopied = codeCopied?.reference ?? jni$_.jNullReference;
+    final _$mms = mms?.reference ?? jni$_.jNullReference;
     _setLabels(
       _$$classRef.pointer,
       _id_setLabels.pointer,
       _$copyCode.pointer,
       _$codeCopied.pointer,
+      _$mms.pointer,
     ).check();
   }
 
@@ -13148,7 +15477,7 @@ extension type SmsNotifications._(jni$_.JObject _$this)
   /// The returned object must be released after use, by calling the [release] method.
   ///
   /// The one-time code (OTP) in a message, digits only, or an empty string.
-  ///New message notifications offer a "Copy code" button when there is one.
+  /// New message notifications offer a "Copy code" button when there is one.
   static jni$_.JString? findOneTimeCode(jni$_.JString? body) {
     final _$$classRef = _class.reference;
     final _$body = body?.reference ?? jni$_.jNullReference;
@@ -13323,8 +15652,8 @@ final class $SmsNotifications$Type$ extends jni$_.JType<SmsNotifications> {
 /// from: `dev.telephonykit.telephony_kit.SmsStore`
 ///
 /// Writes messages to Android's SMS provider. Only the default SMS app may do
-///this, and it must: Android stores neither the messages it delivers to that
-///app nor the ones that app sends.
+/// this, and it must: Android stores neither the messages it delivers to that
+/// app nor the ones that app sends.
 extension type SmsStore._(jni$_.JObject _$this) implements jni$_.JObject {
   static final _class = jni$_.JClass.forName(
     r'dev/telephonykit/telephony_kit/SmsStore',
@@ -13424,7 +15753,7 @@ extension type UssdHelper._(jni$_.JObject _$this) implements jni$_.JObject {
   /// from: `static public void send(android.content.Context context, java.lang.String code, int subscriptionId, dev.telephonykit.telephony_kit.ResultListener listener)`
   ///
   /// Sends {@code code}. Pass a subscription id to use a specific SIM, or -1
-  ///for the default. Needs CALL_PHONE and Android 8.0+.
+  /// for the default. Needs CALL_PHONE and Android 8.0+.
   static void send(
     Context? context,
     jni$_.JString? code,
@@ -13849,6 +16178,132 @@ final class $Spannable$Type$ extends jni$_.JType<Spannable> {
   @jni$_.internal
   @core$_.override
   String get signature => r'Landroid/text/Spannable;';
+}
+
+/// from: `java.io.File`
+///
+/// WARNING: File is a stub. To generate bindings for this class, include
+/// java.io.File in your config's classes list.
+///
+extension type File._(jni$_.JObject _$this) implements jni$_.JObject {
+  static const jni$_.JType<File> type = $File$Type$();
+}
+
+final class $File$Type$ extends jni$_.JType<File> {
+  @jni$_.internal
+  const $File$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Ljava/io/File;';
+}
+
+/// from: `java.io.FileDescriptor`
+///
+/// WARNING: FileDescriptor is a stub. To generate bindings for this class, include
+/// java.io.FileDescriptor in your config's classes list.
+///
+extension type FileDescriptor._(jni$_.JObject _$this) implements jni$_.JObject {
+  static const jni$_.JType<FileDescriptor> type = $FileDescriptor$Type$();
+}
+
+final class $FileDescriptor$Type$ extends jni$_.JType<FileDescriptor> {
+  @jni$_.internal
+  const $FileDescriptor$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Ljava/io/FileDescriptor;';
+}
+
+/// from: `android.graphics.Picture`
+///
+/// WARNING: Picture is a stub. To generate bindings for this class, include
+/// android.graphics.Picture in your config's classes list.
+///
+extension type Picture._(jni$_.JObject _$this) implements jni$_.JObject {
+  static const jni$_.JType<Picture> type = $Picture$Type$();
+}
+
+final class $Picture$Type$ extends jni$_.JType<Picture> {
+  @jni$_.internal
+  const $Picture$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Landroid/graphics/Picture;';
+}
+
+/// from: `android.util.DisplayMetrics`
+///
+/// WARNING: DisplayMetrics is a stub. To generate bindings for this class, include
+/// android.util.DisplayMetrics in your config's classes list.
+///
+extension type DisplayMetrics._(jni$_.JObject _$this) implements jni$_.JObject {
+  static const jni$_.JType<DisplayMetrics> type = $DisplayMetrics$Type$();
+}
+
+final class $DisplayMetrics$Type$ extends jni$_.JType<DisplayMetrics> {
+  @jni$_.internal
+  const $DisplayMetrics$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Landroid/util/DisplayMetrics;';
+}
+
+/// from: `android.graphics.ColorSpace`
+///
+/// WARNING: ColorSpace is a stub. To generate bindings for this class, include
+/// android.graphics.ColorSpace in your config's classes list.
+///
+extension type ColorSpace._(jni$_.JObject _$this) implements jni$_.JObject {
+  static const jni$_.JType<ColorSpace> type = $ColorSpace$Type$();
+}
+
+final class $ColorSpace$Type$ extends jni$_.JType<ColorSpace> {
+  @jni$_.internal
+  const $ColorSpace$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Landroid/graphics/ColorSpace;';
+}
+
+/// from: `java.lang.Enum`
+///
+/// WARNING: Enum is a stub. To generate bindings for this class, include
+/// java.lang.Enum in your config's classes list.
+///
+extension type Enum._(jni$_.JObject _$this) implements jni$_.JObject {
+  static const jni$_.JType<Enum> type = $Enum$Type$();
+}
+
+final class $Enum$Type$ extends jni$_.JType<Enum> {
+  @jni$_.internal
+  const $Enum$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Ljava/lang/Enum;';
+}
+
+/// from: `java.io.Flushable`
+///
+/// WARNING: Flushable is a stub. To generate bindings for this class, include
+/// java.io.Flushable in your config's classes list.
+///
+extension type Flushable._(jni$_.JObject _$this) implements jni$_.JObject {
+  static const jni$_.JType<Flushable> type = $Flushable$Type$();
+}
+
+final class $Flushable$Type$ extends jni$_.JType<Flushable> {
+  @jni$_.internal
+  const $Flushable$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Ljava/io/Flushable;';
 }
 
 /// from: `java.util.Locale`

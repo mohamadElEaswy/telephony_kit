@@ -1,6 +1,8 @@
 /// Data types returned by `TelephonyKit`.
 library;
 
+import 'dart:typed_data';
+
 import 'analysis.dart' show normalizedNumber, sameNumberDigits;
 
 /// The state of a call, mirroring `android.telecom.Call.STATE_*`.
@@ -1518,7 +1520,29 @@ class MmsPart {
   String toString() => 'MmsPart($contentType)';
 }
 
-/// A multimedia message (MMS), read only.
+/// A picture, video or other file to send with `TelephonyKit.sendMms`.
+class MmsAttachment {
+  const MmsAttachment({
+    required this.contentType,
+    required this.data,
+    this.name = '',
+  });
+
+  /// The MIME type, such as `image/jpeg`, `video/3gpp` or `text/x-vcard`.
+  final String contentType;
+
+  /// The file's bytes.
+  final Uint8List data;
+
+  /// The file name. Letters outside ASCII are replaced, because many phones
+  /// do not accept them.
+  final String name;
+
+  @override
+  String toString() => 'MmsAttachment($contentType, ${data.length} bytes)';
+}
+
+/// A multimedia message (MMS).
 class MmsMessage {
   const MmsMessage({
     required this.id,
@@ -1529,6 +1553,11 @@ class MmsMessage {
     required this.isIncoming,
     required this.isRead,
     required this.parts,
+    this.recipients = const [],
+    this.type = SmsType.unknown,
+    this.isDownloaded = true,
+    this.size = 0,
+    this.expires,
   });
 
   /// The row id.
@@ -1543,8 +1572,13 @@ class MmsMessage {
   /// The subject, or an empty string.
   final String subject;
 
-  /// The other parties' numbers.
+  /// The other parties: the sender of a received message, or the recipients
+  /// of a sent one.
   final List<String> addresses;
+
+  /// Everyone the message was sent to. For a received group message this
+  /// includes this phone's own number.
+  final List<String> recipients;
 
   /// Whether it was received.
   final bool isIncoming;
@@ -1552,8 +1586,21 @@ class MmsMessage {
   /// Whether the user has read it.
   final bool isRead;
 
-  /// The text and attachments.
+  /// The text and attachments. Empty until the message is downloaded.
   final List<MmsPart> parts;
+
+  /// Inbox, sent, outbox (being sent) or failed.
+  final SmsType type;
+
+  /// False for a message that is still on the carrier's server. Get it with
+  /// `TelephonyKit.downloadMms`.
+  final bool isDownloaded;
+
+  /// The size in bytes that the carrier announced, or 0.
+  final int size;
+
+  /// When the carrier deletes a message that is not downloaded.
+  final DateTime? expires;
 
   /// All text parts joined.
   String get text => parts.where((p) => p.isText).map((p) => p.text).join('\n');
@@ -1757,6 +1804,7 @@ class SmsNotificationLabels {
   const SmsNotificationLabels({
     this.copyCode = 'Copy code',
     this.codeCopied = 'Code copied',
+    this.mms = 'Multimedia message',
   });
 
   /// The button on a message with a one-time code. The code follows it, as
@@ -1766,6 +1814,9 @@ class SmsNotificationLabels {
   /// Shown after copying, on Android 12 and older (Android 13+ shows its own
   /// confirmation).
   final String codeCopied;
+
+  /// Shown for an MMS that has no text or is not downloaded yet.
+  final String mms;
 }
 
 /// The country of an international phone number. See

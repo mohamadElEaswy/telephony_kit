@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/services.dart';
-
+import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:telephony_kit/telephony_kit.dart';
 
@@ -28,7 +28,7 @@ class _MessagesPageState extends State<MessagesPage>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     if (_telephony.hasPermission(TelephonyPermission.readSms)) {
-      _changes = _telephony.smsChanges.listen((_) {
+      _changes = _telephony.messageChanges.listen((_) {
         if (mounted) setState(() {});
       });
     }
@@ -129,7 +129,7 @@ class _MessagesPageState extends State<MessagesPage>
   }
 
   Widget _threads() {
-    final threads = _telephony.getSmsThreads(messageLimit: 500);
+    final threads = _telephony.getSmsThreads(messageLimit: 500, mmsLimit: 50);
     if (threads.isEmpty) return const Center(child: Text('No messages.'));
     return ListView.builder(
       itemCount: threads.length,
@@ -143,7 +143,7 @@ class _MessagesPageState extends State<MessagesPage>
             style: TextStyle(fontWeight: unread ? FontWeight.bold : null),
           ),
           subtitle: Text(
-            t.snippet,
+            t.snippet.isEmpty ? 'Picture or file' : t.snippet,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
@@ -226,11 +226,12 @@ class _ConversationPageState extends State<ConversationPage> {
   final _reply = TextEditingController();
   StreamSubscription<void>? _changes;
   bool _sending = false;
+  MmsAttachment? _attachment;
 
   @override
   void initState() {
     super.initState();
-    _changes = _telephony.smsChanges.listen((_) {
+    _changes = _telephony.messageChanges.listen((_) {
       if (mounted) setState(_markRead);
     });
     _markRead();
@@ -243,14 +244,19 @@ class _ConversationPageState extends State<ConversationPage> {
     super.dispose();
   }
 
-  List<SmsMessage> _messages() {
-    final all = _telephony.searchSms(query: widget.address, limit: 300);
-    return [
-      for (final m in all)
-        if (m.address == widget.address ||
-            _telephony.isSamePhoneNumber(m.address, widget.address))
-          m,
-    ].reversed.toList();
+  bool _sameAddress(String address) =>
+      address == widget.address ||
+      _telephony.isSamePhoneNumber(address, widget.address);
+
+  /// SMS and MMS with this person, oldest first.
+  List<_Message> _messages() {
+    final messages = [
+      for (final m in _telephony.searchSms(query: widget.address, limit: 300))
+        if (_sameAddress(m.address)) _Message.sms(m),
+      for (final m in _telephony.getMmsMessages(limit: 100))
+        if (m.addresses.any(_sameAddress)) _Message.mms(m),
+    ];
+    return messages..sort((a, b) => a.date.compareTo(b.date));
   }
 
   void _markRead() {
@@ -265,21 +271,62 @@ class _ConversationPageState extends State<ConversationPage> {
     }
   }
 
+  Future<void> _pickPicture() async {
+    final picture = await ImagePicker().pickImage(source: ImageSource.gallery);
+    if (picture == null) return;
+    final attachment = MmsAttachment(
+      contentType: picture.mimeType ?? _typeOf(picture.name),
+      name: picture.name,
+      data: await picture.readAsBytes(),
+    );
+    if (mounted) setState(() => _attachment = attachment);
+  }
+
+  static String _typeOf(String name) =>
+      switch (name.split('.').last.toLowerCase()) {
+        'png' => 'image/png',
+        'gif' => 'image/gif',
+        'webp' => 'image/webp',
+        _ => 'image/jpeg',
+      };
+
   Future<void> _send() async {
     final text = _reply.text;
-    if (text.isEmpty || _sending) return;
+    final attachment = _attachment;
+    if ((text.isEmpty && attachment == null) || _sending) return;
     setState(() => _sending = true);
     try {
-      await _telephony.sendSms(widget.address, text);
-      _reply.clear();
-    } on TelephonyException catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(e.message)));
+      if (attachment == null) {
+        await _telephony.sendSms(widget.address, text);
+      } else {
+        await _telephony.sendMms(
+          [widget.address],
+          text: text,
+          attachments: [attachment],
+        );
       }
+      _reply.clear();
+      _attachment = null;
+    } on TelephonyException catch (e) {
+      _showError(e);
     }
     if (mounted) setState(() => _sending = false);
+  }
+
+  Future<void> _download(MmsMessage message) async {
+    try {
+      await _telephony.downloadMms(message.id);
+    } on TelephonyException catch (e) {
+      _showError(e);
+    }
+    if (mounted) setState(() {});
+  }
+
+  void _showError(TelephonyException e) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(e.message)));
   }
 
   @override
@@ -298,6 +345,7 @@ class _ConversationPageState extends State<ConversationPage> {
                 final m = messages[messages.length - 1 - i];
                 final mine = m.type != SmsType.inbox;
                 return Align(
+                  key: ValueKey(m.mms?.id ?? '${m.date} ${m.body}'),
                   alignment: mine
                       ? Alignment.centerRight
                       : Alignment.centerLeft,
@@ -317,7 +365,12 @@ class _ConversationPageState extends State<ConversationPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        SelectableText(m.body),
+                        if (m.mms case final mms?)
+                          _MmsContent(
+                            message: mms,
+                            onDownload: () => _download(mms),
+                          ),
+                        if (m.body.isNotEmpty) SelectableText(m.body),
                         if (extractOneTimeCode(m.body) case final code?)
                           TextButton.icon(
                             onPressed: () =>
@@ -341,11 +394,26 @@ class _ConversationPageState extends State<ConversationPage> {
               },
             ),
           ),
+          if (_attachment case final attachment?)
+            ListTile(
+              leading: Image.memory(attachment.data, width: 48, height: 48),
+              title: Text(attachment.name),
+              subtitle: const Text('Sent as MMS'),
+              trailing: IconButton(
+                onPressed: () => setState(() => _attachment = null),
+                icon: const Icon(Icons.close),
+              ),
+            ),
           SafeArea(
             child: Padding(
               padding: const EdgeInsets.all(8),
               child: Row(
                 children: [
+                  IconButton(
+                    onPressed: _sending ? null : _pickPicture,
+                    icon: const Icon(Icons.add_photo_alternate_outlined),
+                    tooltip: 'Add a picture',
+                  ),
                   Expanded(
                     child: TextField(
                       controller: _reply,
@@ -359,7 +427,12 @@ class _ConversationPageState extends State<ConversationPage> {
                   ),
                   IconButton(
                     onPressed: _sending ? null : _send,
-                    icon: const Icon(Icons.send),
+                    icon: _sending
+                        ? const SizedBox.square(
+                            dimension: 20,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Icon(Icons.send),
                   ),
                 ],
               ),
@@ -367,6 +440,81 @@ class _ConversationPageState extends State<ConversationPage> {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// An SMS or an MMS in a conversation.
+class _Message {
+  _Message.sms(SmsMessage m)
+    : mms = null,
+      body = m.body,
+      date = m.date,
+      type = m.type,
+      isRead = m.isRead,
+      threadId = m.threadId;
+
+  _Message.mms(MmsMessage m)
+    : mms = m,
+      body = m.text,
+      date = m.date,
+      type = m.type,
+      isRead = m.isRead,
+      threadId = m.threadId;
+
+  final MmsMessage? mms;
+  final String body;
+  final DateTime date;
+  final SmsType type;
+  final bool isRead;
+  final String threadId;
+}
+
+/// The subject, pictures and files of an MMS, or a download button.
+class _MmsContent extends StatefulWidget {
+  const _MmsContent({required this.message, required this.onDownload});
+
+  final MmsMessage message;
+  final VoidCallback onDownload;
+
+  @override
+  State<_MmsContent> createState() => _MmsContentState();
+}
+
+class _MmsContentState extends State<_MmsContent> {
+  // Read once, not on every rebuild.
+  late final _pictures = {
+    for (final p in widget.message.parts)
+      if (p.isImage) p.id: _telephony.getMmsPartData(p.id),
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final m = widget.message;
+    if (!m.isDownloaded) {
+      return TextButton.icon(
+        onPressed: widget.onDownload,
+        icon: const Icon(Icons.download),
+        label: Text('Download MMS (${(m.size / 1024).ceil()} KB)'),
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (m.subject.isNotEmpty)
+          Text(m.subject, style: Theme.of(context).textTheme.titleSmall),
+        for (final p in m.parts)
+          if (_pictures[p.id] case final data?)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: Image.memory(
+                data,
+                errorBuilder: (_, _, _) => Text('Picture: ${p.name}'),
+              ),
+            )
+          else if (!p.isText)
+            Text('File: ${p.name.isEmpty ? p.contentType : p.name}'),
+      ],
     );
   }
 }

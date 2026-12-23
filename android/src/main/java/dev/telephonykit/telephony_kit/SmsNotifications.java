@@ -26,12 +26,15 @@ public final class SmsNotifications {
   // Labels, replaceable with setLabels for other languages.
   private static String labelCopyCode = "Copy code";
   private static String labelCodeCopied = "Code copied";
+  private static String labelMms = "Multimedia message";
 
   /**
-   * Replaces the labels of the "Copy code" button and of the message shown
-   * after copying, for example with translations. Not saved.
+   * Replaces the labels of the "Copy code" button, of the message shown
+   * after copying and of an MMS without text, for example with
+   * translations. Not saved.
    */
-  public static void setLabels(String copyCode, String codeCopied) {
+  public static void setLabels(String copyCode, String codeCopied, String mms) {
+    if (mms != null && !mms.isEmpty()) labelMms = mms;
     if (copyCode != null && !copyCode.isEmpty()) labelCopyCode = copyCode;
     if (codeCopied != null && !codeCopied.isEmpty()) labelCodeCopied = codeCopied;
   }
@@ -97,8 +100,14 @@ public final class SmsNotifications {
         OneTimeCodes.find(body));
   }
 
-  static void showMms(Context context) {
-    post(context, MMS_ID, "Multimedia message", "Open your messages app to view it.", "", "");
+  /** Shows a new MMS. {@code text} is empty if it has none or is not downloaded. */
+  static void showMms(Context context, String address, String text) {
+    String body = text.isEmpty() ? labelMms : text;
+    if (address.isEmpty()) {
+      post(context, MMS_ID, labelMms, body, "", "");
+    } else {
+      show(context, address, body);
+    }
   }
 
   @SuppressWarnings("deprecation")

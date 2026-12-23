@@ -120,7 +120,7 @@
             </intent-filter>
         </receiver>
 
-        <!-- Default SMS app: MMS notifications (MMS are not downloaded). -->
+        <!-- Default SMS app: downloads and stores incoming MMS. -->
         <receiver
             android:name="dev.telephonykit.telephony_kit.TelephonyKitMmsReceiver"
             android:permission="android.permission.BROADCAST_WAP_PUSH"
