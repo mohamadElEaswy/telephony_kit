@@ -148,7 +148,8 @@ class _MessagesPageState extends State<MessagesPage>
             overflow: TextOverflow.ellipsis,
           ),
           trailing: Text(_telephony.timeFormatter.relative(t.lastDate)),
-          onTap: () => _open(t.address),
+          // A group MMS opens with its first person.
+          onTap: () => _open(t.address.split(', ').first),
         );
       },
     );

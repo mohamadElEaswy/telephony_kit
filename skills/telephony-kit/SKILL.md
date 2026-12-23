@@ -1,6 +1,6 @@
 ---
 name: telephony-kit
-description: Build Android phone, dialer, call screening, call log, contacts, SIM/network, USSD or SMS features in a Flutter app with the telephony_kit package. Use when a Flutter project depends on telephony_kit, or the user wants a Flutter dialer, in-call screen, call blocker, caller ID, call log, contacts search or contact editing (add, edit, delete, groups, photos, merge, vCard), SMS conversations, video or RTT calls, call forwarding, USSD balance check or SMS sending on Android, call details and per-contact call history, formatting call times and durations, formatting phone numbers (as you type, E.164, country), silencing the ringer, answering or ending calls without the dialer role, per-contact ringtones or send to voicemail, SIM inserted/removed events, becoming the default SMS app, or a floating call bubble over other apps.
+description: Build Android phone, dialer, call screening, call log, contacts, SIM/network, USSD or SMS features in a Flutter app with the telephony_kit package. Use when a Flutter project depends on telephony_kit, or the user wants a Flutter dialer, in-call screen, call blocker, caller ID, call log, contacts search or contact editing (add, edit, delete, groups, photos, merge, vCard), SMS conversations, video or RTT calls, call forwarding, USSD balance check or SMS sending on Android, call details and per-contact call history, formatting call times and durations, formatting phone numbers (as you type, E.164, country), silencing the ringer, answering or ending calls without the dialer role, per-contact ringtones or send to voicemail, SIM inserted/removed events, becoming the default SMS app, sending or receiving MMS, VoIP calls in the system call screen (ConnectionService), or a floating call bubble over other apps.
 ---
 
 # Using telephony_kit in a Flutter app
@@ -73,7 +73,9 @@ final telephony = TelephonyKit.instance; // singleton, all calls synchronous
 | Open the call screen from the notification | `CallScreenRequested` event, `takeCallScreenRequest()` on start and resume |
 | Floating call bubble | `callBubble.enabled`, `.hasPermission`, `.requestPermission()`, `.labels` (needs `SYSTEM_ALERT_WINDOW`) |
 | Default SMS app | manifest components from references/manifest.md, `requestDefaultSmsApp()`, `takeSmsRequest()` on start and resume, `smsNotificationsEnabled`, `clearSmsNotification(address)` |
-| SMS threads, MMS, delete | `getSmsThreads()`, `getMmsMessages()` (read only), `isDefaultSmsApp`, `deleteSmsMessages`, `markSmsThreadRead` |
+| SMS threads, delete | `getSmsThreads(mmsLimit:)`, `isDefaultSmsApp`, `deleteSmsMessages`, `markSmsThreadRead` |
+| MMS | `await sendMms(numbers, text:, attachments:)`, `getMmsMessages()`, `getMmsPartData(part.id)`, `downloadMms(id)`, `messageChanges` |
+| Own VoIP calls in the system call screen | `voip.registerAccount`, `voip.reportIncomingCall`, `voip.startCall`, `voip.events`, `VoipCall.setActive/end` |
 | Video, verification, RTT | `placeCall(video: true)`, `PhoneCall.isVideo/answerWithVideo`, `numberVerification`, `isWifiCall`, `isHdAudio`, `requestRtt/sendRttText/readRttText` |
 | Forwarding, call waiting | `setCallForwarding(CallForwardingCondition.x, number)`, `cancelCallForwarding`, `queryCallForwarding`, `setCallWaiting(bool)` (USSD) |
 | Device details | `getPhoneNumbers()`, `signalDbm`, `getCellInfo()`, `isMobileDataEnabled`, `isDataRoamingAllowed`, `getEsimInfo()` |
@@ -185,9 +187,20 @@ references/manifest.md, never write your own SMS receiver. While the app is
 the default, the package stores incoming and sent SMS and shows new message
 notifications; on open of a conversation call `markSmsThreadRead` and
 `clearSmsNotification`. Handle `takeSmsRequest()` on start and resume like
-`takeDialNumber()`. MMS are not downloaded or sent: warn users before they
-make the app their default SMS app. Reading, sending and `incomingSms` work
-without the role.
+`takeDialNumber()`. Reading, sending and `incomingSms` work without the role.
+
+**MMS.** Send with `sendMms`; do not resize pictures yourself, the package
+fits them to the carrier's limit. It throws if a video or other file is too
+large. The default SMS app downloads new MMS by itself. Show a download button
+when `isDownloaded` is false. Refresh on `messageChanges`, not `smsChanges`.
+
+**VoIP calls.** `voip` only shows your app's calls in the system call screen.
+It does not carry sound: use a package such as `flutter_webrtc`. The user must
+turn the calling account on in system settings, so check `isAccountEnabled()`
+on every resume and explain why. After `VoipCallAnswered`, connect the sound
+and call `setActive()` within 30 seconds, or the call ends with an error.
+Always `end` the call when the other side hangs up. Listen to `voip.events`
+from app start.
 
 **Watching for changes.** Listen to `contactChanges`, `callLogChanges` or
 `smsChanges` and re-query; they only say "something changed" and are
@@ -207,6 +220,8 @@ Set them once from settings UI; do not rewrite them on every app start.
 
 ## Pitfalls
 
+- Use telephony_kit 0.14.0 or later. Before that, release builds fail because
+  Android removes the package's Java classes.
 - Calls, notifications, conference and audio APIs only work while the app is
   the **default dialer** and declares `TelephonyKitInCallService`. Otherwise
   `calls` stays empty and `callEvents` never fires.
@@ -226,7 +241,7 @@ Set them once from settings UI; do not rewrite them on every app start.
 - The call bubble shows only while no activity of the app is visible,
   and not over the lock screen. Some phones (Xiaomi, Realme, Huawei) also
   have their own floating window switch.
-- Emulators cannot test call waiting, Bluetooth, USSD replies, voicemail or
+- Emulators cannot test call waiting, Bluetooth, USSD replies, voicemail, MMS or
   dual SIM. Use `adb emu gsm call <number>` and `adb emu sms send <number> <text>`
   for the rest.
 

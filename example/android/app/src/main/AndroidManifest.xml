@@ -5,6 +5,8 @@
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
     <!-- answerRingingCall and endCurrentCall without the dialer role. -->
     <uses-permission android:name="android.permission.ANSWER_PHONE_CALLS" />
+    <!-- isMobileDataEnabled on Android 11 and older. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.READ_CALL_LOG" />
     <uses-permission android:name="android.permission.WRITE_CALL_LOG" />
     <uses-permission android:name="android.permission.READ_CONTACTS" />

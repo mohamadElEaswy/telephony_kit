@@ -205,9 +205,16 @@ System list (default dialer or SMS app): `bool get canBlockNumbers`,
 | `Future<String> sendUssd(String code, {int? subscriptionId, Duration timeout = 30s})` | CALL_PHONE, Android 8+ |
 | `Future<int> sendSms(String to, String text, {int? subscriptionId})` | SEND_SMS; completes with part count when sent |
 | `List<SmsMessage> searchSms({String? query, SmsType? type, String? threadId, int limit = 100})` | READ_SMS |
-| `List<SmsThread> getSmsThreads({int messageLimit = 1000})` | READ_SMS; pure Dart `groupSmsThreads` |
+| `List<SmsThread> getSmsThreads({int messageLimit = 1000, int mmsLimit = 0})` | READ_SMS; `mmsLimit` above 0 includes MMS |
 | `Stream<SmsMessage> get incomingSms` | READ_SMS; watches the inbox, no receiver needed |
-| `List<MmsMessage> getMmsMessages({String? threadId, int limit = 50})` | READ_SMS; read only (`text`, `parts`, `addresses`) |
+| `List<MmsMessage> getMmsMessages({String? threadId, int limit = 50})` | READ_SMS; `text`, `parts`, `addresses`, `recipients`, `type`, `isDownloaded` |
+| `Uint8List getMmsPartData(String partId)` | READ_SMS; bytes of a picture or file |
+| `Future<void> sendMms(List<String> to, {String text, String subject, List<MmsAttachment> attachments, int? subscriptionId, bool shrinkImages = true})` | SEND_SMS; completes when the carrier accepted it, throws otherwise |
+| `int mmsMaxMessageSize({int? subscriptionId})` | the carrier's limit in bytes |
+| `Future<String> downloadMms(String id)` | default SMS app; returns the new message id |
+| `bool mmsAutoDownload` (get/set) | saved, default true; never while roaming |
+| `Stream<void> get messageChanges` | READ_SMS; SMS and MMS |
+| `int deleteMmsMessages(ids)` | default SMS app only |
 | `bool get isDefaultSmsApp`, `String? get defaultSmsPackage`, `bool requestDefaultSmsApp()` | the app must declare the SMS components, see manifest.md |
 | `SmsRequest? takeSmsRequest()` | `recipients`, `body`, `fromNotification`; sms: links and notification taps, once each |
 | `bool smsNotificationsEnabled` (get/set), `clearSmsNotification(address)`, `clearSmsNotifications()` | New message notifications while default SMS app; saved |
@@ -218,3 +225,18 @@ System list (default dialer or SMS app): `bool get canBlockNumbers`,
 | `List<CellInfo> getCellInfo()`, `int? get signalDbm` | ACCESS_FINE_LOCATION for cells; dBm needs Android 10+ |
 | `bool get isMobileDataEnabled`, `bool get isDataRoamingAllowed`, `DataConnectionState get dataConnectionState` | READ_PHONE_STATE |
 | `EsimInfo getEsimInfo()` | `isSupported`, `eid` (carrier apps only), `profiles` |
+
+## VoIP calls (`telephony.voip`)
+
+Needs `TelephonyKitConnectionService` in the manifest. The app carries the
+sound.
+
+| Member | Notes |
+| --- | --- |
+| `void registerAccount({required String label, String description, String address, String accountId = 'voip'})` | add or update the calling account; the user turns it on |
+| `bool isAccountEnabled({String accountId})`, `bool openAccountSettings()`, `void unregisterAccount({String accountId})` | |
+| `void reportIncomingCall({required String callId, required String address, String name, String accountId})` | rings the phone; throws if the account is off |
+| `void startCall({required String callId, required String address, String name, String accountId})` | CALL_PHONE; throws if the account is off |
+| `List<VoipCall> get calls`, `VoipCall? call(String callId)` | `id`, `address`, `name`, `isIncoming`, `state`, `isMuted`, `audioRoute` |
+| `VoipCall.setActive()`, `.setOnHold(bool)`, `.setName(String)`, `.end([VoipEndReason])` | false when the call is over |
+| `Stream<VoipEvent> get events` | `VoipCallAdded`, `VoipCallAnswered`, `VoipCallStateChanged`, `VoipCallEnded`, `VoipDigitPressed`, `VoipMuteChanged`, `VoipAudioRouteChanged`, `VoipCallRefused` |

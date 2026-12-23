@@ -2569,8 +2569,9 @@ class TelephonyKit {
     return value == -2147483648 ? null : value;
   });
 
-  /// Whether mobile data is switched on. Android 8+, needs
-  /// `TelephonyPermission.readPhoneState`.
+  /// Whether mobile data is switched on. Android 8+. Needs
+  /// `TelephonyPermission.readPhoneState` on Android 12+, and
+  /// `android.permission.ACCESS_NETWORK_STATE` on older versions.
   bool get isMobileDataEnabled => _guard(
     'Reading mobile data setting',
     () => android.DeviceTools.isDataEnabled(_context),
