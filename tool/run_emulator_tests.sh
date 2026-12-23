@@ -33,7 +33,12 @@ for test in integration_test/*_test.dart; do
   adb shell cmd role add-role-holder android.app.role.DIALER "$app"
   adb shell cmd role add-role-holder android.app.role.SMS "$app"
   adb shell appops set "$app" SYSTEM_ALERT_WINDOW allow
-  flutter test "$test" -d "$device" || failed+=("$test")
+  adb logcat -c || true
+  if ! flutter test "$test" -d "$device"; then
+    failed+=("$test")
+    echo "Crashes and calls in the device log:"
+    adb logcat -d -s AndroidRuntime:E DEBUG:F libc:F ActivityManager:I flutter:* Telecom:W | tail -150
+  fi
   echo "::endgroup::"
 done
 
