@@ -195,7 +195,23 @@ Kotlin/Java.
 
 While the app holds the role, the package stores incoming SMS in the inbox,
 stores sent SMS (outbox, then sent or failed), and shows a notification per
-sender (`smsNotificationsEnabled`). MMS are not downloaded: the MMS receiver
-only shows a "Multimedia message" notification.
+sender (`smsNotificationsEnabled`). It also downloads and stores MMS
+(`mmsAutoDownload`).
 
 Reading, sending and the `incomingSms` stream do not need the SMS role.
+
+## VoIP calls in the system call screen
+
+Inside `<application>`, for `telephony.voip`. Add `CALL_PHONE` if users can
+start calls.
+
+```xml
+<service
+    android:name="dev.telephonykit.telephony_kit.TelephonyKitConnectionService"
+    android:permission="android.permission.BIND_TELECOM_CONNECTION_SERVICE"
+    android:exported="true">
+    <intent-filter>
+        <action android:name="android.telecom.ConnectionService" />
+    </intent-filter>
+</service>
+```

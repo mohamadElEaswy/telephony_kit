@@ -9,11 +9,14 @@ import 'analysis.dart';
 import 'bindings.g.dart' as android;
 import 'contacts.dart';
 import 'formatting.dart';
+import 'image_shrink.dart';
+import 'mms_pdu.dart';
 import 'models.dart';
 import 'permissions.dart';
 import 'phone_numbers.dart';
 import 'search.dart';
 import 'vcard.dart';
+import 'voip.dart';
 
 /// The entry point of telephony_kit.
 ///
@@ -31,6 +34,9 @@ class TelephonyKit {
 
   /// Request code used when asking for the default dialer role.
   static const int defaultDialerRequestCode = 0x7e1e;
+
+  /// Your app's own internet calls in the phone's call screen.
+  final TelephonyVoip voip = TelephonyVoip.internal();
 
   // ---------------------------------------------------------------------------
   // Android handles
@@ -2040,6 +2046,7 @@ class TelephonyKit {
     () => android.SmsNotifications.setLabels(
       value.copyCode.toJString(),
       value.codeCopied.toJString(),
+      value.mms.toJString(),
     ),
   );
 
@@ -2052,8 +2059,25 @@ class TelephonyKit {
   /// Conversations, newest first, built from the latest [messageLimit]
   /// messages. Open one with `searchSms(threadId: thread.threadId)`. Needs
   /// `TelephonyPermission.readSms`.
-  List<SmsThread> getSmsThreads({int messageLimit = 1000}) =>
-      groupSmsThreads(searchSms(limit: messageLimit));
+  ///
+  /// Only SMS are counted unless [mmsLimit] is above 0. Then that many of
+  /// the latest MMS are included too. An MMS without text has its subject as
+  /// the snippet, or an empty one.
+  List<SmsThread> getSmsThreads({int messageLimit = 1000, int mmsLimit = 0}) =>
+      groupSmsThreads([
+        ...searchSms(limit: messageLimit),
+        if (mmsLimit > 0)
+          for (final m in getMmsMessages(limit: mmsLimit))
+            SmsMessage(
+              id: 'mms-${m.id}',
+              threadId: m.threadId,
+              address: m.addresses.join(', '),
+              body: m.text.isEmpty ? m.subject : m.text,
+              date: m.date,
+              type: m.type,
+              isRead: m.isRead,
+            ),
+      ]);
 
   /// Deletes SMS messages by [SmsMessage.id]. Returns how many were deleted.
   /// Only the default SMS app can do this ([isDefaultSmsApp]); other apps get
@@ -2072,13 +2096,14 @@ class TelephonyKit {
     return deleted;
   });
 
-  /// Deletes a whole conversation. Default SMS app only. Returns how many
-  /// messages were deleted.
+  /// Deletes a whole conversation, SMS and MMS. Default SMS app only.
+  /// Returns how many messages were deleted.
   int deleteSmsThread(String threadId) => _guard(
     'Deleting conversation',
     () => threadId.isEmpty
         ? 0
-        : _delete('content://sms', 'thread_id = ?', [threadId]),
+        : _delete('content://sms', 'thread_id = ?', [threadId]) +
+              _delete('content://mms', 'thread_id = ?', [threadId]),
   );
 
   /// Marks messages as read. Default SMS app only. Returns how many changed.
@@ -2096,15 +2121,19 @@ class TelephonyKit {
     );
   });
 
-  /// Marks every unread message in a conversation as read. Default SMS app
-  /// only. Returns how many changed.
+  /// Marks every unread SMS and MMS in a conversation as read. Default SMS
+  /// app only. Returns how many changed.
   int markSmsThreadRead(String threadId) => _guard('Marking SMS read', () {
     final values = android.ContentValues()
       ..put$5('read'.toJString(), 1.toJInteger())
       ..put$5('seen'.toJString(), 1.toJInteger());
-    return _updateRows('content://sms', values, 'thread_id = ? AND read = 0', [
-      threadId,
-    ]);
+    var changed = 0;
+    for (final uri in const ['content://sms', 'content://mms']) {
+      changed += _updateRows(uri, values, 'thread_id = ? AND read = 0', [
+        threadId,
+      ]);
+    }
+    return changed;
   });
 
   Stream<void>? _smsChanges;
@@ -2112,6 +2141,14 @@ class TelephonyKit {
   /// Fires when messages are received, sent, changed or deleted. Needs
   /// `TelephonyPermission.readSms`.
   Stream<void> get smsChanges => _smsChanges ??= _changeStream('content://sms');
+
+  Stream<void>? _messageChanges;
+
+  /// Fires when an SMS or MMS is received, sent, changed or deleted. Use it
+  /// instead of [smsChanges] in an app that shows MMS. Needs
+  /// `TelephonyPermission.readSms`.
+  Stream<void> get messageChanges =>
+      _messageChanges ??= _changeStream('content://mms-sms');
 
   /// New received messages, as they arrive. Works for any app with
   /// `READ_SMS`; it watches the inbox, so it needs no receiver in the
@@ -2161,78 +2198,297 @@ class TelephonyKit {
   }
 
   /// Multimedia messages (MMS), newest first, with their text and
-  /// attachments. Read only: sending MMS needs the default SMS app and is
-  /// not supported. Pass [threadId] for one conversation. Needs
-  /// `TelephonyPermission.readSms`.
-  List<MmsMessage> getMmsMessages({String? threadId, int limit = 50}) =>
-      _guard('Reading MMS', () {
-        final rows = _queryRows(
-          'content://mms',
-          projection: const [
-            '_id',
-            'thread_id',
-            'date',
-            'sub',
-            'msg_box',
-            'read',
-          ],
-          selection: threadId == null ? null : 'thread_id = ?',
-          selectionArgs: [?threadId],
-          sortOrder: 'date DESC',
-          limit: limit,
+  /// attachments. Pass [threadId] for one conversation. Read an attachment
+  /// with [getMmsPartData]. Needs `TelephonyPermission.readSms`.
+  List<MmsMessage> getMmsMessages({String? threadId, int limit = 50}) => _guard(
+    'Reading MMS',
+    () {
+      // Sent, announced and downloaded messages. The rest are reports.
+      const messages = 'm_type IN (128, 130, 132)';
+      final rows = _queryRows(
+        'content://mms',
+        projection: const [
+          '_id',
+          'thread_id',
+          'date',
+          'sub',
+          'msg_box',
+          'read',
+          'm_type',
+          'm_size',
+          'exp',
+        ],
+        selection: threadId == null ? messages : '$messages AND thread_id = ?',
+        selectionArgs: [?threadId],
+        sortOrder: 'date DESC',
+        limit: limit,
+      );
+      return [for (final row in rows) _mmsFromRow(row)];
+    },
+  );
+
+  MmsMessage _mmsFromRow(Map<String, String?> row) {
+    final id = row['_id'] ?? '';
+    final incoming = row['msg_box'] == '1';
+    final downloaded = row['m_type'] != '130';
+    final addresses = _queryRows(
+      'content://mms/$id/addr',
+      projection: const ['address', 'type'],
+      limit: 100,
+    );
+    // 137 is the sender, 151 and 130 the recipients (to and copy).
+    List<String> people(Set<String> types) => [
+      for (final a in addresses)
+        if (types.contains(a['type']) &&
+            (a['address'] ?? '').isNotEmpty &&
+            a['address'] != 'insert-address-token')
+          a['address']!,
+    ];
+    final recipients = people(const {'151', '130'});
+    final parts = !downloaded
+        ? const <Map<String, String?>>[]
+        : _queryRows(
+            'content://mms/part',
+            projection: const ['_id', 'ct', 'name', 'cl', 'text'],
+            selection: 'mid = ?',
+            selectionArgs: [id],
+            sortOrder: 'seq ASC, _id ASC',
+            limit: 100,
+          );
+    // MMS dates are in seconds.
+    DateTime seconds(String? value) => DateTime.fromMillisecondsSinceEpoch(
+      (int.tryParse(value ?? '') ?? 0) * 1000,
+    );
+    return MmsMessage(
+      id: id,
+      threadId: row['thread_id'] ?? '',
+      date: seconds(row['date']),
+      subject: decodeMmsProviderText(row['sub'] ?? ''),
+      addresses: incoming ? people(const {'137'}) : recipients,
+      recipients: recipients,
+      isIncoming: incoming,
+      isRead: row['read'] == '1',
+      type: SmsType.fromValue(int.tryParse(row['msg_box'] ?? '') ?? 0),
+      isDownloaded: downloaded,
+      size: int.tryParse(row['m_size'] ?? '') ?? 0,
+      expires: downloaded || row['exp'] == null ? null : seconds(row['exp']),
+      parts: [
+        for (final p in parts)
+          if (p['ct'] != 'application/smil')
+            MmsPart(
+              id: p['_id'] ?? '',
+              contentType: p['ct'] ?? '',
+              name: decodeMmsProviderText(p['name'] ?? p['cl'] ?? ''),
+              text: p['text'] ?? '',
+              uri: 'content://mms/part/${p['_id']}',
+            ),
+      ],
+    );
+  }
+
+  /// The bytes of an attachment ([MmsPart.id]), for example to show a
+  /// picture with `Image.memory`. Needs `TelephonyPermission.readSms`.
+  Uint8List getMmsPartData(String partId) => _guard('Reading attachment', () {
+    final id = int.tryParse(partId);
+    final stream = id == null
+        ? null
+        : _context.contentResolver?.openInputStream(
+            android.Uri.parse('content://mms/part/$id'.toJString()),
+          );
+    if (stream == null) return Uint8List(0);
+    final out = BytesBuilder(copy: false);
+    final buffer = JByteArray(64 * 1024);
+    try {
+      for (var n = 0; (n = stream.read$1(buffer)) >= 0;) {
+        final signed = buffer.getRange(0, n);
+        out.add(
+          Uint8List.fromList(
+            signed.buffer.asUint8List(signed.offsetInBytes, n),
+          ),
         );
-        return [
-          for (final row in rows)
-            () {
-              final id = row['_id'] ?? '';
-              final incoming = row['msg_box'] == '1';
-              final addrRows = _queryRows(
-                'content://mms/$id/addr',
-                projection: const ['address', 'type'],
-                limit: 50,
-              );
-              // 137 is the sender, 151 the recipients.
-              final wanted = incoming ? '137' : '151';
-              final addresses = [
-                for (final a in addrRows)
-                  if (a['type'] == wanted &&
-                      (a['address'] ?? '').isNotEmpty &&
-                      a['address'] != 'insert-address-token')
-                    a['address']!,
-              ];
-              final partRows = _queryRows(
-                'content://mms/part',
-                projection: const ['_id', 'ct', 'name', 'text'],
-                selection: 'mid = ?',
-                selectionArgs: [id],
-                limit: 50,
-              );
-              return MmsMessage(
-                id: id,
-                threadId: row['thread_id'] ?? '',
-                // MMS dates are in seconds.
-                date: DateTime.fromMillisecondsSinceEpoch(
-                  (int.tryParse(row['date'] ?? '') ?? 0) * 1000,
-                ),
-                subject: row['sub'] ?? '',
-                addresses: addresses,
-                isIncoming: incoming,
-                isRead: row['read'] == '1',
-                parts: [
-                  for (final p in partRows)
-                    if (p['ct'] != 'application/smil')
-                      MmsPart(
-                        id: p['_id'] ?? '',
-                        contentType: p['ct'] ?? '',
-                        name: p['name'] ?? '',
-                        text: p['text'] ?? '',
-                        uri: 'content://mms/part/${p['_id']}',
-                      ),
-                ],
-              );
-            }(),
-        ];
-      });
+      }
+      return out.takeBytes();
+    } finally {
+      stream.close();
+      buffer.release();
+    }
+  });
+
+  /// Sends an MMS with [text], a [subject] and [attachments]. With several
+  /// numbers in [to], everyone sees the others (a group message). Completes
+  /// when the carrier accepted the message.
+  ///
+  /// Throws a [TelephonyException] if sending fails, for example without
+  /// mobile data, or if the message is larger than [mmsMaxMessageSize].
+  /// JPEG, PNG and WebP pictures are made smaller to fit, unless
+  /// [shrinkImages] is false.
+  ///
+  /// Pass [subscriptionId] (from [getSimCards]) to choose the SIM. Needs
+  /// `TelephonyPermission.sendSms`. As the default SMS app, the message is
+  /// also saved: in the outbox while sending, then as sent or failed.
+  Future<void> sendMms(
+    List<String> to, {
+    String text = '',
+    String subject = '',
+    List<MmsAttachment> attachments = const [],
+    int? subscriptionId,
+    bool shrinkImages = true,
+  }) async {
+    if (!to.any((r) => mmsAddress(r).isNotEmpty)) {
+      throw TelephonyException('Add at least one phone number.');
+    }
+    if (text.isEmpty && subject.isEmpty && attachments.isEmpty) {
+      throw TelephonyException('The message is empty.');
+    }
+    final max = mmsMaxMessageSize(subscriptionId: subscriptionId);
+    Uint8List encode(List<MmsAttachment> files) => encodeMms(
+      to: to,
+      transactionId:
+          'T${DateTime.now().microsecondsSinceEpoch.toRadixString(16)}',
+      date: DateTime.now(),
+      subject: subject,
+      text: text,
+      attachments: files,
+    );
+    var pdu = encode(attachments);
+    if (pdu.length > max && shrinkImages) {
+      pdu = encode(await _shrinkToFit(attachments, max, pdu.length));
+    }
+    if (pdu.length > max) {
+      throw TelephonyException(
+        'The message is too large: ${pdu.length} bytes. '
+        'The carrier accepts $max.',
+      );
+    }
+    await _withResult(
+      'Sending MMS',
+      (listener) => android.MmsHelper.send(
+        _context,
+        pdu.toJByteArray(),
+        subscriptionId ?? -1,
+        listener,
+      ),
+    );
+  }
+
+  static const _shrinkable = {
+    'image/jpeg',
+    'image/jpg',
+    'image/png',
+    'image/webp',
+  };
+
+  /// Makes the largest pictures smaller so that a message of [total] bytes
+  /// fits in [max].
+  Future<List<MmsAttachment>> _shrinkToFit(
+    List<MmsAttachment> files,
+    int max,
+    int total,
+  ) async {
+    bool isPicture(MmsAttachment a) =>
+        _shrinkable.contains(a.contentType.toLowerCase());
+    final pictures = files.where(isPicture).toList()
+      ..sort((a, b) => a.data.length.compareTo(b.data.length));
+    // What is left for pictures after the text, headers and other files.
+    var room = max - total;
+    for (final p in pictures) {
+      room += p.data.length;
+    }
+    // Small pictures stay as they are and leave more room for the others.
+    final result = <MmsAttachment, MmsAttachment>{};
+    for (final (i, p) in pictures.indexed) {
+      final share = room ~/ (pictures.length - i);
+      if (p.data.length > share && share > 0) {
+        final small = await shrinkImageInBackground(p.data, share);
+        if (small != null) {
+          final dot = p.name.lastIndexOf('.');
+          result[p] = MmsAttachment(
+            contentType: 'image/jpeg',
+            data: small,
+            name: p.name.isEmpty
+                ? ''
+                : '${dot > 0 ? p.name.substring(0, dot) : p.name}.jpg',
+          );
+        }
+      }
+      room -= (result[p] ?? p).data.length;
+    }
+    return [for (final f in files) result[f] ?? f];
+  }
+
+  /// The largest MMS in bytes that the carrier accepts, or 300 KB when it
+  /// does not say.
+  int mmsMaxMessageSize({int? subscriptionId}) => _guard(
+    'Reading MMS size limit',
+    () => android.MmsHelper.getMaxMessageSize(_context, subscriptionId ?? -1),
+  );
+
+  /// Whether new MMS are downloaded as they arrive while this app is the
+  /// default SMS app. Defaults to true and is saved. MMS are never
+  /// downloaded by themselves while roaming.
+  bool get mmsAutoDownload => _guard(
+    'Reading MMS setting',
+    () => android.MmsHelper.isAutoDownload(_context),
+  );
+
+  set mmsAutoDownload(bool value) => _guard(
+    'Changing MMS setting',
+    () => android.MmsHelper.setAutoDownload(_context, value),
+  );
+
+  /// Downloads a message with [MmsMessage.isDownloaded] false. Returns the
+  /// id of the downloaded message, which replaces the old one. Throws a
+  /// [TelephonyException] if it fails. Default SMS app only. Needs
+  /// `android.permission.RECEIVE_MMS`.
+  Future<String> downloadMms(String id) => _withResult(
+    'Downloading MMS',
+    (listener) =>
+        android.MmsHelper.download(_context, id.toJString(), listener),
+  );
+
+  /// Deletes MMS by [MmsMessage.id]. Default SMS app only. Returns how many
+  /// were deleted.
+  int deleteMmsMessages(Iterable<String> ids) => _guard('Deleting MMS', () {
+    var deleted = 0;
+    for (final id in ids) {
+      if (id.isEmpty) continue;
+      deleted += _delete('content://mms', '_id = ?', [id]);
+    }
+    return deleted;
+  });
+
+  /// Runs an Android request that answers later through a listener.
+  Future<String> _withResult(
+    String action,
+    void Function(android.ResultListener listener) start,
+  ) {
+    final completer = Completer<String>();
+    late final android.ResultListener listener;
+    listener = android.ResultListener.implement(
+      android.$ResultListener(
+        onSuccess: (value) {
+          _pending.remove(listener);
+          completer.complete(_str(value));
+        },
+        onSuccess$async: true,
+        onFailure: (code, message) {
+          _pending.remove(listener);
+          completer.completeError(
+            TelephonyException('$action failed ($code): ${_str(message)}'),
+          );
+        },
+        onFailure$async: true,
+      ),
+    );
+    _pending.add(listener);
+    try {
+      _guard(action, () => start(listener));
+    } on TelephonyException {
+      _pending.remove(listener);
+      rethrow;
+    }
+    return completer.future;
+  }
 
   // ---------------------------------------------------------------------------
   // Call forwarding and call waiting
@@ -2313,8 +2569,9 @@ class TelephonyKit {
     return value == -2147483648 ? null : value;
   });
 
-  /// Whether mobile data is switched on. Android 8+, needs
-  /// `TelephonyPermission.readPhoneState`.
+  /// Whether mobile data is switched on. Android 8+. Needs
+  /// `TelephonyPermission.readPhoneState` on Android 12+, and
+  /// `android.permission.ACCESS_NETWORK_STATE` on older versions.
   bool get isMobileDataEnabled => _guard(
     'Reading mobile data setting',
     () => android.DeviceTools.isDataEnabled(_context),

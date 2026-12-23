@@ -1,7 +1,15 @@
-# Publishes to pub.dev when a version tag such as v0.4.0 is pushed.
-# One-time setup after the first manual `flutter pub publish`:
-# pub.dev > telephony_kit > Admin > Automated publishing > enable GitHub
-# Actions for mohamadElEaswy/telephony_kit with tag pattern v{{version}}.
+# Publishes to pub.dev when a version tag such as v0.13.0 is pushed.
+#
+# How to release:
+#   1. Merge the pull request that sets the version in pubspec.yaml.
+#   2. git tag v0.13.0 && git push origin v0.13.0
+# Do not run `flutter pub publish` yourself: this workflow does it.
+#
+# One-time setup on pub.dev (package owner only):
+#   https://pub.dev/packages/telephony_kit/admin > Automated publishing >
+#   Enable publishing from GitHub Actions
+#     Repository:  mohamadElEaswy/telephony_kit
+#     Tag pattern: v{{version}}
 name: Publish to pub.dev
 
 on:
@@ -12,15 +20,41 @@ on:
 jobs:
   publish:
     permissions:
-      id-token: write
+      contents: read
+      id-token: write # Signs in to pub.dev without a stored password.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+      - name: Compare the tag with pubspec.yaml and pub.dev
+        id: version
+        run: |
+          version=$(sed -n 's/^version: *//p' pubspec.yaml)
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match version $version in pubspec.yaml."
+            exit 1
+          fi
+          status=$(curl -sS -o /dev/null -w '%{http_code}' \
+            "https://pub.dev/api/packages/telephony_kit/versions/$version")
+          case "$status" in
+            200)
+              echo "::notice::Version $version is already on pub.dev. Nothing to publish."
+              echo "publish=false" >> "$GITHUB_OUTPUT" ;;
+            404)
+              echo "publish=true" >> "$GITHUB_OUTPUT" ;;
+            *)
+              echo "::error::pub.dev answered $status. Run this job again later."
+              exit 1 ;;
+          esac
+      # Sets up the pub.dev sign-in.
       - uses: dart-lang/setup-dart@v1
+        if: steps.version.outputs.publish == 'true'
       - uses: subosito/flutter-action@v2
+        if: steps.version.outputs.publish == 'true'
         with:
           channel: stable
-      - run: flutter pub get
-      - run: flutter analyze
-      - run: flutter test
-      - run: flutter pub publish --force
+      - if: steps.version.outputs.publish == 'true'
+        run: |
+          flutter pub get
+          flutter analyze
+          flutter test
+          flutter pub publish --force
