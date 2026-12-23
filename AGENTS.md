@@ -127,7 +127,7 @@ dart format lib test tool example/lib example/test example/integration_test
 flutter analyze                      # covers the example too
 flutter test
 (cd example && flutter test)
-(cd example/android && ./gradlew :telephony_kit:testDebugUnitTest)  # Java tests
+(cd example/android && ./gradlew :telephony_kit:lintDebug :telephony_kit:testDebugUnitTest)  # Java checks and tests
 flutter pub publish --dry-run        # must report 0 warnings
 ```
 

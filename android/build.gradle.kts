@@ -38,6 +38,12 @@ android {
         consumerProguardFiles("consumer-rules.pro")
     }
 
+    lint {
+        // Fails when Java calls something newer than the phone's Android
+        // version without checking SDK_INT first. That crashes the app.
+        checkOnly += "NewApi"
+    }
+
     testOptions {
         // Robolectric needs the package's drawables.
         unitTests.isIncludeAndroidResources = true

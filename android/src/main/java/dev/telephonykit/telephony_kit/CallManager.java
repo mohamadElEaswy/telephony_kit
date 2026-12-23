@@ -150,7 +150,7 @@ public final class CallManager {
     if (call == null || call.getDetails() == null) return "";
     Call.Details details = call.getDetails();
     String name = null;
-    if (Build.VERSION.SDK_INT >= 29) {
+    if (Build.VERSION.SDK_INT >= 30) {
       name = details.getContactDisplayName();
     }
     if (name == null || name.isEmpty()) {

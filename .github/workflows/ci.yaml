@@ -60,7 +60,7 @@ jobs:
             fi
           done
           exit $missing
-      - run: ./gradlew :telephony_kit:testDebugUnitTest
+      - run: ./gradlew :telephony_kit:lintDebug :telephony_kit:testDebugUnitTest
         working-directory: example/android
       - uses: actions/upload-artifact@v4
         if: failure()

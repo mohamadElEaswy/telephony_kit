@@ -24,17 +24,33 @@ while sleep 2; do
 done >/dev/null 2>&1 &
 trap 'kill %1' EXIT
 
-failed=()
-for test in integration_test/*_test.dart; do
-  echo "::group::$test"
-  # `flutter test` updates this install and keeps its permissions and roles,
-  # then uninstalls the app. So set it up again for each file.
+# Runs one test file. Tries again only if Flutter could not connect to the
+# app, because then no test has run.
+run_test() {
+  local log
+  log=$(mktemp)
+  flutter test "$1" -d "$device" 2>&1 | tee "$log" && return 0
+  grep -q "Failed to start Dart Development Service" "$log" || return 1
+  echo "Flutter could not connect to the app. Trying once more."
+  setup_app
+  flutter test "$1" -d "$device"
+}
+
+# `flutter test` updates this install and keeps its permissions and roles,
+# then uninstalls the app. So set it up again for each run.
+setup_app() {
   adb install -r -g "$apk"
   adb shell cmd role add-role-holder android.app.role.DIALER "$app"
   adb shell cmd role add-role-holder android.app.role.SMS "$app"
   adb shell appops set "$app" SYSTEM_ALERT_WINDOW allow
   adb logcat -c || true
-  if ! flutter test "$test" -d "$device"; then
+}
+
+failed=()
+for test in integration_test/*_test.dart; do
+  echo "::group::$test"
+  setup_app
+  if ! run_test "$test"; then
     failed+=("$test")
     echo "Crashes and calls in the device log:"
     adb logcat -d -s AndroidRuntime:E DEBUG:F libc:F ActivityManager:I flutter:* Telecom:W | tail -150

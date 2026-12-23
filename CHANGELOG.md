@@ -5,6 +5,9 @@ classes that this package needs, so call controls, SMS and other features
 failed. Debug builds were not affected. The package now tells Android to keep
 them. You do not need to change your app.
 
+**Important fix: Android 10.** A default phone app crashed when a call
+started or came in on Android 10. Other Android versions were not affected.
+
 MMS
 * Send: `sendMms(numbers, text:, subject:, attachments:)`. Pictures that are
   too large for the carrier are made smaller. `mmsMaxMessageSize()` returns
@@ -36,7 +39,8 @@ Example
 
 Package
 * CI runs the integration tests on Android 10 and 15 emulators, and checks
-  that release builds keep the Java classes.
+  that release builds keep the Java classes and that Java code does not call
+  anything too new for the phone.
 * Java unit tests in `android/src/test`.
 * The publish workflow checks that the tag matches the version, and does
   nothing if the version is already on pub.dev.
