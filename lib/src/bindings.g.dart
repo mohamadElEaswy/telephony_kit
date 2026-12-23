@@ -127,6 +127,37 @@ extension Context$$Methods on Context {
     ).integer;
   }
 
+  static final _id_get$applicationInfo = Context._class.instanceMethodId(
+    r'getApplicationInfo',
+    r'()Landroid/content/pm/ApplicationInfo;',
+  );
+
+  static final _get$applicationInfo =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public abstract android.content.pm.ApplicationInfo getApplicationInfo()`
+  /// The returned object must be released after use, by calling the [release] method.
+  ApplicationInfo? get applicationInfo {
+    final _$$selfRef = reference;
+    return _get$applicationInfo(
+      _$$selfRef.pointer,
+      _id_get$applicationInfo.pointer,
+    ).object<ApplicationInfo?>();
+  }
+
   static final _id_get$contentResolver = Context._class.instanceMethodId(
     r'getContentResolver',
     r'()Landroid/content/ContentResolver;',
@@ -1966,6 +1997,45 @@ extension type Bundle._(jni$_.JObject _$this)
 }
 
 extension Bundle$$Methods on Bundle {
+  static final _id_putBundle = Bundle._class.instanceMethodId(
+    r'putBundle',
+    r'(Ljava/lang/String;Landroid/os/Bundle;)V',
+  );
+
+  static final _putBundle =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (jni$_.Pointer<jni$_.Void>, jni$_.Pointer<jni$_.Void>)
+                >,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public void putBundle(java.lang.String string, android.os.Bundle bundle)`
+  void putBundle(jni$_.JString? string, Bundle? bundle) {
+    final _$$selfRef = reference;
+    final _$string = string?.reference ?? jni$_.jNullReference;
+    final _$bundle = bundle?.reference ?? jni$_.jNullReference;
+    _putBundle(
+      _$$selfRef.pointer,
+      _id_putBundle.pointer,
+      _$string.pointer,
+      _$bundle.pointer,
+    ).check();
+  }
+
   static final _id_putParcelable = Bundle._class.instanceMethodId(
     r'putParcelable',
     r'(Ljava/lang/String;Landroid/os/Parcelable;)V',
@@ -2257,6 +2327,17 @@ extension type TelecomManager._(jni$_.JObject _$this) implements jni$_.JObject {
       _id_ACTION_CHANGE_DEFAULT_DIALER.getNullable(_class, jni$_.JString.type)
           as jni$_.JString?;
 
+  static final _id_ACTION_CHANGE_PHONE_ACCOUNTS = _class.staticFieldId(
+    r'ACTION_CHANGE_PHONE_ACCOUNTS',
+    r'Ljava/lang/String;',
+  );
+
+  /// from: `static public final java.lang.String ACTION_CHANGE_PHONE_ACCOUNTS`
+  /// The returned object must be released after use, by calling the [release] method.
+  static jni$_.JString? get ACTION_CHANGE_PHONE_ACCOUNTS =>
+      _id_ACTION_CHANGE_PHONE_ACCOUNTS.getNullable(_class, jni$_.JString.type)
+          as jni$_.JString?;
+
   static final _id_EXTRA_CHANGE_DEFAULT_DIALER_PACKAGE_NAME = _class
       .staticFieldId(
         r'EXTRA_CHANGE_DEFAULT_DIALER_PACKAGE_NAME',
@@ -2270,6 +2351,28 @@ extension type TelecomManager._(jni$_.JObject _$this) implements jni$_.JObject {
             _class,
             jni$_.JString.type,
           )
+          as jni$_.JString?;
+
+  static final _id_EXTRA_INCOMING_CALL_ADDRESS = _class.staticFieldId(
+    r'EXTRA_INCOMING_CALL_ADDRESS',
+    r'Ljava/lang/String;',
+  );
+
+  /// from: `static public final java.lang.String EXTRA_INCOMING_CALL_ADDRESS`
+  /// The returned object must be released after use, by calling the [release] method.
+  static jni$_.JString? get EXTRA_INCOMING_CALL_ADDRESS =>
+      _id_EXTRA_INCOMING_CALL_ADDRESS.getNullable(_class, jni$_.JString.type)
+          as jni$_.JString?;
+
+  static final _id_EXTRA_OUTGOING_CALL_EXTRAS = _class.staticFieldId(
+    r'EXTRA_OUTGOING_CALL_EXTRAS',
+    r'Ljava/lang/String;',
+  );
+
+  /// from: `static public final java.lang.String EXTRA_OUTGOING_CALL_EXTRAS`
+  /// The returned object must be released after use, by calling the [release] method.
+  static jni$_.JString? get EXTRA_OUTGOING_CALL_EXTRAS =>
+      _id_EXTRA_OUTGOING_CALL_EXTRAS.getNullable(_class, jni$_.JString.type)
           as jni$_.JString?;
 
   static final _id_EXTRA_PHONE_ACCOUNT_HANDLE = _class.staticFieldId(
@@ -2347,6 +2450,49 @@ extension TelecomManager$$Methods on TelecomManager {
       _$$selfRef.pointer,
       _id_acceptRingingCall$1.pointer,
       i,
+    ).check();
+  }
+
+  static final _id_addNewIncomingCall = TelecomManager._class.instanceMethodId(
+    r'addNewIncomingCall',
+    r'(Landroid/telecom/PhoneAccountHandle;Landroid/os/Bundle;)V',
+  );
+
+  static final _addNewIncomingCall =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (jni$_.Pointer<jni$_.Void>, jni$_.Pointer<jni$_.Void>)
+                >,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public void addNewIncomingCall(android.telecom.PhoneAccountHandle phoneAccountHandle, android.os.Bundle bundle)`
+  void addNewIncomingCall(
+    PhoneAccountHandle? phoneAccountHandle,
+    Bundle? bundle,
+  ) {
+    final _$$selfRef = reference;
+    final _$phoneAccountHandle =
+        phoneAccountHandle?.reference ?? jni$_.jNullReference;
+    final _$bundle = bundle?.reference ?? jni$_.jNullReference;
+    _addNewIncomingCall(
+      _$$selfRef.pointer,
+      _id_addNewIncomingCall.pointer,
+      _$phoneAccountHandle.pointer,
+      _$bundle.pointer,
     ).check();
   }
 
@@ -2436,6 +2582,42 @@ extension TelecomManager$$Methods on TelecomManager {
     ).object<jni$_.JString?>();
   }
 
+  static final _id_getPhoneAccount = TelecomManager._class.instanceMethodId(
+    r'getPhoneAccount',
+    r'(Landroid/telecom/PhoneAccountHandle;)Landroid/telecom/PhoneAccount;',
+  );
+
+  static final _getPhoneAccount =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public android.telecom.PhoneAccount getPhoneAccount(android.telecom.PhoneAccountHandle phoneAccountHandle)`
+  /// The returned object must be released after use, by calling the [release] method.
+  PhoneAccount? getPhoneAccount(PhoneAccountHandle? phoneAccountHandle) {
+    final _$$selfRef = reference;
+    final _$phoneAccountHandle =
+        phoneAccountHandle?.reference ?? jni$_.jNullReference;
+    return _getPhoneAccount(
+      _$$selfRef.pointer,
+      _id_getPhoneAccount.pointer,
+      _$phoneAccountHandle.pointer,
+    ).object<PhoneAccount?>();
+  }
+
   static final _id_get$isInCall = TelecomManager._class.instanceMethodId(
     r'isInCall',
     r'()Z',
@@ -2502,6 +2684,41 @@ extension TelecomManager$$Methods on TelecomManager {
     ).check();
   }
 
+  static final _id_registerPhoneAccount = TelecomManager._class
+      .instanceMethodId(
+        r'registerPhoneAccount',
+        r'(Landroid/telecom/PhoneAccount;)V',
+      );
+
+  static final _registerPhoneAccount =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public void registerPhoneAccount(android.telecom.PhoneAccount phoneAccount)`
+  void registerPhoneAccount(PhoneAccount? phoneAccount) {
+    final _$$selfRef = reference;
+    final _$phoneAccount = phoneAccount?.reference ?? jni$_.jNullReference;
+    _registerPhoneAccount(
+      _$$selfRef.pointer,
+      _id_registerPhoneAccount.pointer,
+      _$phoneAccount.pointer,
+    ).check();
+  }
+
   static final _id_silenceRinger = TelecomManager._class.instanceMethodId(
     r'silenceRinger',
     r'()V',
@@ -2528,6 +2745,42 @@ extension TelecomManager$$Methods on TelecomManager {
     final _$$selfRef = reference;
     _silenceRinger(_$$selfRef.pointer, _id_silenceRinger.pointer).check();
   }
+
+  static final _id_unregisterPhoneAccount = TelecomManager._class
+      .instanceMethodId(
+        r'unregisterPhoneAccount',
+        r'(Landroid/telecom/PhoneAccountHandle;)V',
+      );
+
+  static final _unregisterPhoneAccount =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public void unregisterPhoneAccount(android.telecom.PhoneAccountHandle phoneAccountHandle)`
+  void unregisterPhoneAccount(PhoneAccountHandle? phoneAccountHandle) {
+    final _$$selfRef = reference;
+    final _$phoneAccountHandle =
+        phoneAccountHandle?.reference ?? jni$_.jNullReference;
+    _unregisterPhoneAccount(
+      _$$selfRef.pointer,
+      _id_unregisterPhoneAccount.pointer,
+      _$phoneAccountHandle.pointer,
+    ).check();
+  }
 }
 
 final class $TelecomManager$Type$ extends jni$_.JType<TelecomManager> {
@@ -2549,6 +2802,97 @@ extension type PhoneAccountHandle._(jni$_.JObject _$this)
   /// The type which includes information such as the signature of this class.
   static const jni$_.JType<PhoneAccountHandle> type =
       $PhoneAccountHandle$Type$();
+  static final _id_new$ = _class.constructorId(
+    r'(Landroid/content/ComponentName;Ljava/lang/String;)V',
+  );
+
+  static final _new$ =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (jni$_.Pointer<jni$_.Void>, jni$_.Pointer<jni$_.Void>)
+                >,
+              )
+            >
+          >('globalEnv_NewObject')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public void <init>(android.content.ComponentName componentName, java.lang.String string)`
+  /// The returned object must be released after use, by calling the [release] method.
+  factory PhoneAccountHandle(
+    ComponentName? componentName,
+    jni$_.JString? string,
+  ) {
+    final _$$classRef = _class.reference;
+    final _$componentName = componentName?.reference ?? jni$_.jNullReference;
+    final _$string = string?.reference ?? jni$_.jNullReference;
+    return _new$(
+      _$$classRef.pointer,
+      _id_new$.pointer,
+      _$componentName.pointer,
+      _$string.pointer,
+    ).object<PhoneAccountHandle>();
+  }
+
+  static final _id_new$1 = _class.constructorId(
+    r'(Landroid/content/ComponentName;Ljava/lang/String;Landroid/os/UserHandle;)V',
+  );
+
+  static final _new$1 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Pointer<jni$_.Void>,
+                  )
+                >,
+              )
+            >
+          >('globalEnv_NewObject')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public void <init>(android.content.ComponentName componentName, java.lang.String string, android.os.UserHandle userHandle)`
+  /// The returned object must be released after use, by calling the [release] method.
+  factory PhoneAccountHandle.new$1(
+    ComponentName? componentName,
+    jni$_.JString? string,
+    UserHandle? userHandle,
+  ) {
+    final _$$classRef = _class.reference;
+    final _$componentName = componentName?.reference ?? jni$_.jNullReference;
+    final _$string = string?.reference ?? jni$_.jNullReference;
+    final _$userHandle = userHandle?.reference ?? jni$_.jNullReference;
+    return _new$1(
+      _$$classRef.pointer,
+      _id_new$1.pointer,
+      _$componentName.pointer,
+      _$string.pointer,
+      _$userHandle.pointer,
+    ).object<PhoneAccountHandle>();
+  }
 }
 
 extension PhoneAccountHandle$$Methods on PhoneAccountHandle {
@@ -2591,6 +2935,733 @@ final class $PhoneAccountHandle$Type$ extends jni$_.JType<PhoneAccountHandle> {
   @jni$_.internal
   @core$_.override
   String get signature => r'Landroid/telecom/PhoneAccountHandle;';
+}
+
+/// from: `android.telecom.PhoneAccount$Builder`
+extension type PhoneAccount$Builder._(jni$_.JObject _$this)
+    implements jni$_.JObject {
+  static final _class = jni$_.JClass.forName(
+    r'android/telecom/PhoneAccount$Builder',
+  );
+
+  /// The type which includes information such as the signature of this class.
+  static const jni$_.JType<PhoneAccount$Builder> type =
+      $PhoneAccount$Builder$Type$();
+  static final _id_new$ = _class.constructorId(
+    r'(Landroid/telecom/PhoneAccount;)V',
+  );
+
+  static final _new$ =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_NewObject')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public void <init>(android.telecom.PhoneAccount phoneAccount)`
+  /// The returned object must be released after use, by calling the [release] method.
+  factory PhoneAccount$Builder(PhoneAccount? phoneAccount) {
+    final _$$classRef = _class.reference;
+    final _$phoneAccount = phoneAccount?.reference ?? jni$_.jNullReference;
+    return _new$(
+      _$$classRef.pointer,
+      _id_new$.pointer,
+      _$phoneAccount.pointer,
+    ).object<PhoneAccount$Builder>();
+  }
+
+  static final _id_new$1 = _class.constructorId(
+    r'(Landroid/telecom/PhoneAccountHandle;Ljava/lang/CharSequence;)V',
+  );
+
+  static final _new$1 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (jni$_.Pointer<jni$_.Void>, jni$_.Pointer<jni$_.Void>)
+                >,
+              )
+            >
+          >('globalEnv_NewObject')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public void <init>(android.telecom.PhoneAccountHandle phoneAccountHandle, java.lang.CharSequence charSequence)`
+  /// The returned object must be released after use, by calling the [release] method.
+  factory PhoneAccount$Builder.new$1(
+    PhoneAccountHandle? phoneAccountHandle,
+    CharSequence? charSequence,
+  ) {
+    final _$$classRef = _class.reference;
+    final _$phoneAccountHandle =
+        phoneAccountHandle?.reference ?? jni$_.jNullReference;
+    final _$charSequence = charSequence?.reference ?? jni$_.jNullReference;
+    return _new$1(
+      _$$classRef.pointer,
+      _id_new$1.pointer,
+      _$phoneAccountHandle.pointer,
+      _$charSequence.pointer,
+    ).object<PhoneAccount$Builder>();
+  }
+}
+
+extension PhoneAccount$Builder$$Methods on PhoneAccount$Builder {
+  static final _id_addSupportedUriScheme = PhoneAccount$Builder._class
+      .instanceMethodId(
+        r'addSupportedUriScheme',
+        r'(Ljava/lang/String;)Landroid/telecom/PhoneAccount$Builder;',
+      );
+
+  static final _addSupportedUriScheme =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public android.telecom.PhoneAccount$Builder addSupportedUriScheme(java.lang.String string)`
+  /// The returned object must be released after use, by calling the [release] method.
+  PhoneAccount$Builder? addSupportedUriScheme(jni$_.JString? string) {
+    final _$$selfRef = reference;
+    final _$string = string?.reference ?? jni$_.jNullReference;
+    return _addSupportedUriScheme(
+      _$$selfRef.pointer,
+      _id_addSupportedUriScheme.pointer,
+      _$string.pointer,
+    ).object<PhoneAccount$Builder?>();
+  }
+
+  static final _id_build = PhoneAccount$Builder._class.instanceMethodId(
+    r'build',
+    r'()Landroid/telecom/PhoneAccount;',
+  );
+
+  static final _build =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public android.telecom.PhoneAccount build()`
+  /// The returned object must be released after use, by calling the [release] method.
+  PhoneAccount? build() {
+    final _$$selfRef = reference;
+    return _build(
+      _$$selfRef.pointer,
+      _id_build.pointer,
+    ).object<PhoneAccount?>();
+  }
+
+  static final _id_setAddress = PhoneAccount$Builder._class.instanceMethodId(
+    r'setAddress',
+    r'(Landroid/net/Uri;)Landroid/telecom/PhoneAccount$Builder;',
+  );
+
+  static final _setAddress =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public android.telecom.PhoneAccount$Builder setAddress(android.net.Uri uri)`
+  /// The returned object must be released after use, by calling the [release] method.
+  PhoneAccount$Builder? setAddress(Uri? uri) {
+    final _$$selfRef = reference;
+    final _$uri = uri?.reference ?? jni$_.jNullReference;
+    return _setAddress(
+      _$$selfRef.pointer,
+      _id_setAddress.pointer,
+      _$uri.pointer,
+    ).object<PhoneAccount$Builder?>();
+  }
+
+  static final _id_setCapabilities = PhoneAccount$Builder._class
+      .instanceMethodId(
+        r'setCapabilities',
+        r'(I)Landroid/telecom/PhoneAccount$Builder;',
+      );
+
+  static final _setCapabilities =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public android.telecom.PhoneAccount$Builder setCapabilities(int i)`
+  /// The returned object must be released after use, by calling the [release] method.
+  PhoneAccount$Builder? setCapabilities(core$_.int i) {
+    final _$$selfRef = reference;
+    return _setCapabilities(
+      _$$selfRef.pointer,
+      _id_setCapabilities.pointer,
+      i,
+    ).object<PhoneAccount$Builder?>();
+  }
+
+  static final _id_setIcon = PhoneAccount$Builder._class.instanceMethodId(
+    r'setIcon',
+    r'(Landroid/graphics/drawable/Icon;)Landroid/telecom/PhoneAccount$Builder;',
+  );
+
+  static final _setIcon =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public android.telecom.PhoneAccount$Builder setIcon(android.graphics.drawable.Icon icon)`
+  /// The returned object must be released after use, by calling the [release] method.
+  PhoneAccount$Builder? setIcon(Icon? icon) {
+    final _$$selfRef = reference;
+    final _$icon = icon?.reference ?? jni$_.jNullReference;
+    return _setIcon(
+      _$$selfRef.pointer,
+      _id_setIcon.pointer,
+      _$icon.pointer,
+    ).object<PhoneAccount$Builder?>();
+  }
+
+  static final _id_setShortDescription = PhoneAccount$Builder._class
+      .instanceMethodId(
+        r'setShortDescription',
+        r'(Ljava/lang/CharSequence;)Landroid/telecom/PhoneAccount$Builder;',
+      );
+
+  static final _setShortDescription =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public android.telecom.PhoneAccount$Builder setShortDescription(java.lang.CharSequence charSequence)`
+  /// The returned object must be released after use, by calling the [release] method.
+  PhoneAccount$Builder? setShortDescription(CharSequence? charSequence) {
+    final _$$selfRef = reference;
+    final _$charSequence = charSequence?.reference ?? jni$_.jNullReference;
+    return _setShortDescription(
+      _$$selfRef.pointer,
+      _id_setShortDescription.pointer,
+      _$charSequence.pointer,
+    ).object<PhoneAccount$Builder?>();
+  }
+}
+
+final class $PhoneAccount$Builder$Type$
+    extends jni$_.JType<PhoneAccount$Builder> {
+  @jni$_.internal
+  const $PhoneAccount$Builder$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Landroid/telecom/PhoneAccount$Builder;';
+}
+
+/// from: `android.telecom.PhoneAccount`
+extension type PhoneAccount._(jni$_.JObject _$this)
+    implements jni$_.JObject, Parcelable {
+  static final _class = jni$_.JClass.forName(r'android/telecom/PhoneAccount');
+
+  /// The type which includes information such as the signature of this class.
+  static const jni$_.JType<PhoneAccount> type = $PhoneAccount$Type$();
+
+  /// from: `static public final int CAPABILITY_CALL_PROVIDER`
+  static const CAPABILITY_CALL_PROVIDER = 2;
+}
+
+extension PhoneAccount$$Methods on PhoneAccount {
+  static final _id_get$isEnabled = PhoneAccount._class.instanceMethodId(
+    r'isEnabled',
+    r'()Z',
+  );
+
+  static final _get$isEnabled =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallBooleanMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public boolean isEnabled()`
+  core$_.bool get isEnabled {
+    final _$$selfRef = reference;
+    return _get$isEnabled(
+      _$$selfRef.pointer,
+      _id_get$isEnabled.pointer,
+    ).boolean;
+  }
+}
+
+final class $PhoneAccount$Type$ extends jni$_.JType<PhoneAccount> {
+  @jni$_.internal
+  const $PhoneAccount$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Landroid/telecom/PhoneAccount;';
+}
+
+/// from: `android.content.ComponentName`
+extension type ComponentName._(jni$_.JObject _$this)
+    implements jni$_.JObject, Cloneable, Comparable, Parcelable {
+  static final _class = jni$_.JClass.forName(r'android/content/ComponentName');
+
+  /// The type which includes information such as the signature of this class.
+  static const jni$_.JType<ComponentName> type = $ComponentName$Type$();
+  static final _id_new$ = _class.constructorId(
+    r'(Landroid/content/Context;Ljava/lang/Class;)V',
+  );
+
+  static final _new$ =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (jni$_.Pointer<jni$_.Void>, jni$_.Pointer<jni$_.Void>)
+                >,
+              )
+            >
+          >('globalEnv_NewObject')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public void <init>(android.content.Context context, java.lang.Class<?> class)`
+  /// The returned object must be released after use, by calling the [release] method.
+  factory ComponentName(Context? context, jni$_.JClass? class$) {
+    final _$$classRef = _class.reference;
+    final _$context = context?.reference ?? jni$_.jNullReference;
+    final _$class$ = class$?.reference ?? jni$_.jNullReference;
+    return _new$(
+      _$$classRef.pointer,
+      _id_new$.pointer,
+      _$context.pointer,
+      _$class$.pointer,
+    ).object<ComponentName>();
+  }
+
+  static final _id_new$1 = _class.constructorId(
+    r'(Landroid/content/Context;Ljava/lang/String;)V',
+  );
+
+  static final _new$1 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (jni$_.Pointer<jni$_.Void>, jni$_.Pointer<jni$_.Void>)
+                >,
+              )
+            >
+          >('globalEnv_NewObject')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public void <init>(android.content.Context context, java.lang.String string)`
+  /// The returned object must be released after use, by calling the [release] method.
+  factory ComponentName.new$1(Context? context, jni$_.JString? string) {
+    final _$$classRef = _class.reference;
+    final _$context = context?.reference ?? jni$_.jNullReference;
+    final _$string = string?.reference ?? jni$_.jNullReference;
+    return _new$1(
+      _$$classRef.pointer,
+      _id_new$1.pointer,
+      _$context.pointer,
+      _$string.pointer,
+    ).object<ComponentName>();
+  }
+
+  static final _id_new$2 = _class.constructorId(r'(Landroid/os/Parcel;)V');
+
+  static final _new$2 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_NewObject')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public void <init>(android.os.Parcel parcel)`
+  /// The returned object must be released after use, by calling the [release] method.
+  factory ComponentName.new$2(Parcel? parcel) {
+    final _$$classRef = _class.reference;
+    final _$parcel = parcel?.reference ?? jni$_.jNullReference;
+    return _new$2(
+      _$$classRef.pointer,
+      _id_new$2.pointer,
+      _$parcel.pointer,
+    ).object<ComponentName>();
+  }
+
+  static final _id_new$3 = _class.constructorId(
+    r'(Ljava/lang/String;Ljava/lang/String;)V',
+  );
+
+  static final _new$3 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (jni$_.Pointer<jni$_.Void>, jni$_.Pointer<jni$_.Void>)
+                >,
+              )
+            >
+          >('globalEnv_NewObject')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public void <init>(java.lang.String string, java.lang.String string1)`
+  /// The returned object must be released after use, by calling the [release] method.
+  factory ComponentName.new$3(jni$_.JString? string, jni$_.JString? string1) {
+    final _$$classRef = _class.reference;
+    final _$string = string?.reference ?? jni$_.jNullReference;
+    final _$string1 = string1?.reference ?? jni$_.jNullReference;
+    return _new$3(
+      _$$classRef.pointer,
+      _id_new$3.pointer,
+      _$string.pointer,
+      _$string1.pointer,
+    ).object<ComponentName>();
+  }
+}
+
+final class $ComponentName$Type$ extends jni$_.JType<ComponentName> {
+  @jni$_.internal
+  const $ComponentName$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Landroid/content/ComponentName;';
+}
+
+/// from: `android.content.pm.ApplicationInfo`
+extension type ApplicationInfo._(jni$_.JObject _$this)
+    implements PackageItemInfo, Parcelable {
+  static final _class = jni$_.JClass.forName(
+    r'android/content/pm/ApplicationInfo',
+  );
+
+  /// The type which includes information such as the signature of this class.
+  static const jni$_.JType<ApplicationInfo> type = $ApplicationInfo$Type$();
+}
+
+final class $ApplicationInfo$Type$ extends jni$_.JType<ApplicationInfo> {
+  @jni$_.internal
+  const $ApplicationInfo$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Landroid/content/pm/ApplicationInfo;';
+}
+
+/// from: `android.content.pm.PackageItemInfo`
+extension type PackageItemInfo._(jni$_.JObject _$this)
+    implements jni$_.JObject {
+  static final _class = jni$_.JClass.forName(
+    r'android/content/pm/PackageItemInfo',
+  );
+
+  /// The type which includes information such as the signature of this class.
+  static const jni$_.JType<PackageItemInfo> type = $PackageItemInfo$Type$();
+}
+
+extension PackageItemInfo$$Methods on PackageItemInfo {
+  static final _id_icon = PackageItemInfo._class.instanceFieldId(r'icon', r'I');
+
+  /// from: `public int icon`
+  core$_.int get icon =>
+      _id_icon.getNullable(this, jni$_.jint.type) as core$_.int;
+
+  /// from: `public int icon`
+  set icon(core$_.int value) => _id_icon.set(this, jni$_.jint.type, value);
+}
+
+final class $PackageItemInfo$Type$ extends jni$_.JType<PackageItemInfo> {
+  @jni$_.internal
+  const $PackageItemInfo$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Landroid/content/pm/PackageItemInfo;';
+}
+
+/// from: `android.os.BaseBundle`
+extension type BaseBundle._(jni$_.JObject _$this) implements jni$_.JObject {
+  static final _class = jni$_.JClass.forName(r'android/os/BaseBundle');
+
+  /// The type which includes information such as the signature of this class.
+  static const jni$_.JType<BaseBundle> type = $BaseBundle$Type$();
+}
+
+extension BaseBundle$$Methods on BaseBundle {
+  static final _id_putString = BaseBundle._class.instanceMethodId(
+    r'putString',
+    r'(Ljava/lang/String;Ljava/lang/String;)V',
+  );
+
+  static final _putString =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (jni$_.Pointer<jni$_.Void>, jni$_.Pointer<jni$_.Void>)
+                >,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public void putString(java.lang.String string, java.lang.String string1)`
+  void putString(jni$_.JString? string, jni$_.JString? string1) {
+    final _$$selfRef = reference;
+    final _$string = string?.reference ?? jni$_.jNullReference;
+    final _$string1 = string1?.reference ?? jni$_.jNullReference;
+    _putString(
+      _$$selfRef.pointer,
+      _id_putString.pointer,
+      _$string.pointer,
+      _$string1.pointer,
+    ).check();
+  }
+}
+
+final class $BaseBundle$Type$ extends jni$_.JType<BaseBundle> {
+  @jni$_.internal
+  const $BaseBundle$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Landroid/os/BaseBundle;';
+}
+
+/// from: `android.graphics.drawable.Icon`
+extension type Icon._(jni$_.JObject _$this)
+    implements jni$_.JObject, Parcelable {
+  static final _class = jni$_.JClass.forName(r'android/graphics/drawable/Icon');
+
+  /// The type which includes information such as the signature of this class.
+  static const jni$_.JType<Icon> type = $Icon$Type$();
+  static final _id_createWithResource = _class.staticMethodId(
+    r'createWithResource',
+    r'(Landroid/content/Context;I)Landroid/graphics/drawable/Icon;',
+  );
+
+  static final _createWithResource =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>, jni$_.Int32)>,
+              )
+            >
+          >('globalEnv_CallStaticObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+            )
+          >();
+
+  /// from: `static public android.graphics.drawable.Icon createWithResource(android.content.Context context, int i)`
+  /// The returned object must be released after use, by calling the [release] method.
+  static Icon? createWithResource(Context? context, core$_.int i) {
+    final _$$classRef = _class.reference;
+    final _$context = context?.reference ?? jni$_.jNullReference;
+    return _createWithResource(
+      _$$classRef.pointer,
+      _id_createWithResource.pointer,
+      _$context.pointer,
+      i,
+    ).object<Icon?>();
+  }
+
+  static final _id_createWithResource$1 = _class.staticMethodId(
+    r'createWithResource',
+    r'(Ljava/lang/String;I)Landroid/graphics/drawable/Icon;',
+  );
+
+  static final _createWithResource$1 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>, jni$_.Int32)>,
+              )
+            >
+          >('globalEnv_CallStaticObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+            )
+          >();
+
+  /// from: `static public android.graphics.drawable.Icon createWithResource(java.lang.String string, int i)`
+  /// The returned object must be released after use, by calling the [release] method.
+  static Icon? createWithResource$1(jni$_.JString? string, core$_.int i) {
+    final _$$classRef = _class.reference;
+    final _$string = string?.reference ?? jni$_.jNullReference;
+    return _createWithResource$1(
+      _$$classRef.pointer,
+      _id_createWithResource$1.pointer,
+      _$string.pointer,
+      i,
+    ).object<Icon?>();
+  }
+}
+
+final class $Icon$Type$ extends jni$_.JType<Icon> {
+  @jni$_.internal
+  const $Icon$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Landroid/graphics/drawable/Icon;';
 }
 
 /// from: `android.telephony.TelephonyManager`
@@ -15784,6 +16855,552 @@ final class $UssdHelper$Type$ extends jni$_.JType<UssdHelper> {
   String get signature => r'Ldev/telephonykit/telephony_kit/UssdHelper;';
 }
 
+/// from: `dev.telephonykit.telephony_kit.VoipCalls`
+///
+/// The VoIP calls of TelephonyKitConnectionService, by id. The app
+/// carries the sound; this class only keeps Android's view of each call in
+/// step with it. Connection is abstract, so Dart cannot extend it.
+extension type VoipCalls._(jni$_.JObject _$this) implements jni$_.JObject {
+  static final _class = jni$_.JClass.forName(
+    r'dev/telephonykit/telephony_kit/VoipCalls',
+  );
+
+  /// The type which includes information such as the signature of this class.
+  static const jni$_.JType<VoipCalls> type = $VoipCalls$Type$();
+  static final _id_EXTRA_ID = _class.staticFieldId(
+    r'EXTRA_ID',
+    r'Ljava/lang/String;',
+  );
+
+  /// from: `static public final java.lang.String EXTRA_ID`
+  /// The returned object must be released after use, by calling the [release] method.
+  ///
+  /// Keys in the extras of a call that this app starts or reports.
+  static jni$_.JString? get EXTRA_ID =>
+      _id_EXTRA_ID.getNullable(_class, jni$_.JString.type) as jni$_.JString?;
+
+  static final _id_EXTRA_NAME = _class.staticFieldId(
+    r'EXTRA_NAME',
+    r'Ljava/lang/String;',
+  );
+
+  /// from: `static public final java.lang.String EXTRA_NAME`
+  /// The returned object must be released after use, by calling the [release] method.
+  static jni$_.JString? get EXTRA_NAME =>
+      _id_EXTRA_NAME.getNullable(_class, jni$_.JString.type) as jni$_.JString?;
+
+  /// from: `static public final int EVENT_ADDED`
+  ///
+  /// The call exists now. The value is "1" for incoming and "0" for outgoing.
+  static const EVENT_ADDED = 0;
+
+  /// from: `static public final int EVENT_STATE`
+  ///
+  /// The value is one of {@code Connection.STATE_*}.
+  static const EVENT_STATE = 1;
+
+  /// from: `static public final int EVENT_ANSWERED`
+  ///
+  /// The user answered. The app connects the sound, then calls setActive.
+  static const EVENT_ANSWERED = 2;
+
+  /// from: `static public final int EVENT_ENDED`
+  ///
+  /// The call is over. The value is a {@code DisconnectCause} code.
+  static const EVENT_ENDED = 3;
+
+  /// from: `static public final int EVENT_DIGIT`
+  ///
+  /// The user pressed a key. The value is the digit.
+  static const EVENT_DIGIT = 4;
+
+  /// from: `static public final int EVENT_MUTED`
+  ///
+  /// The value is "1" when the microphone is off.
+  static const EVENT_MUTED = 5;
+
+  /// from: `static public final int EVENT_ROUTE`
+  ///
+  /// The value is one of {@code CallAudioState.ROUTE_*}.
+  static const EVENT_ROUTE = 6;
+
+  /// from: `static public final int EVENT_REFUSED`
+  ///
+  /// Android did not accept the call, for example during an emergency call.
+  static const EVENT_REFUSED = 7;
+  static final _id_set$listener = _class.staticMethodId(
+    r'setListener',
+    r'(Ldev/telephonykit/telephony_kit/VoipEventListener;)V',
+  );
+
+  static final _set$listener =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallStaticVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public void setListener(dev.telephonykit.telephony_kit.VoipEventListener newListener)`
+  ///
+  /// Sets the listener, and gives it the events it missed. Null removes it.
+  static set listener(VoipEventListener? newListener) {
+    final _$$classRef = _class.reference;
+    final _$newListener = newListener?.reference ?? jni$_.jNullReference;
+    _set$listener(
+      _$$classRef.pointer,
+      _id_set$listener.pointer,
+      _$newListener.pointer,
+    ).check();
+  }
+
+  static final _id_get$ids = _class.staticMethodId(
+    r'getIds',
+    r'()[Ljava/lang/String;',
+  );
+
+  static final _get$ids =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallStaticObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `static public java.lang.String[] getIds()`
+  /// The returned object must be released after use, by calling the [release] method.
+  ///
+  /// Ids of the current calls, oldest first.
+  static jni$_.JArray<jni$_.JString?>? get ids {
+    final _$$classRef = _class.reference;
+    return _get$ids(
+      _$$classRef.pointer,
+      _id_get$ids.pointer,
+    ).object<jni$_.JArray<jni$_.JString?>?>();
+  }
+
+  static final _id_getInfo = _class.staticMethodId(
+    r'getInfo',
+    r'(Ljava/lang/String;)[Ljava/lang/String;',
+  );
+
+  static final _getInfo =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallStaticObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public java.lang.String[] getInfo(java.lang.String id)`
+  /// The returned object must be released after use, by calling the [release] method.
+  ///
+  /// {@code [number, name, incoming, state, muted, route]} of a call, or null.
+  /// State is one of {@code Connection.STATE_*}.
+  static jni$_.JArray<jni$_.JString?>? getInfo(jni$_.JString? id) {
+    final _$$classRef = _class.reference;
+    final _$id = id?.reference ?? jni$_.jNullReference;
+    return _getInfo(
+      _$$classRef.pointer,
+      _id_getInfo.pointer,
+      _$id.pointer,
+    ).object<jni$_.JArray<jni$_.JString?>?>();
+  }
+
+  static final _id_setActive = _class.staticMethodId(
+    r'setActive',
+    r'(Ljava/lang/String;)Z',
+  );
+
+  static final _setActive =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallStaticBooleanMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public boolean setActive(java.lang.String id)`
+  ///
+  /// The other side is connected and the sound works.
+  static core$_.bool setActive(jni$_.JString? id) {
+    final _$$classRef = _class.reference;
+    final _$id = id?.reference ?? jni$_.jNullReference;
+    return _setActive(
+      _$$classRef.pointer,
+      _id_setActive.pointer,
+      _$id.pointer,
+    ).boolean;
+  }
+
+  static final _id_setOnHold = _class.staticMethodId(
+    r'setOnHold',
+    r'(Ljava/lang/String;Z)Z',
+  );
+
+  static final _setOnHold =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>, jni$_.Int32)>,
+              )
+            >
+          >('globalEnv_CallStaticBooleanMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+            )
+          >();
+
+  /// from: `static public boolean setOnHold(java.lang.String id, boolean hold)`
+  ///
+  /// Puts the call on hold, or takes it off hold.
+  static core$_.bool setOnHold(jni$_.JString? id, core$_.bool hold) {
+    final _$$classRef = _class.reference;
+    final _$id = id?.reference ?? jni$_.jNullReference;
+    return _setOnHold(
+      _$$classRef.pointer,
+      _id_setOnHold.pointer,
+      _$id.pointer,
+      hold ? 1 : 0,
+    ).boolean;
+  }
+
+  static final _id_setName = _class.staticMethodId(
+    r'setName',
+    r'(Ljava/lang/String;Ljava/lang/String;)Z',
+  );
+
+  static final _setName =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (jni$_.Pointer<jni$_.Void>, jni$_.Pointer<jni$_.Void>)
+                >,
+              )
+            >
+          >('globalEnv_CallStaticBooleanMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public boolean setName(java.lang.String id, java.lang.String name)`
+  ///
+  /// Changes the name on the call screen.
+  static core$_.bool setName(jni$_.JString? id, jni$_.JString? name) {
+    final _$$classRef = _class.reference;
+    final _$id = id?.reference ?? jni$_.jNullReference;
+    final _$name = name?.reference ?? jni$_.jNullReference;
+    return _setName(
+      _$$classRef.pointer,
+      _id_setName.pointer,
+      _$id.pointer,
+      _$name.pointer,
+    ).boolean;
+  }
+
+  static final _id_end = _class.staticMethodId(
+    r'end',
+    r'(Ljava/lang/String;I)Z',
+  );
+
+  static final _end =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>, jni$_.Int32)>,
+              )
+            >
+          >('globalEnv_CallStaticBooleanMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+            )
+          >();
+
+  /// from: `static public boolean end(java.lang.String id, int code)`
+  ///
+  /// Ends the call. {@code code} is one of {@code DisconnectCause}.
+  static core$_.bool end(jni$_.JString? id, core$_.int code) {
+    final _$$classRef = _class.reference;
+    final _$id = id?.reference ?? jni$_.jNullReference;
+    return _end(
+      _$$classRef.pointer,
+      _id_end.pointer,
+      _$id.pointer,
+      code,
+    ).boolean;
+  }
+}
+
+final class $VoipCalls$Type$ extends jni$_.JType<VoipCalls> {
+  @jni$_.internal
+  const $VoipCalls$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Ldev/telephonykit/telephony_kit/VoipCalls;';
+}
+
+/// from: `dev.telephonykit.telephony_kit.VoipEventListener`
+///
+/// Receives what the user does with VoIP calls in the system call screen.
+///
+/// Implemented from Dart through jnigen. Callbacks arrive on the Android
+/// main thread and must return quickly.
+extension type VoipEventListener._(jni$_.JObject _$this)
+    implements jni$_.JObject {
+  static final _class = jni$_.JClass.forName(
+    r'dev/telephonykit/telephony_kit/VoipEventListener',
+  );
+
+  /// The type which includes information such as the signature of this class.
+  static const jni$_.JType<VoipEventListener> type = $VoipEventListener$Type$();
+
+  /// Maps a specific port to the implemented interface.
+  static final core$_.Map<core$_.int, $VoipEventListener> _$impls = {};
+  static jni$_.JObjectPtr _$invoke(
+    core$_.int port,
+    jni$_.JObjectPtr descriptor,
+    jni$_.JObjectPtr args,
+  ) {
+    return _$invokeMethod(
+      port,
+      jni$_.MethodInvocation.fromAddresses(0, descriptor.address, args.address),
+    );
+  }
+
+  static final jni$_.Pointer<
+    jni$_.NativeFunction<
+      jni$_.JObjectPtr Function(jni$_.Int64, jni$_.JObjectPtr, jni$_.JObjectPtr)
+    >
+  >
+  _$invokePointer = jni$_.Pointer.fromFunction(_$invoke);
+
+  static jni$_.Pointer<jni$_.Void> _$invokeMethod(
+    core$_.int $p,
+    jni$_.MethodInvocation $i,
+  ) {
+    try {
+      final $d = $i.methodDescriptor.toDartString(releaseOriginal: true);
+      final $a = $i.args;
+      if ($d == r'onVoipEvent(Ljava/lang/String;ILjava/lang/String;)V') {
+        _$impls[$p]!.onVoipEvent(
+          ($a![0] as jni$_.JString?),
+          ($a![1] as jni$_.JInteger).toDartInt(releaseOriginal: true),
+          ($a![2] as jni$_.JString?),
+        );
+        return jni$_.nullptr;
+      }
+    } catch (e) {
+      return jni$_.ProtectedJniExtensions.newDartException(e);
+    }
+    return jni$_.nullptr;
+  }
+
+  static void implementIn(
+    jni$_.JImplementer implementer,
+    $VoipEventListener $impl,
+  ) {
+    late final jni$_.RawReceivePort $p;
+    $p = jni$_.RawReceivePort(($m) {
+      if ($m == null) {
+        _$impls.remove($p.sendPort.nativePort);
+        $p.close();
+        return;
+      }
+      final $i = jni$_.MethodInvocation.fromMessage($m);
+      final $r = _$invokeMethod($p.sendPort.nativePort, $i);
+      $i.args?.release();
+      jni$_.ProtectedJniExtensions.returnResult($i.result, $r);
+    });
+    implementer.add(
+      r'dev.telephonykit.telephony_kit.VoipEventListener',
+      $p,
+      _$invokePointer,
+      [
+        if ($impl.onVoipEvent$async)
+          r'onVoipEvent(Ljava/lang/String;ILjava/lang/String;)V',
+      ],
+    );
+    final $a = $p.sendPort.nativePort;
+    _$impls[$a] = $impl;
+  }
+
+  factory VoipEventListener.implement($VoipEventListener $impl) {
+    final $i = jni$_.JImplementer();
+    implementIn($i, $impl);
+    return $i.implement<VoipEventListener>();
+  }
+}
+
+extension VoipEventListener$$Methods on VoipEventListener {
+  static final _id_onVoipEvent = VoipEventListener._class.instanceMethodId(
+    r'onVoipEvent',
+    r'(Ljava/lang/String;ILjava/lang/String;)V',
+  );
+
+  static final _onVoipEvent =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Int32,
+                    jni$_.Pointer<jni$_.Void>,
+                  )
+                >,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public abstract void onVoipEvent(java.lang.String callId, int type, java.lang.String value)`
+  ///
+  /// {@code type} is one of {@code VoipCalls.EVENT_*}. {@code value} depends
+  /// on it: a state, a digit, a disconnect code, "1" or "0" for muted, or an
+  /// audio route.
+  void onVoipEvent(
+    jni$_.JString? callId,
+    core$_.int type,
+    jni$_.JString? value,
+  ) {
+    final _$$selfRef = reference;
+    final _$callId = callId?.reference ?? jni$_.jNullReference;
+    final _$value = value?.reference ?? jni$_.jNullReference;
+    _onVoipEvent(
+      _$$selfRef.pointer,
+      _id_onVoipEvent.pointer,
+      _$callId.pointer,
+      type,
+      _$value.pointer,
+    ).check();
+  }
+}
+
+abstract base mixin class $VoipEventListener {
+  factory $VoipEventListener({
+    required void Function(
+      jni$_.JString? callId,
+      core$_.int type,
+      jni$_.JString? value,
+    )
+    onVoipEvent,
+    core$_.bool onVoipEvent$async,
+  }) = _$VoipEventListener;
+
+  void onVoipEvent(
+    jni$_.JString? callId,
+    core$_.int type,
+    jni$_.JString? value,
+  );
+  core$_.bool get onVoipEvent$async => false;
+}
+
+final class _$VoipEventListener with $VoipEventListener {
+  _$VoipEventListener({
+    required void Function(
+      jni$_.JString? callId,
+      core$_.int type,
+      jni$_.JString? value,
+    )
+    onVoipEvent,
+    this.onVoipEvent$async = false,
+  }) : _onVoipEvent = onVoipEvent;
+
+  final void Function(
+    jni$_.JString? callId,
+    core$_.int type,
+    jni$_.JString? value,
+  )
+  _onVoipEvent;
+  final core$_.bool onVoipEvent$async;
+
+  void onVoipEvent(
+    jni$_.JString? callId,
+    core$_.int type,
+    jni$_.JString? value,
+  ) {
+    return _onVoipEvent(callId, type, value);
+  }
+}
+
+final class $VoipEventListener$Type$ extends jni$_.JType<VoipEventListener> {
+  @jni$_.internal
+  const $VoipEventListener$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Ldev/telephonykit/telephony_kit/VoipEventListener;';
+}
+
 /// from: `android.view.ContextThemeWrapper`
 ///
 /// WARNING: ContextThemeWrapper is a stub. To generate bindings for this class, include
@@ -15961,6 +17578,24 @@ final class $Cloneable$Type$ extends jni$_.JType<Cloneable> {
   String get signature => r'Ljava/lang/Cloneable;';
 }
 
+/// from: `android.os.Parcel`
+///
+/// WARNING: Parcel is a stub. To generate bindings for this class, include
+/// android.os.Parcel in your config's classes list.
+///
+extension type Parcel._(jni$_.JObject _$this) implements jni$_.JObject {
+  static const jni$_.JType<Parcel> type = $Parcel$Type$();
+}
+
+final class $Parcel$Type$ extends jni$_.JType<Parcel> {
+  @jni$_.internal
+  const $Parcel$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Landroid/os/Parcel;';
+}
+
 /// from: `java.lang.Comparable`
 ///
 /// WARNING: Comparable is a stub. To generate bindings for this class, include
@@ -15977,24 +17612,6 @@ final class $Comparable$Type$ extends jni$_.JType<Comparable> {
   @jni$_.internal
   @core$_.override
   String get signature => r'Ljava/lang/Comparable;';
-}
-
-/// from: `android.os.BaseBundle`
-///
-/// WARNING: BaseBundle is a stub. To generate bindings for this class, include
-/// android.os.BaseBundle in your config's classes list.
-///
-extension type BaseBundle._(jni$_.JObject _$this) implements jni$_.JObject {
-  static const jni$_.JType<BaseBundle> type = $BaseBundle$Type$();
-}
-
-final class $BaseBundle$Type$ extends jni$_.JType<BaseBundle> {
-  @jni$_.internal
-  const $BaseBundle$Type$();
-
-  @jni$_.internal
-  @core$_.override
-  String get signature => r'Landroid/os/BaseBundle;';
 }
 
 /// from: `android.os.PersistableBundle`
@@ -16032,6 +17649,24 @@ final class $ClassLoader$Type$ extends jni$_.JType<ClassLoader> {
   @jni$_.internal
   @core$_.override
   String get signature => r'Ljava/lang/ClassLoader;';
+}
+
+/// from: `android.os.UserHandle`
+///
+/// WARNING: UserHandle is a stub. To generate bindings for this class, include
+/// android.os.UserHandle in your config's classes list.
+///
+extension type UserHandle._(jni$_.JObject _$this) implements jni$_.JObject {
+  static const jni$_.JType<UserHandle> type = $UserHandle$Type$();
+}
+
+final class $UserHandle$Type$ extends jni$_.JType<UserHandle> {
+  @jni$_.internal
+  const $UserHandle$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Landroid/os/UserHandle;';
 }
 
 /// from: `android.os.CancellationSignal`

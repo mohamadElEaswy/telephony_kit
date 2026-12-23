@@ -1990,3 +1990,166 @@ class SmsRequest {
       'SmsRequest($recipients, ${body.length} chars, '
       'notification: $fromNotification)';
 }
+
+/// The state of an app's own internet call. See `TelephonyKit.voip`.
+enum VoipCallState {
+  /// Being set up.
+  connecting(0),
+
+  /// Incoming and not answered yet.
+  ringing(2),
+
+  /// Outgoing and not answered yet.
+  dialing(3),
+
+  /// Both sides are connected.
+  active(4),
+
+  /// On hold.
+  onHold(5),
+
+  /// Over.
+  ended(6),
+
+  /// A state this version of the package does not know.
+  unknown(-1);
+
+  const VoipCallState(this.value);
+
+  /// The raw Android value (`Connection.STATE_*`).
+  final int value;
+
+  /// Converts a raw value.
+  static VoipCallState fromValue(int value) => switch (value) {
+    1 => connecting,
+    _ => values.firstWhere((s) => s.value == value, orElse: () => unknown),
+  };
+}
+
+/// Why an app's own internet call ended.
+enum VoipEndReason {
+  /// It failed.
+  error(1),
+
+  /// The user hung up on this phone.
+  local(2),
+
+  /// The other side hung up.
+  remote(3),
+
+  /// An outgoing call was stopped before it was answered.
+  canceled(4),
+
+  /// An incoming call was not answered. The call log shows a missed call.
+  missed(5),
+
+  /// The user declined it.
+  rejected(6),
+
+  /// The other side is busy.
+  busy(7),
+
+  /// It was answered on another device of the user.
+  answeredElsewhere(11),
+
+  /// Another reason.
+  other(9);
+
+  const VoipEndReason(this.value);
+
+  /// The raw Android value (`DisconnectCause`).
+  final int value;
+
+  /// Converts a raw value.
+  static VoipEndReason fromValue(int value) =>
+      values.firstWhere((r) => r.value == value, orElse: () => other);
+}
+
+/// Something that happened with one of the app's own internet calls. See
+/// `TelephonyKit.voip`.
+sealed class VoipEvent {
+  const VoipEvent(this.callId);
+
+  /// The call's id.
+  final String callId;
+
+  /// Converts an event from Java (`VoipCalls.EVENT_*`), or returns null for
+  /// an unknown one.
+  static VoipEvent? fromAndroid(String callId, int type, String value) {
+    final number = int.tryParse(value) ?? -1;
+    return switch (type) {
+      0 => VoipCallAdded(callId, isIncoming: value == '1'),
+      1 => VoipCallStateChanged(callId, VoipCallState.fromValue(number)),
+      2 => VoipCallAnswered(callId),
+      3 => VoipCallEnded(callId, VoipEndReason.fromValue(number)),
+      4 => VoipDigitPressed(callId, value),
+      5 => VoipMuteChanged(callId, isMuted: value == '1'),
+      6 => VoipAudioRouteChanged(callId, AudioRoute.fromValue(number)),
+      7 => VoipCallRefused(callId),
+      _ => null,
+    };
+  }
+}
+
+/// Android accepted a call that you started or reported, or the user dialed
+/// a number through your account. When [isIncoming] is false, connect to the
+/// other side now.
+final class VoipCallAdded extends VoipEvent {
+  const VoipCallAdded(super.callId, {required this.isIncoming});
+
+  /// Whether the other side called.
+  final bool isIncoming;
+}
+
+/// The user answered. Connect the sound, then call `VoipCall.setActive`.
+final class VoipCallAnswered extends VoipEvent {
+  const VoipCallAnswered(super.callId);
+}
+
+/// The call changed state. Stop the sound on [VoipCallState.onHold] and
+/// start it again on [VoipCallState.active].
+final class VoipCallStateChanged extends VoipEvent {
+  const VoipCallStateChanged(super.callId, this.state);
+
+  /// The new state.
+  final VoipCallState state;
+}
+
+/// The call is over: the user hung up or declined, or you ended it. Tell the
+/// other side and stop the sound.
+final class VoipCallEnded extends VoipEvent {
+  const VoipCallEnded(super.callId, this.reason);
+
+  /// Why it ended.
+  final VoipEndReason reason;
+}
+
+/// The user pressed a key on the keypad during the call.
+final class VoipDigitPressed extends VoipEvent {
+  const VoipDigitPressed(super.callId, this.digit);
+
+  /// `0` to `9`, `*` or `#`.
+  final String digit;
+}
+
+/// The user turned the microphone off or on.
+final class VoipMuteChanged extends VoipEvent {
+  const VoipMuteChanged(super.callId, {required this.isMuted});
+
+  /// Whether the microphone is off.
+  final bool isMuted;
+}
+
+/// The sound moved to the speaker, a headset or the earpiece.
+final class VoipAudioRouteChanged extends VoipEvent {
+  const VoipAudioRouteChanged(super.callId, this.route);
+
+  /// Where the sound plays now.
+  final AudioRoute route;
+}
+
+/// Android did not accept the call, for example during an emergency call.
+/// Tell the other side that the user is busy.
+final class VoipCallRefused extends VoipEvent {
+  const VoipCallRefused(super.callId);
+}

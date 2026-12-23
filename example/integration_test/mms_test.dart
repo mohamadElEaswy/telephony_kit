@@ -39,13 +39,11 @@ void main() {
       markTestSkipped('Not the default SMS app');
       return;
     }
-    final max = t.mmsMaxMessageSize();
-    expect(max, greaterThan(0));
     final before = {for (final m in t.getMmsMessages(limit: 500)) m.id};
 
     await tester.runAsync(() async {
       final picture = await noisyPicture(1400, 900);
-      expect(picture.length, greaterThan(max));
+      expect(picture.length, greaterThan(t.mmsMaxMessageSize()));
       var error = '';
       final sending = t
           .sendMms(
@@ -82,7 +80,9 @@ void main() {
       expect(part.contentType, 'image/jpeg');
       expect(part.name, 'photo.jpg');
       final data = t.getMmsPartData(part.id);
-      expect(data.length, inInclusiveRange(1000, max));
+      // Read the limit again: it can change when Android loads the carrier's
+      // settings.
+      expect(data.length, inInclusiveRange(1000, t.mmsMaxMessageSize()));
       final codec = await ui.instantiateImageCodec(data);
       final image = (await codec.getNextFrame()).image;
       expect(image.width / image.height, closeTo(1400 / 900, 0.02));

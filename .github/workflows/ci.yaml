@@ -44,8 +44,21 @@ jobs:
         with:
           channel: stable
           cache: true
-      - run: flutter build apk --debug
+      # Release, because only release builds remove code that looks unused.
+      - run: flutter build apk --release
         working-directory: example
+      - name: Check that the release build keeps the package's Java classes
+        run: |
+          unzip -q example/build/app/outputs/flutter-apk/app-release.apk 'classes*.dex' -d dex
+          missing=0
+          for file in android/src/main/java/dev/telephonykit/telephony_kit/*.java; do
+            class=$(basename "$file" .java)
+            if ! grep -aq "Ldev/telephonykit/telephony_kit/$class;" dex/classes*.dex; then
+              echo "::error::$class is missing from the release build. See android/consumer-rules.pro."
+              missing=1
+            fi
+          done
+          exit $missing
       - run: ./gradlew :telephony_kit:testDebugUnitTest
         working-directory: example/android
       - uses: actions/upload-artifact@v4

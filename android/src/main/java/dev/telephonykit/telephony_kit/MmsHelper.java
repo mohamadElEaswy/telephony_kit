@@ -310,6 +310,8 @@ public final class MmsHelper {
         return "The SIM is not active";
       case 11:
         return "Mobile data is turned off";
+      case 12:
+        return "The carrier does not allow MMS on this SIM";
       default:
         return "MMS failed";
     }

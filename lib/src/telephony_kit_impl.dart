@@ -16,6 +16,7 @@ import 'permissions.dart';
 import 'phone_numbers.dart';
 import 'search.dart';
 import 'vcard.dart';
+import 'voip.dart';
 
 /// The entry point of telephony_kit.
 ///
@@ -33,6 +34,9 @@ class TelephonyKit {
 
   /// Request code used when asking for the default dialer role.
   static const int defaultDialerRequestCode = 0x7e1e;
+
+  /// Your app's own internet calls in the phone's call screen.
+  final TelephonyVoip voip = TelephonyVoip.internal();
 
   // ---------------------------------------------------------------------------
   // Android handles

@@ -156,6 +156,16 @@
             </intent-filter>
         </service>
 
+        <!-- VoIP calls in the system call screen (TelephonyKit.voip). -->
+        <service
+            android:name="dev.telephonykit.telephony_kit.TelephonyKitConnectionService"
+            android:permission="android.permission.BIND_TELECOM_CONNECTION_SERVICE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.telecom.ConnectionService" />
+            </intent-filter>
+        </service>
+
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />

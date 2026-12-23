@@ -15,6 +15,15 @@ apk=build/app/outputs/flutter-apk/app-debug.apk
 adb() { command adb -s "$device" "$@"; }
 
 flutter build apk --debug --target-platform android-x64
+
+# Android turns a new calling account off, and only the user can turn it on.
+# voip_test.dart waits while this loop does it.
+service=dev.telephonykit.telephony_kit.TelephonyKitConnectionService
+while sleep 2; do
+  adb shell telecom set-phone-account-enabled "$app/$service" emulator-test 0
+done >/dev/null 2>&1 &
+trap 'kill %1' EXIT
+
 failed=()
 for test in integration_test/*_test.dart; do
   echo "::group::$test"
