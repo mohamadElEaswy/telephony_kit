@@ -6745,6 +6745,43 @@ extension type CallBubble._(jni$_.JObject _$this) implements jni$_.JObject {
     ).boolean;
   }
 
+  static final _id_trackAppVisibility = _class.staticMethodId(
+    r'trackAppVisibility',
+    r'(Landroid/content/Context;)V',
+  );
+
+  static final _trackAppVisibility =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallStaticVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `synchronized static public void trackAppVisibility(android.content.Context context)`
+  ///
+  /// Starts following the app's activities so the bubble can appear when the
+  ///last one leaves the screen. Safe to call many times.
+  static void trackAppVisibility(Context? context) {
+    final _$$classRef = _class.reference;
+    final _$context = context?.reference ?? jni$_.jNullReference;
+    _trackAppVisibility(
+      _$$classRef.pointer,
+      _id_trackAppVisibility.pointer,
+      _$context.pointer,
+    ).check();
+  }
+
   static final _id_hide = _class.staticMethodId(r'hide', r'()V');
 
   static final _hide =
@@ -7408,6 +7445,43 @@ extension type CallManager._(jni$_.JObject _$this) implements jni$_.JObject {
       _$$classRef.pointer,
       _id_set$listener.pointer,
       _$newListener.pointer,
+    ).check();
+  }
+
+  static final _id_set$returnAfterCall = _class.staticMethodId(
+    r'setReturnAfterCall',
+    r'(Z)V',
+  );
+
+  static final _set$returnAfterCall =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallStaticVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `static public void setReturnAfterCall(boolean enabled)`
+  ///
+  /// Whether the app goes back behind what the user was doing when a call that
+  ///brought it to the front ends (default true). An app that was already on
+  ///screen before the call stays there.
+  static set returnAfterCall(core$_.bool enabled) {
+    final _$$classRef = _class.reference;
+    _set$returnAfterCall(
+      _$$classRef.pointer,
+      _id_set$returnAfterCall.pointer,
+      enabled ? 1 : 0,
     ).check();
   }
 
@@ -11708,9 +11782,14 @@ final class $DialIntents$Type$ extends jni$_.JType<DialIntents> {
 
 /// from: `dev.telephonykit.telephony_kit.MissedCallNotifications`
 ///
-/// The missed call notification. As the default dialer the app is asked to
-///show it through TelephonyKitMissedCallReceiver; Telecom then does not
-///show its own.
+/// Missed call notifications, one per phone number. As the default dialer the
+///app is asked to show them through TelephonyKitMissedCallReceiver;
+///Telecom then does not show its own.
+///
+///The count of each number is read from the call log (missed calls still
+///marked new), not from Telecom, whose count covers all numbers. Opening,
+///swiping away or calling back from a notification marks that number's calls
+///as seen, so its next missed call starts at one again.
 extension type MissedCallNotifications._(jni$_.JObject _$this)
     implements jni$_.JObject {
   static final _class = jni$_.JClass.forName(
@@ -11782,7 +11861,7 @@ extension type MissedCallNotifications._(jni$_.JObject _$this)
 
   /// from: `static public void setEnabled(android.content.Context context, boolean enabled)`
   ///
-  /// Turns missed call notifications on or off. Off also clears the current one.
+  /// Turns missed call notifications on or off. Off also clears the current ones.
   static void setEnabled(Context? context, core$_.bool enabled) {
     final _$$classRef = _class.reference;
     final _$context = context?.reference ?? jni$_.jNullReference;
@@ -11819,11 +11898,46 @@ extension type MissedCallNotifications._(jni$_.JObject _$this)
 
   /// from: `static public void clear(android.content.Context context)`
   ///
-  /// Removes the notification and tells Telecom the missed calls were seen.
+  /// Removes the notifications and tells Telecom the missed calls were seen.
   static void clear(Context? context) {
     final _$$classRef = _class.reference;
     final _$context = context?.reference ?? jni$_.jNullReference;
     _clear(_$$classRef.pointer, _id_clear.pointer, _$context.pointer).check();
+  }
+
+  static final _id_takeOpenRequest = _class.staticMethodId(
+    r'takeOpenRequest',
+    r'()Ljava/lang/String;',
+  );
+
+  static final _takeOpenRequest =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallStaticObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `synchronized static public java.lang.String takeOpenRequest()`
+  /// The returned object must be released after use, by calling the [release] method.
+  ///
+  /// The number of the missed call notification the user tapped since the last
+  ///call ("" for the summary or a hidden number), or null. Clears the
+  ///request, so each one is handled once.
+  static jni$_.JString? takeOpenRequest() {
+    final _$$classRef = _class.reference;
+    return _takeOpenRequest(
+      _$$classRef.pointer,
+      _id_takeOpenRequest.pointer,
+    ).object<jni$_.JString?>();
   }
 }
 
@@ -13228,6 +13342,80 @@ extension type SmsNotifications._(jni$_.JObject _$this)
     _setEnabled(
       _$$classRef.pointer,
       _id_setEnabled.pointer,
+      _$context.pointer,
+      enabled ? 1 : 0,
+    ).check();
+  }
+
+  static final _id_isSoundEnabled = _class.staticMethodId(
+    r'isSoundEnabled',
+    r'(Landroid/content/Context;)Z',
+  );
+
+  static final _isSoundEnabled =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallStaticBooleanMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public boolean isSoundEnabled(android.content.Context context)`
+  ///
+  /// Whether new message notifications make a sound (default true).
+  static core$_.bool isSoundEnabled(Context? context) {
+    final _$$classRef = _class.reference;
+    final _$context = context?.reference ?? jni$_.jNullReference;
+    return _isSoundEnabled(
+      _$$classRef.pointer,
+      _id_isSoundEnabled.pointer,
+      _$context.pointer,
+    ).boolean;
+  }
+
+  static final _id_setSoundEnabled = _class.staticMethodId(
+    r'setSoundEnabled',
+    r'(Landroid/content/Context;Z)V',
+  );
+
+  static final _setSoundEnabled =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>, jni$_.Int32)>,
+              )
+            >
+          >('globalEnv_CallStaticVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+            )
+          >();
+
+  /// from: `static public void setSoundEnabled(android.content.Context context, boolean enabled)`
+  ///
+  /// Turns the sound on or off. Without it they still show.
+  static void setSoundEnabled(Context? context, core$_.bool enabled) {
+    final _$$classRef = _class.reference;
+    final _$context = context?.reference ?? jni$_.jNullReference;
+    _setSoundEnabled(
+      _$$classRef.pointer,
+      _id_setSoundEnabled.pointer,
       _$context.pointer,
       enabled ? 1 : 0,
     ).check();

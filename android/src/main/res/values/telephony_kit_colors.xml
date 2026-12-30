@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notification colours. An app replaces one by adding a colour with the same name. -->
+<resources>
+    <color name="telephony_kit_call_incoming">#2E7D32</color>
+    <color name="telephony_kit_call_waiting">#B26A00</color>
+    <color name="telephony_kit_call_outgoing">#1565C0</color>
+    <color name="telephony_kit_call_ongoing">#00796B</color>
+    <color name="telephony_kit_call_hold">#546E7A</color>
+    <color name="telephony_kit_call_missed">#C62828</color>
+    <color name="telephony_kit_message">#3949AB</color>
+    <color name="telephony_kit_message_code">#6A1B9A</color>
+    <color name="telephony_kit_message_media">#AD1457</color>
+</resources>

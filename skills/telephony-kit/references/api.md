@@ -47,7 +47,9 @@ they return a `Future` or `Stream`. Failures throw `TelephonyException`.
 | `List<BluetoothAudioDevice> get bluetoothDevices`, `bool selectBluetoothDevice(String address)` | Android 9+ |
 | `bool swapCalls()` | Call waiting |
 | `bool proximitySensorEnabled` (get/set), `bool get isProximityLockHeld` | Default on |
-| `bool missedCallNotificationsEnabled` (get/set), `void clearMissedCallNotification()` | Needs the missed call receiver |
+| `bool missedCallNotificationsEnabled` (get/set), `void clearMissedCallNotification()` | One notification per number; needs the missed call receiver |
+| `String? takeMissedCallRequest()` | Number of the tapped missed call notification ('' = hidden or several), once; open the call log |
+| `set returnToPreviousAppAfterCall(bool)` | Default true: an app opened by a call goes back when it ends |
 | `List<String> quickReplies` | Default reject-with-message texts, settable |
 | `bool get isInCallServiceBound` | |
 | `CallBubbleSettings get callBubble` | `enabled` (get/set, saved), `hasPermission`, `requestPermission()` (opens Settings, false if granted), `isShowing`, `hide()`, `labels = CallBubbleLabels(...)`; needs SYSTEM_ALERT_WINDOW |
@@ -211,6 +213,7 @@ System list (default dialer or SMS app): `bool get canBlockNumbers`,
 | `bool get isDefaultSmsApp`, `String? get defaultSmsPackage`, `bool requestDefaultSmsApp()` | the app must declare the SMS components, see manifest.md |
 | `SmsRequest? takeSmsRequest()` | `recipients`, `body`, `fromNotification`; sms: links and notification taps, once each |
 | `bool smsNotificationsEnabled` (get/set), `clearSmsNotification(address)`, `clearSmsNotifications()` | New message notifications while default SMS app; saved |
+| `bool smsNotificationSoundEnabled` (get/set) | false: messages notify without sound; saved |
 | `int deleteSmsMessages(ids)`, `int deleteSmsThread(id)`, `int markSmsRead(ids)`, `int markSmsThreadRead(id)` | default SMS app only, others get 0 |
 | `Future<String> setCallForwarding(CallForwardingCondition, number)`, `cancelCallForwarding(c)`, `queryCallForwarding(c)` | via USSD (`**21*n#`); `unconditional/busy/noReply/notReachable` |
 | `Future<String> setCallWaiting(bool)`, `queryCallWaiting()` | via USSD `*43#`, `#43#`, `*#43#` |
