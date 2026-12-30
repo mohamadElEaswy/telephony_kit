@@ -197,6 +197,20 @@ class TelephonyKit {
     return number.isEmpty ? null : number;
   });
 
+  /// The string extra [name] of the intent that opened the app, or null.
+  ///
+  /// For launcher shortcuts (long-press on the app icon): give each
+  /// `<shortcut>` intent an `<extra>` and read it here when the app starts
+  /// and resumes, like [takeDialNumber]. Each one is returned once.
+  String? takeLaunchExtra(String name) => _guard('Reading launch extra', () {
+    final activity = _activity();
+    if (activity == null) return null;
+    return android.DialIntents.takeExtra(
+      activity,
+      name.toJString(),
+    )?.toDartString(releaseOriginal: true);
+  });
+
   /// Places a call to [number] straight away.
   ///
   /// Needs `TelephonyPermission.callPhone`. Pass [phoneAccountId] (from

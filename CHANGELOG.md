@@ -36,6 +36,8 @@ Calls
   app goes back behind the previous app or the lock screen. Turn it off with
   `returnToPreviousAppAfterCall = false`.
 
+* `takeLaunchExtra(name)`: which launcher shortcut opened the app.
+
 Example
 * Conversation bubbles are selectable and offer "Copy code".
 

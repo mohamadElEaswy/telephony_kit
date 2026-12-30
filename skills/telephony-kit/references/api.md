@@ -13,6 +13,7 @@ they return a `Future` or `Stream`. Failures throw `TelephonyException`.
 | `String? get defaultDialerPackage` | |
 | `bool get isCallScreeningRoleHeld` / `bool requestCallScreeningRole()` | Android 10+ |
 | `String? takeDialNumber()` | Number from a `tel:` intent that opened the app, once |
+| `String? takeLaunchExtra(String name)` | String extra of the intent that opened the app, once; for launcher shortcuts |
 | `String? takeCallScreenRequest()` | Call id ('' = current call) the user asked to see from the notification or bubble, once |
 
 `TelephonyPermission`: `callPhone`, `readPhoneState`, `readCallLog`,

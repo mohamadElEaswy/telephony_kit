@@ -531,6 +531,19 @@ telephony.markMissedCallsRead();   // clears all of them
 
 `missedCallNotificationsEnabled = false` turns them off.
 
+### Launcher shortcuts
+
+Give each `<shortcut>` in `res/xml/shortcuts.xml` an intent with an extra,
+and read it without a method channel:
+
+```dart
+// On start and on resume:
+final tab = telephony.takeLaunchExtra('shortcut');   // for example 'recents'
+```
+
+`MainActivity` must keep the newest intent (`setIntent` in `onNewIntent`), as
+for dial links.
+
 ### After a call
 
 When an incoming call brings the app to the front, the package moves it back

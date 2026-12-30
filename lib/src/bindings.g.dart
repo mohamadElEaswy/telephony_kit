@@ -11730,6 +11730,51 @@ extension type DialIntents._(jni$_.JObject _$this) implements jni$_.JObject {
     ).object<jni$_.JString?>();
   }
 
+  static final _id_takeExtra = _class.staticMethodId(
+    r'takeExtra',
+    r'(Landroid/app/Activity;Ljava/lang/String;)Ljava/lang/String;',
+  );
+
+  static final _takeExtra =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (jni$_.Pointer<jni$_.Void>, jni$_.Pointer<jni$_.Void>)
+                >,
+              )
+            >
+          >('globalEnv_CallStaticObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public java.lang.String takeExtra(android.app.Activity activity, java.lang.String name)`
+  /// The returned object must be released after use, by calling the [release] method.
+  ///
+  /// Returns the string extra {@code name} of the intent that opened the
+  ///activity, or null, and removes it so it is only returned once. Used for
+  ///launcher shortcuts. An intent that Android repeats when the app is
+  ///reopened from the recent apps list was handled before, so it is ignored.
+  static jni$_.JString? takeExtra(Activity? activity, jni$_.JString? name) {
+    final _$$classRef = _class.reference;
+    final _$activity = activity?.reference ?? jni$_.jNullReference;
+    final _$name = name?.reference ?? jni$_.jNullReference;
+    return _takeExtra(
+      _$$classRef.pointer,
+      _id_takeExtra.pointer,
+      _$activity.pointer,
+      _$name.pointer,
+    ).object<jni$_.JString?>();
+  }
+
   static final _id_callExtras = _class.staticMethodId(
     r'callExtras',
     r'(Landroid/telecom/PhoneAccountHandle;I)Landroid/os/Bundle;',
