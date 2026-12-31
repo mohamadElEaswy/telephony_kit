@@ -1,3 +1,50 @@
+## 0.14.0
+
+**Important fix: release builds.** In release builds, Android removed Java
+classes that this package needs, so call controls, SMS and other features
+failed. Debug builds were not affected. The package now tells Android to keep
+them. You do not need to change your app.
+
+**Important fix: Android 10.** A default phone app crashed when a call
+started or came in on Android 10. Other Android versions were not affected.
+
+MMS
+* Send: `sendMms(numbers, text:, subject:, attachments:)`. Pictures that are
+  too large for the carrier are made smaller. `mmsMaxMessageSize()` returns
+  the limit.
+* Receive: as the default SMS app, new MMS are downloaded, saved and shown in
+  a notification. Turn this off with `mmsAutoDownload = false`, and get a
+  message later with `downloadMms(id)`. MMS are not downloaded by themselves
+  while roaming.
+* Read: `getMmsPartData(partId)` returns the bytes of a picture or file.
+  `MmsMessage` has the new fields `type`, `recipients`, `isDownloaded`, `size`
+  and `expires`.
+* `messageChanges` fires for SMS and MMS. `deleteMmsMessages(ids)` deletes MMS.
+* `getSmsThreads(mmsLimit: 50)` includes MMS in the conversations.
+* Changed: `deleteSmsThread` and `markSmsThreadRead` now include the MMS in
+  the conversation.
+* Changed: `getMmsMessages` no longer returns delivery and read reports.
+* Fixed: subjects and file names in Arabic and other scripts were garbled.
+* `SmsNotificationLabels.mms` translates "Multimedia message".
+
+VoIP calls in the system call screen
+* `TelephonyKit.instance.voip` shows your app's own internet calls in the
+  phone's call screen: `registerAccount`, `reportIncomingCall`, `startCall`,
+  `calls` and `events`. Your app carries the sound.
+* Needs `TelephonyKitConnectionService` in the manifest (see the README).
+
+Example
+* Messages: send a picture, see pictures, download waiting MMS.
+* Tools > VoIP calls: ring the phone and place a call without a server.
+
+Package
+* CI runs the integration tests on Android 10 and 15 emulators, and checks
+  that release builds keep the Java classes and that Java code does not call
+  anything too new for the phone.
+* Java unit tests in `android/src/test`.
+* The publish workflow checks that the tag matches the version, and does
+  nothing if the version is already on pub.dev.
+
 ## 0.13.0
 
 Call bubble

@@ -29,12 +29,15 @@ public final class SmsNotifications {
   // Labels, replaceable with setLabels for other languages.
   private static String labelCopyCode = "Copy code";
   private static String labelCodeCopied = "Code copied";
+  private static String labelMms = "Multimedia message";
 
   /**
-   * Replaces the labels of the "Copy code" button and of the message shown
-   * after copying, for example with translations. Not saved.
+   * Replaces the labels of the "Copy code" button, of the message shown
+   * after copying and of an MMS without text, for example with
+   * translations. Not saved.
    */
-  public static void setLabels(String copyCode, String codeCopied) {
+  public static void setLabels(String copyCode, String codeCopied, String mms) {
+    if (mms != null && !mms.isEmpty()) labelMms = mms;
     if (copyCode != null && !copyCode.isEmpty()) labelCopyCode = copyCode;
     if (codeCopied != null && !codeCopied.isEmpty()) labelCodeCopied = codeCopied;
   }
@@ -106,18 +109,34 @@ public final class SmsNotifications {
   }
 
   static void show(Context context, String address, String body) {
-    String name = MissedCallNotifications.callerName(context, address);
-    post(context, idFor(address), name.isEmpty() ? address : name, body, address,
-        OneTimeCodes.find(body));
+    show(context, address, body, false);
   }
 
-  static void showMms(Context context) {
-    post(context, MMS_ID, "Multimedia message", "Open your messages app to view it.", "", "");
+  private static void show(Context context, String address, String body, boolean mms) {
+    String name = MissedCallNotifications.callerName(context, address);
+    post(context, idFor(address), name.isEmpty() ? address : name, body, address,
+        OneTimeCodes.find(body), mms);
+  }
+
+  /** Shows a new MMS. {@code text} is empty if it has none or is not downloaded. */
+  static void showMms(Context context, String address, String text) {
+    String body = text.isEmpty() ? labelMms : text;
+    if (address.isEmpty()) {
+      post(context, MMS_ID, labelMms, body, "", "", true);
+    } else {
+      show(context, address, body, true);
+    }
   }
 
   @SuppressWarnings("deprecation")
   private static void post(
-      Context context, int id, String title, String text, String address, String code) {
+      Context context,
+      int id,
+      String title,
+      String text,
+      String address,
+      String code,
+      boolean mms) {
     if (!isEnabled(context)) return;
     NotificationManager nm = context.getSystemService(NotificationManager.class);
     if (nm == null) return;
@@ -129,18 +148,18 @@ public final class SmsNotifications {
         Build.VERSION.SDK_INT >= 26
             ? new Notification.Builder(context, sound ? CHANNEL : CHANNEL_SILENT)
             : new Notification.Builder(context).setPriority(Notification.PRIORITY_HIGH);
-    if (id == MMS_ID) {
+    if (!code.isEmpty()) {
+      NotificationIcons.apply(
+          context, b, R.drawable.telephony_kit_ic_message_code, R.color.telephony_kit_message_code);
+    } else if (mms) {
       NotificationIcons.apply(
           context,
           b,
           R.drawable.telephony_kit_ic_message_media,
           R.color.telephony_kit_message_media);
-    } else if (code.isEmpty()) {
-      NotificationIcons.apply(
-          context, b, R.drawable.telephony_kit_ic_message, R.color.telephony_kit_message);
     } else {
       NotificationIcons.apply(
-          context, b, R.drawable.telephony_kit_ic_message_code, R.color.telephony_kit_message_code);
+          context, b, R.drawable.telephony_kit_ic_message, R.color.telephony_kit_message);
     }
     b.setContentTitle(title)
         .setContentText(text)

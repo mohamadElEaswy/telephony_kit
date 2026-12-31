@@ -1,6 +1,7 @@
 package dev.telephonykit.telephony_kit;
 
 import android.Manifest;
+import android.annotation.TargetApi;
 import android.content.Context;
 import android.content.pm.PackageManager;
 import android.os.Build;
@@ -87,6 +88,7 @@ public final class NetworkMonitor {
 
   // Android 12+ --------------------------------------------------------------
 
+  @TargetApi(31)
   private static void registerCallbacks(
       Context context, NetworkEventListener listener, boolean canReadPhone) {
     Executor executor = context.getMainExecutor();
@@ -96,6 +98,7 @@ public final class NetworkMonitor {
     if (canReadPhone) register(executor, new CallStateCallback(listener));
   }
 
+  @TargetApi(31)
   private static void register(Executor executor, TelephonyCallback callback) {
     try {
       manager.registerTelephonyCallback(executor, callback);
@@ -105,6 +108,7 @@ public final class NetworkMonitor {
     }
   }
 
+  @TargetApi(31)
   private static final class SignalCallback extends TelephonyCallback
       implements TelephonyCallback.SignalStrengthsListener {
     private final NetworkEventListener l;
@@ -119,6 +123,7 @@ public final class NetworkMonitor {
     }
   }
 
+  @TargetApi(31)
   private static final class ServiceCallback extends TelephonyCallback
       implements TelephonyCallback.ServiceStateListener {
     private final NetworkEventListener l;
@@ -133,6 +138,7 @@ public final class NetworkMonitor {
     }
   }
 
+  @TargetApi(31)
   private static final class DisplayCallback extends TelephonyCallback
       implements TelephonyCallback.DisplayInfoListener {
     private final NetworkEventListener l;
@@ -147,6 +153,7 @@ public final class NetworkMonitor {
     }
   }
 
+  @TargetApi(31)
   private static final class CallStateCallback extends TelephonyCallback
       implements TelephonyCallback.CallStateListener {
     private final NetworkEventListener l;

@@ -1,6 +1,8 @@
 /// Data types returned by `TelephonyKit`.
 library;
 
+import 'dart:typed_data';
+
 import 'analysis.dart' show normalizedNumber, sameNumberDigits;
 
 /// The state of a call, mirroring `android.telecom.Call.STATE_*`.
@@ -1518,7 +1520,29 @@ class MmsPart {
   String toString() => 'MmsPart($contentType)';
 }
 
-/// A multimedia message (MMS), read only.
+/// A picture, video or other file to send with `TelephonyKit.sendMms`.
+class MmsAttachment {
+  const MmsAttachment({
+    required this.contentType,
+    required this.data,
+    this.name = '',
+  });
+
+  /// The MIME type, such as `image/jpeg`, `video/3gpp` or `text/x-vcard`.
+  final String contentType;
+
+  /// The file's bytes.
+  final Uint8List data;
+
+  /// The file name. Letters outside ASCII are replaced, because many phones
+  /// do not accept them.
+  final String name;
+
+  @override
+  String toString() => 'MmsAttachment($contentType, ${data.length} bytes)';
+}
+
+/// A multimedia message (MMS).
 class MmsMessage {
   const MmsMessage({
     required this.id,
@@ -1529,6 +1553,11 @@ class MmsMessage {
     required this.isIncoming,
     required this.isRead,
     required this.parts,
+    this.recipients = const [],
+    this.type = SmsType.unknown,
+    this.isDownloaded = true,
+    this.size = 0,
+    this.expires,
   });
 
   /// The row id.
@@ -1543,8 +1572,13 @@ class MmsMessage {
   /// The subject, or an empty string.
   final String subject;
 
-  /// The other parties' numbers.
+  /// The other parties: the sender of a received message, or the recipients
+  /// of a sent one.
   final List<String> addresses;
+
+  /// Everyone the message was sent to. For a received group message this
+  /// includes this phone's own number.
+  final List<String> recipients;
 
   /// Whether it was received.
   final bool isIncoming;
@@ -1552,8 +1586,21 @@ class MmsMessage {
   /// Whether the user has read it.
   final bool isRead;
 
-  /// The text and attachments.
+  /// The text and attachments. Empty until the message is downloaded.
   final List<MmsPart> parts;
+
+  /// Inbox, sent, outbox (being sent) or failed.
+  final SmsType type;
+
+  /// False for a message that is still on the carrier's server. Get it with
+  /// `TelephonyKit.downloadMms`.
+  final bool isDownloaded;
+
+  /// The size in bytes that the carrier announced, or 0.
+  final int size;
+
+  /// When the carrier deletes a message that is not downloaded.
+  final DateTime? expires;
 
   /// All text parts joined.
   String get text => parts.where((p) => p.isText).map((p) => p.text).join('\n');
@@ -1757,6 +1804,7 @@ class SmsNotificationLabels {
   const SmsNotificationLabels({
     this.copyCode = 'Copy code',
     this.codeCopied = 'Code copied',
+    this.mms = 'Multimedia message',
   });
 
   /// The button on a message with a one-time code. The code follows it, as
@@ -1766,6 +1814,9 @@ class SmsNotificationLabels {
   /// Shown after copying, on Android 12 and older (Android 13+ shows its own
   /// confirmation).
   final String codeCopied;
+
+  /// Shown for an MMS that has no text or is not downloaded yet.
+  final String mms;
 }
 
 /// The country of an international phone number. See
@@ -1938,4 +1989,167 @@ class SmsRequest {
   String toString() =>
       'SmsRequest($recipients, ${body.length} chars, '
       'notification: $fromNotification)';
+}
+
+/// The state of an app's own internet call. See `TelephonyKit.voip`.
+enum VoipCallState {
+  /// Being set up.
+  connecting(0),
+
+  /// Incoming and not answered yet.
+  ringing(2),
+
+  /// Outgoing and not answered yet.
+  dialing(3),
+
+  /// Both sides are connected.
+  active(4),
+
+  /// On hold.
+  onHold(5),
+
+  /// Over.
+  ended(6),
+
+  /// A state this version of the package does not know.
+  unknown(-1);
+
+  const VoipCallState(this.value);
+
+  /// The raw Android value (`Connection.STATE_*`).
+  final int value;
+
+  /// Converts a raw value.
+  static VoipCallState fromValue(int value) => switch (value) {
+    1 => connecting,
+    _ => values.firstWhere((s) => s.value == value, orElse: () => unknown),
+  };
+}
+
+/// Why an app's own internet call ended.
+enum VoipEndReason {
+  /// It failed.
+  error(1),
+
+  /// The user hung up on this phone.
+  local(2),
+
+  /// The other side hung up.
+  remote(3),
+
+  /// An outgoing call was stopped before it was answered.
+  canceled(4),
+
+  /// An incoming call was not answered. The call log shows a missed call.
+  missed(5),
+
+  /// The user declined it.
+  rejected(6),
+
+  /// The other side is busy.
+  busy(7),
+
+  /// It was answered on another device of the user.
+  answeredElsewhere(11),
+
+  /// Another reason.
+  other(9);
+
+  const VoipEndReason(this.value);
+
+  /// The raw Android value (`DisconnectCause`).
+  final int value;
+
+  /// Converts a raw value.
+  static VoipEndReason fromValue(int value) =>
+      values.firstWhere((r) => r.value == value, orElse: () => other);
+}
+
+/// Something that happened with one of the app's own internet calls. See
+/// `TelephonyKit.voip`.
+sealed class VoipEvent {
+  const VoipEvent(this.callId);
+
+  /// The call's id.
+  final String callId;
+
+  /// Converts an event from Java (`VoipCalls.EVENT_*`), or returns null for
+  /// an unknown one.
+  static VoipEvent? fromAndroid(String callId, int type, String value) {
+    final number = int.tryParse(value) ?? -1;
+    return switch (type) {
+      0 => VoipCallAdded(callId, isIncoming: value == '1'),
+      1 => VoipCallStateChanged(callId, VoipCallState.fromValue(number)),
+      2 => VoipCallAnswered(callId),
+      3 => VoipCallEnded(callId, VoipEndReason.fromValue(number)),
+      4 => VoipDigitPressed(callId, value),
+      5 => VoipMuteChanged(callId, isMuted: value == '1'),
+      6 => VoipAudioRouteChanged(callId, AudioRoute.fromValue(number)),
+      7 => VoipCallRefused(callId),
+      _ => null,
+    };
+  }
+}
+
+/// Android accepted a call that you started or reported, or the user dialed
+/// a number through your account. When [isIncoming] is false, connect to the
+/// other side now.
+final class VoipCallAdded extends VoipEvent {
+  const VoipCallAdded(super.callId, {required this.isIncoming});
+
+  /// Whether the other side called.
+  final bool isIncoming;
+}
+
+/// The user answered. Connect the sound, then call `VoipCall.setActive`.
+final class VoipCallAnswered extends VoipEvent {
+  const VoipCallAnswered(super.callId);
+}
+
+/// The call changed state. Stop the sound on [VoipCallState.onHold] and
+/// start it again on [VoipCallState.active].
+final class VoipCallStateChanged extends VoipEvent {
+  const VoipCallStateChanged(super.callId, this.state);
+
+  /// The new state.
+  final VoipCallState state;
+}
+
+/// The call is over: the user hung up or declined, or you ended it. Tell the
+/// other side and stop the sound.
+final class VoipCallEnded extends VoipEvent {
+  const VoipCallEnded(super.callId, this.reason);
+
+  /// Why it ended.
+  final VoipEndReason reason;
+}
+
+/// The user pressed a key on the keypad during the call.
+final class VoipDigitPressed extends VoipEvent {
+  const VoipDigitPressed(super.callId, this.digit);
+
+  /// `0` to `9`, `*` or `#`.
+  final String digit;
+}
+
+/// The user turned the microphone off or on.
+final class VoipMuteChanged extends VoipEvent {
+  const VoipMuteChanged(super.callId, {required this.isMuted});
+
+  /// Whether the microphone is off.
+  final bool isMuted;
+}
+
+/// The sound moved to the speaker, a headset or the earpiece.
+final class VoipAudioRouteChanged extends VoipEvent {
+  const VoipAudioRouteChanged(super.callId, this.route);
+
+  /// Where the sound plays now.
+  final AudioRoute route;
+}
+
+/// Android did not accept the call, for example during an emergency call.
+/// Tell the other side that the user is busy.
+final class VoipCallRefused extends VoipEvent {
+  const VoipCallRefused(super.callId);
 }

@@ -5,6 +5,8 @@
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
     <!-- answerRingingCall and endCurrentCall without the dialer role. -->
     <uses-permission android:name="android.permission.ANSWER_PHONE_CALLS" />
+    <!-- isMobileDataEnabled on Android 11 and older. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.READ_CALL_LOG" />
     <uses-permission android:name="android.permission.WRITE_CALL_LOG" />
     <uses-permission android:name="android.permission.READ_CONTACTS" />
@@ -120,7 +122,7 @@
             </intent-filter>
         </receiver>
 
-        <!-- Default SMS app: MMS notifications (MMS are not downloaded). -->
+        <!-- Default SMS app: downloads and stores incoming MMS. -->
         <receiver
             android:name="dev.telephonykit.telephony_kit.TelephonyKitMmsReceiver"
             android:permission="android.permission.BROADCAST_WAP_PUSH"
@@ -153,6 +155,16 @@
             android:exported="true">
             <intent-filter>
                 <action android:name="android.telecom.CallScreeningService" />
+            </intent-filter>
+        </service>
+
+        <!-- VoIP calls in the system call screen (TelephonyKit.voip). -->
+        <service
+            android:name="dev.telephonykit.telephony_kit.TelephonyKitConnectionService"
+            android:permission="android.permission.BIND_TELECOM_CONNECTION_SERVICE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.telecom.ConnectionService" />
             </intent-filter>
         </service>
 
