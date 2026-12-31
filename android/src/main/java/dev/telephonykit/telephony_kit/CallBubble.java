@@ -182,23 +182,25 @@ public final class CallBubble {
    * Starts following the app's activities so the bubble can appear when the
    * last one leaves the screen. Safe to call many times.
    */
-  static synchronized void trackAppVisibility(Context context) {
+  public static synchronized void trackAppVisibility(Context context) {
     if (tracking) return;
     Context app = context.getApplicationContext();
     if (!(app instanceof Application)) return;
     tracking = true;
-    appVisible = isForeground(app);
+    appVisible = hasTask(app) && isForeground(app);
     ((Application) app)
         .registerActivityLifecycleCallbacks(
             new Application.ActivityLifecycleCallbacks() {
               @Override
               public void onActivityStarted(Activity activity) {
                 startedActivities++;
+                CallReturn.onActivityStarted(activity);
                 setAppVisible(app, true);
               }
 
               @Override
               public void onActivityStopped(Activity activity) {
+                CallReturn.onActivityStopped(activity);
                 // Tracking may start while an activity is already showing, so
                 // the count can be one short; never let it go negative.
                 startedActivities = Math.max(0, startedActivities - 1);
@@ -223,6 +225,15 @@ public final class CallBubble {
               @Override
               public void onActivityDestroyed(Activity activity) {}
             });
+  }
+
+  /**
+   * Whether the app has an open task. While Telecom binds the in-call service
+   * the process counts as foreground even with no activity.
+   */
+  private static boolean hasTask(Context context) {
+    ActivityManager am = context.getSystemService(ActivityManager.class);
+    return am != null && !am.getAppTasks().isEmpty();
   }
 
   private static boolean isForeground(Context context) {

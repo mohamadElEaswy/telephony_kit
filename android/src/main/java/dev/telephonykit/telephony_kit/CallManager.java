@@ -69,6 +69,15 @@ public final class CallManager {
     }
   }
 
+  /**
+   * Whether the app goes back behind what the user was doing when a call that
+   * brought it to the front ends (default true). An app that was already on
+   * screen before the call stays there.
+   */
+  public static void setReturnAfterCall(boolean enabled) {
+    CallReturn.enabled = enabled;
+  }
+
   /** Whether the app's launch activity is opened when a call starts ringing. */
   public static void setLaunchAppOnIncomingCall(boolean enabled) {
     launchAppOnIncomingCall = enabled;
@@ -818,6 +827,7 @@ public final class CallManager {
       calls.put(id, call);
       incoming.put(id, call.getState() == Call.STATE_RINGING);
     }
+    CallReturn.onCallStarted(CallBubble.isAppVisible());
     Call.Callback callback =
         new Call.Callback() {
           @Override
@@ -888,7 +898,8 @@ public final class CallManager {
 
     updateNotification();
     if (launchAppOnIncomingCall && call.getState() == Call.STATE_RINGING) {
-      launchApp(context);
+      CallReturn.onLaunchForCall();
+      openApp(context);
     }
   }
 
@@ -982,10 +993,6 @@ public final class CallManager {
     Context ctx = appContext;
     if (ctx == null) return;
     CallBubble.update(ctx);
-    if (!showNotifications) {
-      CallNotifications.cancel(ctx);
-      return;
-    }
     String ringingId = null;
     String liveId = null;
     synchronized (lock) {
@@ -999,6 +1006,11 @@ public final class CallManager {
         }
       }
     }
+    if (ringingId == null && liveId == null) CallReturn.onCallsEnded();
+    if (!showNotifications) {
+      CallNotifications.cancel(ctx);
+      return;
+    }
     if (ringingId != null) {
       CallNotifications.showIncoming(
           ctx, ringingId, callerLabel(ringingId), liveId != null);
@@ -1009,7 +1021,7 @@ public final class CallManager {
               ? "On hold"
               : state == Call.STATE_ACTIVE ? "Ongoing call" : "Calling…";
       CallNotifications.showOngoing(
-          ctx, liveId, callerLabel(liveId), status, getConnectTimeMillis(liveId));
+          ctx, liveId, callerLabel(liveId), status, state, getConnectTimeMillis(liveId));
     } else {
       CallNotifications.cancel(ctx);
     }
@@ -1071,7 +1083,8 @@ public final class CallManager {
     return number.isEmpty() ? "Unknown caller" : number;
   }
 
-  static void launchApp(Context context) {
+  /** Brings the app to the front. */
+  static void openApp(Context context) {
     Intent intent = launchIntent(context, null);
     if (intent == null) return;
     try {

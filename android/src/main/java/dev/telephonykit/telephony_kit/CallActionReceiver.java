@@ -18,6 +18,7 @@ public class CallActionReceiver extends BroadcastReceiver {
   static final String ACTION_DECLINE = "dev.telephonykit.telephony_kit.DECLINE";
   static final String ACTION_HANG_UP = "dev.telephonykit.telephony_kit.HANG_UP";
   static final String ACTION_CALL_BACK = "dev.telephonykit.telephony_kit.CALL_BACK";
+  static final String ACTION_MISSED_SEEN = "dev.telephonykit.telephony_kit.MISSED_SEEN";
   static final String EXTRA_CALL_ID = "callId";
   static final String ACTION_COPY_CODE = "dev.telephonykit.telephony_kit.COPY_CODE";
   static final String EXTRA_NUMBER = "number";
@@ -30,6 +31,10 @@ public class CallActionReceiver extends BroadcastReceiver {
       callBack(context, intent.getStringExtra(EXTRA_NUMBER));
       return;
     }
+    if (ACTION_MISSED_SEEN.equals(action)) {
+      MissedCallNotifications.markSeen(context, intent.getStringExtra(EXTRA_NUMBER));
+      return;
+    }
     if (ACTION_COPY_CODE.equals(action)) {
       copyCode(context, intent.getStringExtra(EXTRA_CODE));
       return;
@@ -39,7 +44,7 @@ public class CallActionReceiver extends BroadcastReceiver {
     switch (action) {
       case ACTION_ANSWER:
         CallManager.answer(id);
-        CallManager.launchApp(context);
+        CallManager.openApp(context);
         break;
       case ACTION_DECLINE:
         CallManager.reject(id);
@@ -79,7 +84,7 @@ public class CallActionReceiver extends BroadcastReceiver {
 
   /** Calls the number back, or opens the dialer without CALL_PHONE. */
   private static void callBack(Context context, String number) {
-    MissedCallNotifications.clear(context);
+    MissedCallNotifications.markSeen(context, number);
     if (number == null || number.isEmpty()) return;
     Uri uri = Uri.fromParts("tel", number, null);
     if (context.checkSelfPermission(android.Manifest.permission.CALL_PHONE)

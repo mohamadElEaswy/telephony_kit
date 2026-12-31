@@ -233,8 +233,16 @@ class _ConversationPageState extends State<ConversationPage> {
   void initState() {
     super.initState();
     _changes = _telephony.messageChanges.listen((_) {
-      if (mounted) setState(_markRead);
+      if (!mounted) return;
+      setState(() {
+        // While the app is in the background new messages stay unread.
+        if (WidgetsBinding.instance.lifecycleState ==
+            AppLifecycleState.resumed) {
+          _markRead();
+        }
+      });
     });
+    _telephony.clearSmsNotification(widget.address);
     _markRead();
   }
 
@@ -261,7 +269,6 @@ class _ConversationPageState extends State<ConversationPage> {
   }
 
   void _markRead() {
-    _telephony.clearSmsNotification(widget.address);
     if (!_telephony.isDefaultSmsApp) return;
     final threads = {
       for (final m in _messages())

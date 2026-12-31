@@ -253,7 +253,7 @@ public final class VoipCalls {
 
     /** Opens the app, and ends the call if it does not take over in time. */
     private void wakeApp() {
-      CallManager.launchApp(context);
+      CallManager.openApp(context);
       main.postDelayed(
           () -> {
             if (!hasListener()) end(DisconnectCause.ERROR);
@@ -283,7 +283,7 @@ public final class VoipCalls {
     @Override
     public void onAnswer() {
       send(id, EVENT_ANSWERED, "");
-      if (!hasListener()) CallManager.launchApp(context);
+      if (!hasListener()) CallManager.openApp(context);
       // Without this, a call would hang if the app never connects it.
       main.postDelayed(timeout, APP_TIMEOUT_MS);
     }

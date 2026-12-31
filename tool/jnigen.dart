@@ -214,6 +214,8 @@ const _systemOnly = {
   '${_ownPackage}CallActionReceiver',
   '${_ownPackage}TelephonyKitMissedCallReceiver',
   '${_ownPackage}CallActionActivity',
+  '${_ownPackage}CallReturn',
+  '${_ownPackage}NotificationIcons',
   '${_ownPackage}TelephonyKitSmsDeliverReceiver',
   '${_ownPackage}TelephonyKitMmsReceiver',
   '${_ownPackage}MmsFileProvider',

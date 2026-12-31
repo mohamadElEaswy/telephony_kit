@@ -63,6 +63,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     _takeDialNumber();
     _takeCallScreenRequest();
     _takeSmsRequest();
+    _takeMissedCallRequest();
     _setUpCallBubble();
     _subscription = telephony.callEvents.listen((event) {
       if (event is PostDialWait && mounted) _askPostDial(event);
@@ -141,6 +142,13 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     });
   }
 
+  /// Shows the call log for a tapped missed call notification.
+  void _takeMissedCallRequest() {
+    if (telephony.takeMissedCallRequest() == null || !mounted) return;
+    Navigator.of(context).popUntil((route) => route.isFirst);
+    setState(() => _tab = 1);
+  }
+
   /// Shows the number of a dial intent (a tapped tel: link) on the keypad.
   void _takeDialNumber() {
     String? number;
@@ -169,6 +177,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       _takeDialNumber();
       _takeCallScreenRequest();
       _takeSmsRequest();
+      _takeMissedCallRequest();
     }
   }
 
@@ -713,6 +722,15 @@ class DevicePage extends StatelessWidget {
             value: telephony.missedCallNotificationsEnabled,
             onChanged: (v) =>
                 setState(() => telephony.missedCallNotificationsEnabled = v),
+          ),
+        ),
+        StatefulBuilder(
+          builder: (context, setState) => SwitchListTile(
+            title: const Text('Message sound'),
+            subtitle: const Text('Off: messages notify without sound'),
+            value: telephony.smsNotificationSoundEnabled,
+            onChanged: (v) =>
+                setState(() => telephony.smsNotificationSoundEnabled = v),
           ),
         ),
         const CallBubbleTile(),
