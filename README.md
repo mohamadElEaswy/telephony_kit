@@ -65,7 +65,7 @@ throw.
 
 ```yaml
 dependencies:
-  telephony_kit: ^0.8.0
+  telephony_kit: ^0.13.0
 ```
 
 Minimum Android version is API 24 (Android 7.0).
@@ -385,10 +385,14 @@ To show the call over the lock screen, give your activity
 
 When the user leaves your app during a call (home button, another app), a
 small round bubble can float over other apps. Tapping it opens a panel with
-**Mute**, **Speaker**, **End** and **Open** (back to your call screen);
-while a call rings it shows **Answer** and **Decline**. The bubble can be
-dragged, snaps to the nearest edge, remembers its place, and hides when your
-app comes back or the call ends.
+the in-call actions: **Mute**, **Speaker**, **Bluetooth** (when a headset
+is connected; tap again for the next device), **Hold**/**Resume**, **Swap**
+(with a second call), a DTMF **Keypad**, **End** and **Open** (back to your
+call screen). While a call rings it shows **Answer**, **Decline** and, with
+another call live, **End & answer**. Tapping outside closes the panel, which
+opens towards the larger free part of the screen. The bubble can be dragged,
+snaps to the nearest edge, remembers its place, and hides when your app
+comes back or the call ends.
 
 It needs the "display over other apps" permission. Declare it:
 
@@ -420,6 +424,23 @@ bubble.labels = const CallBubbleLabels(mute: 'كتم', end: 'إنهاء'); // tr
 not running. Some phones (Xiaomi, Realme/ColorOS, Huawei) add their own
 "floating window" switch; if the bubble does not appear after granting the
 permission, check that one too. Android Go devices do not allow overlays.
+
+### Notification icons
+
+Each notification has its own small icon: incoming call, ongoing call,
+missed call, new message and message with a code. To use your own, add a
+drawable with the same name to your app (`android/app/src/main/res/drawable/`);
+Android takes the app's resource over the package's:
+
+| Notification | Drawable |
+| --- | --- |
+| Incoming call | `telephony_kit_ic_call_incoming` |
+| Ongoing call | `telephony_kit_ic_call_ongoing` |
+| Missed call | `telephony_kit_ic_call_missed` |
+| New message | `telephony_kit_ic_message` |
+| Message with a one-time code | `telephony_kit_ic_message_code` |
+
+Small icons must be white shapes on a transparent background.
 
 ### Choosing the SIM (dual SIM)
 
@@ -495,9 +516,48 @@ notifications. Declare the receiver inside `<application>`:
 ```
 
 The `MODIFY_PHONE_STATE` permission means only the system phone service can
-trigger it. The notification shows the count and last caller with a Call
-back button. `markMissedCallsRead()` and `clearMissedCallNotification()`
-clear it, and `missedCallNotificationsEnabled = false` turns it off.
+trigger it. Each number gets its own notification with its own count and a
+Call back button, grouped when there are several. Tapping it, swiping it away
+or calling back marks that number's calls as seen (needs `WRITE_CALL_LOG`),
+so its next missed call counts from one.
+
+```dart
+// On start and on resume: a tapped missed call notification.
+if (telephony.takeMissedCallRequest() != null) openCallLog();
+
+// When the user opens the call log:
+telephony.markMissedCallsRead();   // clears all of them
+```
+
+`missedCallNotificationsEnabled = false` turns them off.
+
+### Launcher shortcuts
+
+Give each `<shortcut>` in `res/xml/shortcuts.xml` an intent with an extra,
+and read it without a method channel:
+
+```dart
+// On start and on resume:
+final tab = telephony.takeLaunchExtra('shortcut');   // for example 'recents'
+```
+
+`MainActivity` must keep the newest intent (`setIntent` in `onNewIntent`), as
+for dial links.
+
+### After a call
+
+When an incoming call brings the app to the front, the package moves it back
+behind the previous app (or the lock screen) when the call ends, answered or
+not. An app that was already open stays open. Turn this off with
+`telephony.returnToPreviousAppAfterCall = false`.
+
+### Notification icons
+
+Incoming, waiting, outgoing, ongoing, held and missed calls, messages,
+messages with a code and MMS each have an icon and a colour, also drawn as a
+badge because some phones show the app icon in place of the small one.
+Replace one by adding a drawable or colour with the same name to your app,
+such as `telephony_kit_ic_call_missed` or `telephony_kit_call_missed`.
 
 ### Call waiting
 
@@ -973,7 +1033,13 @@ While your app holds the role, the package:
 
 - stores each incoming SMS in the inbox (unread) and shows a notification
   per sender; turn them off with `smsNotificationsEnabled = false` and use
-  `incomingSms` to show your own;
+  `incomingSms` to show your own, or only mute them with
+  `smsNotificationSoundEnabled = false`;
+- adds a **Copy code** button to notifications of messages with a one-time
+  code (OTP), which copies the code without opening the app. The same rules
+  are available in Dart as `extractOneTimeCode(body)`, for example for a
+  copy button in your conversation screen. Translate the button with
+  `telephony.smsNotificationLabels = SmsNotificationLabels(copyCode: 'نسخ الرمز')`;
 - stores what `sendSms` sends: in the outbox while sending, then sent or
   failed;
 - sends "respond via message" quick replies when a call is rejected with a

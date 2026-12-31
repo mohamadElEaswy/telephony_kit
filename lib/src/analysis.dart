@@ -253,6 +253,58 @@ List<CellInfo> parseCellInfoJson(String json) {
   ];
 }
 
+/// Words that mark a message as carrying a one-time code (lower case). The
+/// same list as `OneTimeCodes.java`: keep the two in step.
+const _oneTimeCodeKeywords = [
+  'code', 'otp', 'passcode', 'password', 'pin', 'verification', 'verify', //
+  'one-time', 'one time', '2fa', 'login', 'sign in', 'sign-in', //
+  'authenticat', 'security', //
+  'رمز', 'كود', 'الكود', 'كلمة المرور', 'كلمة السر', 'التحقق', 'تحقق', //
+  'تفعيل', 'تأكيد',
+];
+
+final _oneTimeCode = RegExp(
+  r'(?<![0-9A-Za-z.,])(\d{3,4}[- ]\d{3,4}|\d{4,8})(?![0-9A-Za-z]|[.,]\d)',
+);
+
+/// [text] with Arabic-Indic and Persian digits replaced by ASCII digits.
+String asciiDigits(String text) => String.fromCharCodes(
+  text.runes.map((c) {
+    if (c >= 0x0660 && c <= 0x0669) return 0x30 + c - 0x0660;
+    if (c >= 0x06F0 && c <= 0x06F9) return 0x30 + c - 0x06F0;
+    return c;
+  }),
+);
+
+/// The one-time code (OTP) in a message, digits only, or null.
+///
+/// A message counts only when it mentions a code ("code", "OTP",
+/// "password", "رمز", "كود" and similar), so amounts and dates in other
+/// messages are not picked up. The code is 4 to 8 digits, possibly split by
+/// a space or dash (`123-456`); the first one after the keyword wins.
+/// Arabic-Indic digits are returned as ASCII digits. New message
+/// notifications use the same rules for their "Copy code" button.
+String? extractOneTimeCode(String body) {
+  if (body.isEmpty) return null;
+  final text = asciiDigits(body);
+  final lower = text.toLowerCase();
+  var keyword = -1;
+  for (final k in _oneTimeCodeKeywords) {
+    final at = lower.indexOf(k);
+    if (at >= 0 && (keyword < 0 || at < keyword)) keyword = at;
+  }
+  if (keyword < 0) return null;
+  String? first;
+  for (final m in _oneTimeCode.allMatches(text)) {
+    final code = m.group(1)!.replaceAll(RegExp('[- ]'), '');
+    if (code.length < 4 || code.length > 8) continue;
+    if (m.start > 0 && text[m.start - 1] == '+') continue; // A phone number.
+    if (m.start >= keyword) return code;
+    first ??= code;
+  }
+  return first;
+}
+
 /// Splits a recipient list such as `+2010,+2011` for MMS addresses.
 List<String> splitAddresses(String? value) => [
   for (final a in (value ?? '').split(RegExp(r'[,;]')))

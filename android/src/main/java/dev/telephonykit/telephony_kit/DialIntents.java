@@ -39,6 +39,21 @@ public final class DialIntents {
   }
 
   /**
+   * Returns the string extra {@code name} of the intent that opened the
+   * activity, or null, and removes it so it is only returned once. Used for
+   * launcher shortcuts. An intent that Android repeats when the app is
+   * reopened from the recent apps list was handled before, so it is ignored.
+   */
+  public static String takeExtra(Activity activity, String name) {
+    Intent intent = activity == null ? null : activity.getIntent();
+    if (intent == null) return null;
+    if ((intent.getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0) return null;
+    String value = intent.getStringExtra(name);
+    if (value != null) intent.removeExtra(name);
+    return value;
+  }
+
+  /**
    * Extras for {@code TelecomManager.placeCall}: the SIM to use (or null) and
    * the starting video state ({@code VideoProfile.STATE_*}; 0 for audio).
    */

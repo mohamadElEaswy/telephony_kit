@@ -6475,9 +6475,11 @@ final class $TimeZone$Type$ extends jni$_.JType<TimeZone> {
 /// from: `dev.telephonykit.telephony_kit.CallBubble`
 ///
 /// A small floating button shown over other apps while a call is live and the
-///app is in the background. Tapping it opens a panel with mute, speaker and
+///app is in the background. Tapping it opens a panel with the in-call
+///actions: mute, speaker, Bluetooth, hold or resume, swap, a DTMF keypad,
 ///hang up (answer and decline while ringing) and a button back to the call
-///screen. It can be dragged and snaps to the nearest screen edge.
+///screen. Tapping outside the panel closes it. It can be dragged and snaps
+///to the nearest screen edge.
 ///
 ///Needs the "display over other apps" permission ({@code
 ///SYSTEM_ALERT_WINDOW}, declared by the app and granted by the user in
@@ -6637,7 +6639,7 @@ extension type CallBubble._(jni$_.JObject _$this) implements jni$_.JObject {
 
   /// from: `static public void setLabels(java.lang.String answer, java.lang.String decline, java.lang.String mute, java.lang.String unmute, java.lang.String speaker, java.lang.String end, java.lang.String open)`
   ///
-  /// Replaces the button labels, for example with translations.
+  /// Replaces the main button labels, for example with translations.
   static void setLabels(
     jni$_.JString? answer,
     jni$_.JString? decline,
@@ -6665,6 +6667,49 @@ extension type CallBubble._(jni$_.JObject _$this) implements jni$_.JObject {
       _$speaker.pointer,
       _$end.pointer,
       _$open.pointer,
+    ).check();
+  }
+
+  static final _id_setLabel = _class.staticMethodId(
+    r'setLabel',
+    r'(Ljava/lang/String;Ljava/lang/String;)V',
+  );
+
+  static final _setLabel =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (jni$_.Pointer<jni$_.Void>, jni$_.Pointer<jni$_.Void>)
+                >,
+              )
+            >
+          >('globalEnv_CallStaticVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public void setLabel(java.lang.String key, java.lang.String value)`
+  ///
+  /// Replaces one label. Keys: answer, decline, mute, unmute, speaker, end,
+  ///open, hold, resume, bluetooth, swap, keypad, endAndAnswer, incoming,
+  ///onHold, calling. Unknown keys are ignored.
+  static void setLabel(jni$_.JString? key, jni$_.JString? value) {
+    final _$$classRef = _class.reference;
+    final _$key = key?.reference ?? jni$_.jNullReference;
+    final _$value = value?.reference ?? jni$_.jNullReference;
+    _setLabel(
+      _$$classRef.pointer,
+      _id_setLabel.pointer,
+      _$key.pointer,
+      _$value.pointer,
     ).check();
   }
 
@@ -6698,6 +6743,43 @@ extension type CallBubble._(jni$_.JObject _$this) implements jni$_.JObject {
       _$$classRef.pointer,
       _id_get$isAppVisible.pointer,
     ).boolean;
+  }
+
+  static final _id_trackAppVisibility = _class.staticMethodId(
+    r'trackAppVisibility',
+    r'(Landroid/content/Context;)V',
+  );
+
+  static final _trackAppVisibility =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallStaticVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `synchronized static public void trackAppVisibility(android.content.Context context)`
+  ///
+  /// Starts following the app's activities so the bubble can appear when the
+  ///last one leaves the screen. Safe to call many times.
+  static void trackAppVisibility(Context? context) {
+    final _$$classRef = _class.reference;
+    final _$context = context?.reference ?? jni$_.jNullReference;
+    _trackAppVisibility(
+      _$$classRef.pointer,
+      _id_trackAppVisibility.pointer,
+      _$context.pointer,
+    ).check();
   }
 
   static final _id_hide = _class.staticMethodId(r'hide', r'()V');
@@ -7363,6 +7445,43 @@ extension type CallManager._(jni$_.JObject _$this) implements jni$_.JObject {
       _$$classRef.pointer,
       _id_set$listener.pointer,
       _$newListener.pointer,
+    ).check();
+  }
+
+  static final _id_set$returnAfterCall = _class.staticMethodId(
+    r'setReturnAfterCall',
+    r'(Z)V',
+  );
+
+  static final _set$returnAfterCall =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallStaticVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `static public void setReturnAfterCall(boolean enabled)`
+  ///
+  /// Whether the app goes back behind what the user was doing when a call that
+  ///brought it to the front ends (default true). An app that was already on
+  ///screen before the call stays there.
+  static set returnAfterCall(core$_.bool enabled) {
+    final _$$classRef = _class.reference;
+    _set$returnAfterCall(
+      _$$classRef.pointer,
+      _id_set$returnAfterCall.pointer,
+      enabled ? 1 : 0,
     ).check();
   }
 
@@ -11611,6 +11730,51 @@ extension type DialIntents._(jni$_.JObject _$this) implements jni$_.JObject {
     ).object<jni$_.JString?>();
   }
 
+  static final _id_takeExtra = _class.staticMethodId(
+    r'takeExtra',
+    r'(Landroid/app/Activity;Ljava/lang/String;)Ljava/lang/String;',
+  );
+
+  static final _takeExtra =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (jni$_.Pointer<jni$_.Void>, jni$_.Pointer<jni$_.Void>)
+                >,
+              )
+            >
+          >('globalEnv_CallStaticObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public java.lang.String takeExtra(android.app.Activity activity, java.lang.String name)`
+  /// The returned object must be released after use, by calling the [release] method.
+  ///
+  /// Returns the string extra {@code name} of the intent that opened the
+  ///activity, or null, and removes it so it is only returned once. Used for
+  ///launcher shortcuts. An intent that Android repeats when the app is
+  ///reopened from the recent apps list was handled before, so it is ignored.
+  static jni$_.JString? takeExtra(Activity? activity, jni$_.JString? name) {
+    final _$$classRef = _class.reference;
+    final _$activity = activity?.reference ?? jni$_.jNullReference;
+    final _$name = name?.reference ?? jni$_.jNullReference;
+    return _takeExtra(
+      _$$classRef.pointer,
+      _id_takeExtra.pointer,
+      _$activity.pointer,
+      _$name.pointer,
+    ).object<jni$_.JString?>();
+  }
+
   static final _id_callExtras = _class.staticMethodId(
     r'callExtras',
     r'(Landroid/telecom/PhoneAccountHandle;I)Landroid/os/Bundle;',
@@ -11663,9 +11827,14 @@ final class $DialIntents$Type$ extends jni$_.JType<DialIntents> {
 
 /// from: `dev.telephonykit.telephony_kit.MissedCallNotifications`
 ///
-/// The missed call notification. As the default dialer the app is asked to
-///show it through TelephonyKitMissedCallReceiver; Telecom then does not
-///show its own.
+/// Missed call notifications, one per phone number. As the default dialer the
+///app is asked to show them through TelephonyKitMissedCallReceiver;
+///Telecom then does not show its own.
+///
+///The count of each number is read from the call log (missed calls still
+///marked new), not from Telecom, whose count covers all numbers. Opening,
+///swiping away or calling back from a notification marks that number's calls
+///as seen, so its next missed call starts at one again.
 extension type MissedCallNotifications._(jni$_.JObject _$this)
     implements jni$_.JObject {
   static final _class = jni$_.JClass.forName(
@@ -11737,7 +11906,7 @@ extension type MissedCallNotifications._(jni$_.JObject _$this)
 
   /// from: `static public void setEnabled(android.content.Context context, boolean enabled)`
   ///
-  /// Turns missed call notifications on or off. Off also clears the current one.
+  /// Turns missed call notifications on or off. Off also clears the current ones.
   static void setEnabled(Context? context, core$_.bool enabled) {
     final _$$classRef = _class.reference;
     final _$context = context?.reference ?? jni$_.jNullReference;
@@ -11774,11 +11943,46 @@ extension type MissedCallNotifications._(jni$_.JObject _$this)
 
   /// from: `static public void clear(android.content.Context context)`
   ///
-  /// Removes the notification and tells Telecom the missed calls were seen.
+  /// Removes the notifications and tells Telecom the missed calls were seen.
   static void clear(Context? context) {
     final _$$classRef = _class.reference;
     final _$context = context?.reference ?? jni$_.jNullReference;
     _clear(_$$classRef.pointer, _id_clear.pointer, _$context.pointer).check();
+  }
+
+  static final _id_takeOpenRequest = _class.staticMethodId(
+    r'takeOpenRequest',
+    r'()Ljava/lang/String;',
+  );
+
+  static final _takeOpenRequest =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallStaticObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `synchronized static public java.lang.String takeOpenRequest()`
+  /// The returned object must be released after use, by calling the [release] method.
+  ///
+  /// The number of the missed call notification the user tapped since the last
+  ///call ("" for the summary or a hidden number), or null. Clears the
+  ///request, so each one is handled once.
+  static jni$_.JString? takeOpenRequest() {
+    final _$$classRef = _class.reference;
+    return _takeOpenRequest(
+      _$$classRef.pointer,
+      _id_takeOpenRequest.pointer,
+    ).object<jni$_.JString?>();
   }
 }
 
@@ -13034,6 +13238,86 @@ extension type SmsNotifications._(jni$_.JObject _$this)
 
   /// The type which includes information such as the signature of this class.
   static const jni$_.JType<SmsNotifications> type = $SmsNotifications$Type$();
+  static final _id_setLabels = _class.staticMethodId(
+    r'setLabels',
+    r'(Ljava/lang/String;Ljava/lang/String;)V',
+  );
+
+  static final _setLabels =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (jni$_.Pointer<jni$_.Void>, jni$_.Pointer<jni$_.Void>)
+                >,
+              )
+            >
+          >('globalEnv_CallStaticVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public void setLabels(java.lang.String copyCode, java.lang.String codeCopied)`
+  ///
+  /// Replaces the labels of the "Copy code" button and of the message shown
+  ///after copying, for example with translations. Not saved.
+  static void setLabels(jni$_.JString? copyCode, jni$_.JString? codeCopied) {
+    final _$$classRef = _class.reference;
+    final _$copyCode = copyCode?.reference ?? jni$_.jNullReference;
+    final _$codeCopied = codeCopied?.reference ?? jni$_.jNullReference;
+    _setLabels(
+      _$$classRef.pointer,
+      _id_setLabels.pointer,
+      _$copyCode.pointer,
+      _$codeCopied.pointer,
+    ).check();
+  }
+
+  static final _id_findOneTimeCode = _class.staticMethodId(
+    r'findOneTimeCode',
+    r'(Ljava/lang/String;)Ljava/lang/String;',
+  );
+
+  static final _findOneTimeCode =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallStaticObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public java.lang.String findOneTimeCode(java.lang.String body)`
+  /// The returned object must be released after use, by calling the [release] method.
+  ///
+  /// The one-time code (OTP) in a message, digits only, or an empty string.
+  ///New message notifications offer a "Copy code" button when there is one.
+  static jni$_.JString? findOneTimeCode(jni$_.JString? body) {
+    final _$$classRef = _class.reference;
+    final _$body = body?.reference ?? jni$_.jNullReference;
+    return _findOneTimeCode(
+      _$$classRef.pointer,
+      _id_findOneTimeCode.pointer,
+      _$body.pointer,
+    ).object<jni$_.JString?>();
+  }
+
   static final _id_isEnabled = _class.staticMethodId(
     r'isEnabled',
     r'(Landroid/content/Context;)Z',
@@ -13103,6 +13387,80 @@ extension type SmsNotifications._(jni$_.JObject _$this)
     _setEnabled(
       _$$classRef.pointer,
       _id_setEnabled.pointer,
+      _$context.pointer,
+      enabled ? 1 : 0,
+    ).check();
+  }
+
+  static final _id_isSoundEnabled = _class.staticMethodId(
+    r'isSoundEnabled',
+    r'(Landroid/content/Context;)Z',
+  );
+
+  static final _isSoundEnabled =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallStaticBooleanMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public boolean isSoundEnabled(android.content.Context context)`
+  ///
+  /// Whether new message notifications make a sound (default true).
+  static core$_.bool isSoundEnabled(Context? context) {
+    final _$$classRef = _class.reference;
+    final _$context = context?.reference ?? jni$_.jNullReference;
+    return _isSoundEnabled(
+      _$$classRef.pointer,
+      _id_isSoundEnabled.pointer,
+      _$context.pointer,
+    ).boolean;
+  }
+
+  static final _id_setSoundEnabled = _class.staticMethodId(
+    r'setSoundEnabled',
+    r'(Landroid/content/Context;Z)V',
+  );
+
+  static final _setSoundEnabled =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>, jni$_.Int32)>,
+              )
+            >
+          >('globalEnv_CallStaticVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+            )
+          >();
+
+  /// from: `static public void setSoundEnabled(android.content.Context context, boolean enabled)`
+  ///
+  /// Turns the sound on or off. Without it they still show.
+  static void setSoundEnabled(Context? context, core$_.bool enabled) {
+    final _$$classRef = _class.reference;
+    final _$context = context?.reference ?? jni$_.jNullReference;
+    _setSoundEnabled(
+      _$$classRef.pointer,
+      _id_setSoundEnabled.pointer,
       _$context.pointer,
       enabled ? 1 : 0,
     ).check();

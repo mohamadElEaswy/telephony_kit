@@ -4,9 +4,11 @@ library;
 
 export 'src/analysis.dart'
     show
+        asciiDigits,
         callLogEntryFromRow,
         callLogStats,
         diffSimCards,
+        extractOneTimeCode,
         findDuplicateGroups,
         groupCallLog,
         groupSmsThreads;

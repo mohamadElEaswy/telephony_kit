@@ -197,6 +197,20 @@ class TelephonyKit {
     return number.isEmpty ? null : number;
   });
 
+  /// The string extra [name] of the intent that opened the app, or null.
+  ///
+  /// For launcher shortcuts (long-press on the app icon): give each
+  /// `<shortcut>` intent an `<extra>` and read it here when the app starts
+  /// and resumes, like [takeDialNumber]. Each one is returned once.
+  String? takeLaunchExtra(String name) => _guard('Reading launch extra', () {
+    final activity = _activity();
+    if (activity == null) return null;
+    return android.DialIntents.takeExtra(
+      activity,
+      name.toJString(),
+    )?.toDartString(releaseOriginal: true);
+  });
+
   /// Places a call to [number] straight away.
   ///
   /// Needs `TelephonyPermission.callPhone`. Pass [phoneAccountId] (from
@@ -2026,11 +2040,34 @@ class TelephonyKit {
     () => android.SmsNotifications.setEnabled(_context, value),
   );
 
+  /// Whether new message notifications make a sound. Defaults to true and is
+  /// saved on the device. When false they still appear, on their own
+  /// "Messages without sound" channel.
+  bool get smsNotificationSoundEnabled => _guard(
+    'Reading SMS notification sound setting',
+    () => android.SmsNotifications.isSoundEnabled(_context),
+  );
+
+  set smsNotificationSoundEnabled(bool value) => _guard(
+    'Changing SMS notification sound setting',
+    () => android.SmsNotifications.setSoundEnabled(_context, value),
+  );
+
   /// Removes the new message notification for [address], for example when
   /// its conversation is opened.
   void clearSmsNotification(String address) => _guard(
     'Clearing SMS notification',
     () => android.SmsNotifications.cancel(_context, address.toJString()),
+  );
+
+  /// Replaces the labels of new message notifications, for example with
+  /// translations. Not saved: set them each time the app starts.
+  set smsNotificationLabels(SmsNotificationLabels value) => _guard(
+    'Setting SMS notification labels',
+    () => android.SmsNotifications.setLabels(
+      value.copyCode.toJString(),
+      value.codeCopied.toJString(),
+    ),
   );
 
   /// Removes every new message notification.
@@ -2343,14 +2380,16 @@ class TelephonyKit {
   // Missed call notification
   // ---------------------------------------------------------------------------
 
-  /// Whether the package shows the missed call notification. Defaults to
-  /// true and is saved on the device.
+  /// Whether the package shows missed call notifications. Defaults to true
+  /// and is saved on the device.
   ///
   /// As the default dialer, Android asks the app to show missed call
   /// notifications instead of showing its own. This needs
   /// `TelephonyKitMissedCallReceiver` in the manifest (see the README). The
-  /// notification shows the count and last caller, opens the app when
-  /// tapped and has a "Call back" button. When off, no missed call
+  /// package shows one notification per number with that number's unseen
+  /// missed calls and a "Call back" button. Tapping it, swiping it away or
+  /// calling back marks the number's calls as seen, so its count starts again
+  /// (needs `TelephonyPermission.writeCallLog`). When off, no missed call
   /// notification is shown at all.
   bool get missedCallNotificationsEnabled => _guard(
     'Reading missed call notification setting',
@@ -2362,7 +2401,16 @@ class TelephonyKit {
     () => android.MissedCallNotifications.setEnabled(_context, value),
   );
 
-  /// Removes the missed call notification and resets Android's missed call
+  /// The number of the missed call notification the user tapped since the
+  /// last check, or null. Empty for a hidden number and for the summary of
+  /// several numbers. Each request is returned once; check on start and on
+  /// resume and show the call log.
+  String? takeMissedCallRequest() => _guard('Reading missed call request', () {
+    final number = android.MissedCallNotifications.takeOpenRequest();
+    return number?.toDartString(releaseOriginal: true);
+  });
+
+  /// Removes every missed call notification and resets Android's missed call
   /// count. [markMissedCallsRead] also does this.
   void clearMissedCallNotification() => _guard(
     'Clearing missed call notification',
@@ -2889,6 +2937,8 @@ class TelephonyKit {
           ),
         );
         _listener = listener;
+        // Lets the package know whether a call brought the app to the front.
+        android.CallBubble.trackAppVisibility(_context);
         android.CallManager.listener = listener;
       },
       onCancel: () {
@@ -2926,6 +2976,12 @@ class TelephonyKit {
   /// ringing. Defaults to true.
   set launchAppOnIncomingCall(bool value) =>
       android.CallManager.launchAppOnIncomingCall = value;
+
+  /// Whether the app goes behind what the user was doing when a call that
+  /// brought it to the front ends, answered or not. Defaults to true. An app
+  /// that was already on screen before the call stays there.
+  set returnToPreviousAppAfterCall(bool value) =>
+      android.CallManager.returnAfterCall = value;
 
   /// Whether incoming and ongoing call notifications are shown. Defaults to
   /// true. The incoming notification has answer and decline buttons and
@@ -3294,8 +3350,10 @@ class PhoneCall {
 ///
 /// When [enabled], a small round button appears over other apps while a call
 /// is live and no screen of this app is visible. Tapping it opens a panel
-/// with mute, speaker and hang up (answer and decline while ringing) and an
-/// Open button back to the call screen. The user can drag it; it snaps to
+/// with the in-call actions: mute, speaker, Bluetooth (when connected), hold
+/// or resume, swap (with a second call), a DTMF keypad, hang up (answer,
+/// decline and end & answer while ringing) and an Open button back to the
+/// call screen. Tapping outside closes the panel. The user can drag it; it snaps to
 /// the nearest screen edge and remembers its place. It hides when the app
 /// comes back or the call ends.
 ///
@@ -3350,15 +3408,31 @@ class CallBubbleSettings {
 
   /// Replaces the button labels, for example with translations. Not saved:
   /// set them each time the app starts.
-  set labels(CallBubbleLabels value) => android.CallBubble.setLabels(
-    value.answer.toJString(),
-    value.decline.toJString(),
-    value.mute.toJString(),
-    value.unmute.toJString(),
-    value.speaker.toJString(),
-    value.end.toJString(),
-    value.open.toJString(),
-  );
+  set labels(CallBubbleLabels value) {
+    android.CallBubble.setLabels(
+      value.answer.toJString(),
+      value.decline.toJString(),
+      value.mute.toJString(),
+      value.unmute.toJString(),
+      value.speaker.toJString(),
+      value.end.toJString(),
+      value.open.toJString(),
+    );
+    final more = {
+      'hold': value.hold,
+      'resume': value.resume,
+      'bluetooth': value.bluetooth,
+      'swap': value.swap,
+      'keypad': value.keypad,
+      'endAndAnswer': value.endAndAnswer,
+      'incoming': value.incoming,
+      'onHold': value.onHold,
+      'calling': value.calling,
+    };
+    for (final e in more.entries) {
+      android.CallBubble.setLabel(e.key.toJString(), e.value.toJString());
+    }
+  }
 }
 
 /// Rules used by the call screening service. Read and change them through

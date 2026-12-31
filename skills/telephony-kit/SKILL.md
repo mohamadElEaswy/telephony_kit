@@ -53,6 +53,10 @@ final telephony = TelephonyKit.instance; // singleton, all calls synchronous
 | SIM inserted / removed | `simChanges` (`SimInserted`, `SimRemoved`, `SimChanged`) |
 | Format numbers | `formatPhoneNumber`, `formatPhoneNumberAsYouType`, `PhoneNumberInputFormatter()`, `phoneNumberToE164`, `isSamePhoneNumber`, `phoneNumberCountry`, `defaultCountryIso` |
 | Notifications | `showCallNotifications`, `missedCallNotificationsEnabled`, `clearMissedCallNotification()`, `proximitySensorEnabled` |
+| Missed call notification tapped | `takeMissedCallRequest()` on start and resume, then `markMissedCallsRead()` when the call log opens |
+| After a call ends | The app goes back behind the previous app if the call opened it; `returnToPreviousAppAfterCall = false` turns this off |
+| Launcher shortcuts | `takeLaunchExtra(name)` on start and resume |
+| One-time codes, silent messages | `extractOneTimeCode(body)`, `smsNotificationLabels`, `smsNotificationSoundEnabled = false` |
 | Mute / audio | `setMuted`, `setSpeakerOn`, `supportedAudioRoutes`, `setAudioRoute`, `bluetoothDevices`, `selectBluetoothDevice` |
 | Call waiting | `waitingCall`, `isCallWaiting`, `PhoneCall.answer()` (hold & answer), `answerAndEndActive()` (end & answer) |
 | Several calls | `swapCalls()`, `PhoneCall.merge/conferenceWith/swap/splitFromConference/children/parent` |
@@ -133,6 +137,12 @@ brings the app to the front by itself. If the in-call UI is the root
 widget (shown whenever `calls` has a live call), pop pushed routes on
 `CallScreenRequested`. If it is a route, push it on `CallScreenRequested`
 and when `takeCallScreenRequest()` is not null at startup and resume.
+
+**Missed calls.** Android notifications show one entry per number with its own
+count. On start and on resume, open the call log when `takeMissedCallRequest()`
+is not null (it is an empty string for a hidden number or several numbers), and
+call `markMissedCallsRead()` when the user sees the list. Resetting the count
+needs `WRITE_CALL_LOG`.
 
 **Call bubble permission.** `SYSTEM_ALERT_WINDOW` has no runtime dialog and
 `permission_handler`'s request just opens Settings too. Explain why, call

@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:telephony_kit/telephony_kit.dart';
 
@@ -229,8 +231,16 @@ class _ConversationPageState extends State<ConversationPage> {
   void initState() {
     super.initState();
     _changes = _telephony.smsChanges.listen((_) {
-      if (mounted) setState(_markRead);
+      if (!mounted) return;
+      setState(() {
+        // While the app is in the background new messages stay unread.
+        if (WidgetsBinding.instance.lifecycleState ==
+            AppLifecycleState.resumed) {
+          _markRead();
+        }
+      });
     });
+    _telephony.clearSmsNotification(widget.address);
     _markRead();
   }
 
@@ -252,7 +262,6 @@ class _ConversationPageState extends State<ConversationPage> {
   }
 
   void _markRead() {
-    _telephony.clearSmsNotification(widget.address);
     if (!_telephony.isDefaultSmsApp) return;
     final threads = {
       for (final m in _messages())
@@ -315,7 +324,14 @@ class _ConversationPageState extends State<ConversationPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(m.body),
+                        SelectableText(m.body),
+                        if (extractOneTimeCode(m.body) case final code?)
+                          TextButton.icon(
+                            onPressed: () =>
+                                Clipboard.setData(ClipboardData(text: code)),
+                            icon: const Icon(Icons.copy_rounded, size: 16),
+                            label: Text('Copy code $code'),
+                          ),
                         const SizedBox(height: 4),
                         Text(
                           [

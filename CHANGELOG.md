@@ -1,3 +1,47 @@
+## 0.13.0
+
+Call bubble
+* The panel has every in-call action: Mute, Speaker, Bluetooth (cycles
+  through connected devices, then back to the earpiece), Hold/Resume, Swap,
+  a DTMF Keypad, End and Open; while ringing Answer, Decline and End &
+  answer.
+* Fixed: the panel could open off screen (bubble on the right edge or in
+  the lower half), so its buttons could not be reached. It now opens
+  towards the larger free part of the screen and stays inside it.
+* Tapping outside the panel closes it.
+* `CallBubbleLabels` has labels for the new buttons and status lines;
+  `CallBubble.setLabel(key, value)` in Java.
+
+Notifications
+* Each notification has its own icon (incoming, ongoing and missed call,
+  message, message with a code), shipped as drawables an app can replace.
+  The system icons used before showed as plain squares on many phones.
+* New message notifications of messages with a one-time code get a
+  "Copy code 123456" button that copies the code (marked sensitive on
+  Android 13+) without opening the app. Translate it with
+  `smsNotificationLabels` (`SmsNotificationLabels`).
+* New icons for outgoing, held and waiting calls and for MMS. Each kind also
+  has a colour and a badge, because some phones show the app icon in place of
+  the small icon.
+* Missed calls: one notification per number with its own count, grouped.
+  Tapping, swiping away or calling back marks that number as seen, so the
+  count no longer keeps growing. `takeMissedCallRequest()` tells the app to
+  open the call log.
+* `smsNotificationSoundEnabled`: message notifications without sound.
+* `extractOneTimeCode(body)` and `asciiDigits(text)`: the same OTP rules in
+  Dart (English and Arabic keywords, Arabic-Indic digits, `123-456`).
+
+Calls
+* When a call that brought the app to the front ends, answered or not, the
+  app goes back behind the previous app or the lock screen. Turn it off with
+  `returnToPreviousAppAfterCall = false`.
+
+Launcher shortcuts
+* `takeLaunchExtra(name)`: which launcher shortcut opened the app.
+
+Example
+* Conversation bubbles are selectable and offer "Copy code".
+
 ## 0.12.0
 
 Call waiting (a call ringing while you are on another call)
