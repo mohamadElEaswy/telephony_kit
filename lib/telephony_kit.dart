@@ -4,9 +4,11 @@ library;
 
 export 'src/analysis.dart'
     show
+        asciiDigits,
         callLogEntryFromRow,
         callLogStats,
         diffSimCards,
+        extractOneTimeCode,
         findDuplicateGroups,
         groupCallLog,
         groupSmsThreads;
@@ -25,3 +27,4 @@ export 'src/phone_numbers.dart'
 export 'src/telephony_kit_impl.dart'
     show CallBubbleSettings, CallScreeningSettings, PhoneCall, TelephonyKit;
 export 'src/vcard.dart' show exportVCard, parseVCard;
+export 'src/voip.dart' show TelephonyVoip, VoipCall;

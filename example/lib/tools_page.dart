@@ -4,6 +4,8 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:telephony_kit/telephony_kit.dart';
 
+import 'voip_page.dart';
+
 final _telephony = TelephonyKit.instance;
 
 /// One control for every extra telephony_kit API: contact groups, accounts,
@@ -402,6 +404,15 @@ class _ToolsPageState extends State<ToolsPage> {
             ),
           ),
           _tile('Add test entry', 'Writes an outgoing call', _addLogEntry),
+        ]),
+        _section('VoIP', [
+          _tile(
+            'VoIP calls',
+            'Show this app\'s own calls in the system call screen',
+            () => Navigator.of(
+              context,
+            ).push(MaterialPageRoute<void>(builder: (_) => const VoipPage())),
+          ),
         ]),
         _section('SMS and MMS', [
           _tile(

@@ -20,6 +20,16 @@
             android:showWhenLocked="true"
             android:turnScreenOn="true"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <!-- MMS: gives Android's MMS service access to the one message file
+             it sends or downloads, and gets the result. Not exported. -->
+        <provider
+            android:name="dev.telephonykit.telephony_kit.MmsFileProvider"
+            android:authorities="${applicationId}.telephony_kit.mms"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+        <receiver
+            android:name="dev.telephonykit.telephony_kit.MmsResultReceiver"
+            android:exported="false" />
     </application>
     <!-- Other permissions and the in-call and call screening services are
          declared by the app, not the library. See the README. -->

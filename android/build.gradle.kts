@@ -35,7 +35,24 @@ android {
 
     defaultConfig {
         minSdk = 24
+        consumerProguardFiles("consumer-rules.pro")
     }
 
+    lint {
+        // Fails when Java calls something newer than the phone's Android
+        // version without checking SDK_INT first. That crashes the app.
+        checkOnly += "NewApi"
+    }
+
+    testOptions {
+        // Robolectric needs the package's drawables.
+        unitTests.isIncludeAndroidResources = true
+    }
 }
 
+// Java unit tests. Run them from example/android:
+//   ./gradlew :telephony_kit:testDebugUnitTest
+dependencies {
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.robolectric:robolectric:4.18.1")
+}

@@ -13,6 +13,7 @@ they return a `Future` or `Stream`. Failures throw `TelephonyException`.
 | `String? get defaultDialerPackage` | |
 | `bool get isCallScreeningRoleHeld` / `bool requestCallScreeningRole()` | Android 10+ |
 | `String? takeDialNumber()` | Number from a `tel:` intent that opened the app, once |
+| `String? takeLaunchExtra(String name)` | String extra of the intent that opened the app, once; for launcher shortcuts |
 | `String? takeCallScreenRequest()` | Call id ('' = current call) the user asked to see from the notification or bubble, once |
 
 `TelephonyPermission`: `callPhone`, `readPhoneState`, `readCallLog`,
@@ -47,7 +48,9 @@ they return a `Future` or `Stream`. Failures throw `TelephonyException`.
 | `List<BluetoothAudioDevice> get bluetoothDevices`, `bool selectBluetoothDevice(String address)` | Android 9+ |
 | `bool swapCalls()` | Call waiting |
 | `bool proximitySensorEnabled` (get/set), `bool get isProximityLockHeld` | Default on |
-| `bool missedCallNotificationsEnabled` (get/set), `void clearMissedCallNotification()` | Needs the missed call receiver |
+| `bool missedCallNotificationsEnabled` (get/set), `void clearMissedCallNotification()` | One notification per number; needs the missed call receiver |
+| `String? takeMissedCallRequest()` | Number of the tapped missed call notification ('' = hidden or several), once; open the call log |
+| `set returnToPreviousAppAfterCall(bool)` | Default true: an app opened by a call goes back when it ends |
 | `List<String> quickReplies` | Default reject-with-message texts, settable |
 | `bool get isInCallServiceBound` | |
 | `CallBubbleSettings get callBubble` | `enabled` (get/set, saved), `hasPermission`, `requestPermission()` (opens Settings, false if granted), `isShowing`, `hide()`, `labels = CallBubbleLabels(...)`; needs SYSTEM_ALERT_WINDOW |
@@ -205,12 +208,20 @@ System list (default dialer or SMS app): `bool get canBlockNumbers`,
 | `Future<String> sendUssd(String code, {int? subscriptionId, Duration timeout = 30s})` | CALL_PHONE, Android 8+ |
 | `Future<int> sendSms(String to, String text, {int? subscriptionId})` | SEND_SMS; completes with part count when sent |
 | `List<SmsMessage> searchSms({String? query, SmsType? type, String? threadId, int limit = 100})` | READ_SMS |
-| `List<SmsThread> getSmsThreads({int messageLimit = 1000})` | READ_SMS; pure Dart `groupSmsThreads` |
+| `List<SmsThread> getSmsThreads({int messageLimit = 1000, int mmsLimit = 0})` | READ_SMS; `mmsLimit` above 0 includes MMS |
 | `Stream<SmsMessage> get incomingSms` | READ_SMS; watches the inbox, no receiver needed |
-| `List<MmsMessage> getMmsMessages({String? threadId, int limit = 50})` | READ_SMS; read only (`text`, `parts`, `addresses`) |
+| `List<MmsMessage> getMmsMessages({String? threadId, int limit = 50})` | READ_SMS; `text`, `parts`, `addresses`, `recipients`, `type`, `isDownloaded` |
+| `Uint8List getMmsPartData(String partId)` | READ_SMS; bytes of a picture or file |
+| `Future<void> sendMms(List<String> to, {String text, String subject, List<MmsAttachment> attachments, int? subscriptionId, bool shrinkImages = true})` | SEND_SMS; completes when the carrier accepted it, throws otherwise |
+| `int mmsMaxMessageSize({int? subscriptionId})` | the carrier's limit in bytes |
+| `Future<String> downloadMms(String id)` | default SMS app; returns the new message id |
+| `bool mmsAutoDownload` (get/set) | saved, default true; never while roaming |
+| `Stream<void> get messageChanges` | READ_SMS; SMS and MMS |
+| `int deleteMmsMessages(ids)` | default SMS app only |
 | `bool get isDefaultSmsApp`, `String? get defaultSmsPackage`, `bool requestDefaultSmsApp()` | the app must declare the SMS components, see manifest.md |
 | `SmsRequest? takeSmsRequest()` | `recipients`, `body`, `fromNotification`; sms: links and notification taps, once each |
 | `bool smsNotificationsEnabled` (get/set), `clearSmsNotification(address)`, `clearSmsNotifications()` | New message notifications while default SMS app; saved |
+| `bool smsNotificationSoundEnabled` (get/set) | false: messages notify without sound; saved |
 | `int deleteSmsMessages(ids)`, `int deleteSmsThread(id)`, `int markSmsRead(ids)`, `int markSmsThreadRead(id)` | default SMS app only, others get 0 |
 | `Future<String> setCallForwarding(CallForwardingCondition, number)`, `cancelCallForwarding(c)`, `queryCallForwarding(c)` | via USSD (`**21*n#`); `unconditional/busy/noReply/notReachable` |
 | `Future<String> setCallWaiting(bool)`, `queryCallWaiting()` | via USSD `*43#`, `#43#`, `*#43#` |
@@ -218,3 +229,18 @@ System list (default dialer or SMS app): `bool get canBlockNumbers`,
 | `List<CellInfo> getCellInfo()`, `int? get signalDbm` | ACCESS_FINE_LOCATION for cells; dBm needs Android 10+ |
 | `bool get isMobileDataEnabled`, `bool get isDataRoamingAllowed`, `DataConnectionState get dataConnectionState` | READ_PHONE_STATE |
 | `EsimInfo getEsimInfo()` | `isSupported`, `eid` (carrier apps only), `profiles` |
+
+## VoIP calls (`telephony.voip`)
+
+Needs `TelephonyKitConnectionService` in the manifest. The app carries the
+sound.
+
+| Member | Notes |
+| --- | --- |
+| `void registerAccount({required String label, String description, String address, String accountId = 'voip'})` | add or update the calling account; the user turns it on |
+| `bool isAccountEnabled({String accountId})`, `bool openAccountSettings()`, `void unregisterAccount({String accountId})` | |
+| `void reportIncomingCall({required String callId, required String address, String name, String accountId})` | rings the phone; throws if the account is off |
+| `void startCall({required String callId, required String address, String name, String accountId})` | CALL_PHONE; throws if the account is off |
+| `List<VoipCall> get calls`, `VoipCall? call(String callId)` | `id`, `address`, `name`, `isIncoming`, `state`, `isMuted`, `audioRoute` |
+| `VoipCall.setActive()`, `.setOnHold(bool)`, `.setName(String)`, `.end([VoipEndReason])` | false when the call is over |
+| `Stream<VoipEvent> get events` | `VoipCallAdded`, `VoipCallAnswered`, `VoipCallStateChanged`, `VoipCallEnded`, `VoipDigitPressed`, `VoipMuteChanged`, `VoipAudioRouteChanged`, `VoipCallRefused` |

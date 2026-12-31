@@ -1,3 +1,94 @@
+## 0.14.0
+
+**Important fix: release builds.** In release builds, Android removed Java
+classes that this package needs, so call controls, SMS and other features
+failed. Debug builds were not affected. The package now tells Android to keep
+them. You do not need to change your app.
+
+**Important fix: Android 10.** A default phone app crashed when a call
+started or came in on Android 10. Other Android versions were not affected.
+
+MMS
+* Send: `sendMms(numbers, text:, subject:, attachments:)`. Pictures that are
+  too large for the carrier are made smaller. `mmsMaxMessageSize()` returns
+  the limit.
+* Receive: as the default SMS app, new MMS are downloaded, saved and shown in
+  a notification. Turn this off with `mmsAutoDownload = false`, and get a
+  message later with `downloadMms(id)`. MMS are not downloaded by themselves
+  while roaming.
+* Read: `getMmsPartData(partId)` returns the bytes of a picture or file.
+  `MmsMessage` has the new fields `type`, `recipients`, `isDownloaded`, `size`
+  and `expires`.
+* `messageChanges` fires for SMS and MMS. `deleteMmsMessages(ids)` deletes MMS.
+* `getSmsThreads(mmsLimit: 50)` includes MMS in the conversations.
+* Changed: `deleteSmsThread` and `markSmsThreadRead` now include the MMS in
+  the conversation.
+* Changed: `getMmsMessages` no longer returns delivery and read reports.
+* Fixed: subjects and file names in Arabic and other scripts were garbled.
+* `SmsNotificationLabels.mms` translates "Multimedia message".
+
+VoIP calls in the system call screen
+* `TelephonyKit.instance.voip` shows your app's own internet calls in the
+  phone's call screen: `registerAccount`, `reportIncomingCall`, `startCall`,
+  `calls` and `events`. Your app carries the sound.
+* Needs `TelephonyKitConnectionService` in the manifest (see the README).
+
+Example
+* Messages: send a picture, see pictures, download waiting MMS.
+* Tools > VoIP calls: ring the phone and place a call without a server.
+
+Package
+* CI runs the integration tests on Android 10 and 15 emulators, and checks
+  that release builds keep the Java classes and that Java code does not call
+  anything too new for the phone.
+* Java unit tests in `android/src/test`.
+* The publish workflow checks that the tag matches the version, and does
+  nothing if the version is already on pub.dev.
+
+## 0.13.0
+
+Call bubble
+* The panel has every in-call action: Mute, Speaker, Bluetooth (cycles
+  through connected devices, then back to the earpiece), Hold/Resume, Swap,
+  a DTMF Keypad, End and Open; while ringing Answer, Decline and End &
+  answer.
+* Fixed: the panel could open off screen (bubble on the right edge or in
+  the lower half), so its buttons could not be reached. It now opens
+  towards the larger free part of the screen and stays inside it.
+* Tapping outside the panel closes it.
+* `CallBubbleLabels` has labels for the new buttons and status lines;
+  `CallBubble.setLabel(key, value)` in Java.
+
+Notifications
+* Each notification has its own icon (incoming, ongoing and missed call,
+  message, message with a code), shipped as drawables an app can replace.
+  The system icons used before showed as plain squares on many phones.
+* New message notifications of messages with a one-time code get a
+  "Copy code 123456" button that copies the code (marked sensitive on
+  Android 13+) without opening the app. Translate it with
+  `smsNotificationLabels` (`SmsNotificationLabels`).
+* New icons for outgoing, held and waiting calls and for MMS. Each kind also
+  has a colour and a badge, because some phones show the app icon in place of
+  the small icon.
+* Missed calls: one notification per number with its own count, grouped.
+  Tapping, swiping away or calling back marks that number as seen, so the
+  count no longer keeps growing. `takeMissedCallRequest()` tells the app to
+  open the call log.
+* `smsNotificationSoundEnabled`: message notifications without sound.
+* `extractOneTimeCode(body)` and `asciiDigits(text)`: the same OTP rules in
+  Dart (English and Arabic keywords, Arabic-Indic digits, `123-456`).
+
+Calls
+* When a call that brought the app to the front ends, answered or not, the
+  app goes back behind the previous app or the lock screen. Turn it off with
+  `returnToPreviousAppAfterCall = false`.
+
+Launcher shortcuts
+* `takeLaunchExtra(name)`: which launcher shortcut opened the app.
+
+Example
+* Conversation bubbles are selectable and offer "Copy code".
+
 ## 0.12.0
 
 Call waiting (a call ringing while you are on another call)

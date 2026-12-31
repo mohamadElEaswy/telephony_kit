@@ -7,8 +7,8 @@
 ![Platform: Android](https://img.shields.io/badge/platform-Android%207.0%2B-3DDC84?logo=android&logoColor=white)
 
 **Build a real phone app in Flutter.** Your own dialer and in-call screen,
-call blocking, call log, contacts, SIM and network info, USSD and SMS, all
-on Android, with no method channels.
+call blocking, call log, contacts, SIM and network info, USSD, SMS and MMS,
+all on Android, with no method channels.
 
 | Keypad | Incoming call | In call |
 | :---: | :---: | :---: |
@@ -40,14 +40,15 @@ on Android, with no method channels.
 | | Area | What you can do |
 | :---: | --- | --- |
 | 📞 | **Calls** | Open the dialer, place calls, pick the SIM, call voicemail, video calls |
-| 🖥️ | **Your own call screen** | Default dialer role, incoming and ongoing call notifications, answer, decline with a text, hold, mute, speaker and Bluetooth, DTMF, swap, merge and conference, call waiting, why a call ended, floating call bubble |
+| 🖥️ | **Your own call screen** | Default dialer role, incoming and ongoing call notifications, answer, decline with a text, hold, mute, speaker and Bluetooth, DTMF, swap, merge and conference, call waiting, why a call ended, one missed call notification per number, floating call bubble with every call control |
 | 🚫 | **Blocking and screening** | Block numbers, prefixes, unknown or hidden callers; reject or silence; system block list |
 | 🕑 | **Call log** | Search by name, number, type and date; full call details; history per number or contact; stats; add, delete, mark missed calls read |
 | 👤 | **Contacts** | Search, caller ID lookup, add, edit, delete, favorites, photos, groups, merge duplicates, vCard import and export, paging through thousands, per-contact ringtone |
 | ☎️ | **Phone numbers** | Format as you type, national, international and E.164, compare numbers, country and flag of a number |
 | 📶 | **SIM and network** | SIM cards and their numbers, eSIM, operator, 2G to 5G, live signal, nearby cells, SIM inserted or swapped events |
 | #️⃣ | **USSD and carrier codes** | Run `*100#`-style codes, call forwarding and call waiting |
-| 💬 | **SMS** | Send and search SMS, conversations, incoming SMS stream, read MMS, become the default SMS app |
+| 💬 | **SMS and MMS** | Send and search SMS, send and receive pictures by MMS, conversations, incoming SMS stream, "Copy code" button for one-time codes, become the default SMS app |
+| 🌐 | **VoIP calls** | Show your app's own internet calls in the phone's call screen (your app carries the sound) |
 | 🧰 | **Helpers** | Call time and duration formatting like phone apps, time zone, 12/24-hour setting, emergency number check |
 
 ## What it does not do
@@ -58,10 +59,10 @@ Read this before you pick the package, so there are no surprises.
 | --- | --- |
 | **iOS, web, desktop** | Android only (7.0, API 24+). iOS does not let apps replace the phone app or read calls. On other platforms the APIs throw. |
 | **Call recording** | Blocked by Android for third-party apps since Android 10. |
-| **VoIP calls** (your own calls over the internet, `ConnectionService`) | Not yet. telephony_kit controls the phone's SIM calls. |
+| **Carrying VoIP sound** | It shows your app's internet calls in the phone's call screen. The sound and the server are up to your app, for example with [flutter_webrtc](https://pub.dev/packages/flutter_webrtc). |
 | **Requesting permissions** | It checks permissions but does not ask for them. Use [permission_handler](https://pub.dev/packages/permission_handler). |
 | **Drawing video** | It starts, answers and reports video calls, but does not render camera or remote video. |
-| **Downloading or sending MMS** | MMS can be read; incoming MMS only show a notification. |
+| **Shrinking videos for MMS** | Pictures are made smaller to fit the carrier's limit. Other files are not, and sending fails if they are too large. |
 | **Multi-step USSD menus** | Only the first reply screen is returned. |
 | **IMEI, serial number** | Not available to normal apps since Android 10. |
 | **Skipping Google Play policy** | Call log, SMS and some phone permissions are only allowed on Play for apps whose core purpose is the phone or SMS app. [Read the policy](https://support.google.com/googleplay/android-developer/answer/10208820). |
@@ -72,7 +73,7 @@ Read this before you pick the package, so there are no surprises.
 
 ```yaml
 dependencies:
-  telephony_kit: ^0.12.0
+  telephony_kit: ^0.14.0
 ```
 
 **2. Declare the permissions you use** in
@@ -199,7 +200,7 @@ is a complete dialer you can copy from.
 Click a topic to open it.
 
 <details>
-<summary><b>📞 Dialer: lock screen, <code>tel:</code> links and every call event</b></summary>
+<summary><b>📞 Dialer: lock screen, <code>tel:</code> links, launcher shortcuts and every call event</b></summary>
 
 #### Lock screen and tapped phone numbers
 
@@ -228,6 +229,19 @@ protected void onNewIntent(@NonNull Intent intent) {
 }
 ```
 
+#### Launcher shortcuts
+
+Give each `<shortcut>` in `res/xml/shortcuts.xml` an intent with an extra,
+and read it without a method channel:
+
+```dart
+// On start and on resume:
+final tab = telephony.takeLaunchExtra('shortcut');   // for example 'recents'
+```
+
+`MainActivity` must keep the newest intent (`setIntent` in `onNewIntent`), as
+for dial links.
+
 #### Every call event
 
 ```dart
@@ -246,6 +260,8 @@ telephony.callEvents.listen((event) {
       telephony.call(callId).continuePostDial(true); // send "$remaining"
     case AudioStateChanged(:final muted, :final route):
       print('muted: $muted, route: $route');
+    case CallScreenRequested(:final callId):
+      openCallScreen(callId);   // tapped on the notification or bubble
   }
 });
 
@@ -260,7 +276,7 @@ telephony.setSpeakerOn(true);
 </details>
 
 <details>
-<summary><b>🔔 Call notifications, call screen from a notification, missed calls</b></summary>
+<summary><b>🔔 Notifications: calls, missed calls, icons, after a call</b></summary>
 
 #### Call notifications
 
@@ -326,9 +342,48 @@ notifications. Declare the receiver inside `<application>`:
 ```
 
 The `MODIFY_PHONE_STATE` permission means only the system phone service can
-trigger it. The notification shows the count and last caller with a Call
-back button. `markMissedCallsRead()` and `clearMissedCallNotification()`
-clear it, and `missedCallNotificationsEnabled = false` turns it off.
+trigger it. Each number gets its own notification with its own count and a
+Call back button, grouped when there are several. Tapping it, swiping it away
+or calling back marks that number's calls as seen (needs `WRITE_CALL_LOG`),
+so its next missed call counts from one.
+
+```dart
+// On start and on resume: a tapped missed call notification.
+if (telephony.takeMissedCallRequest() != null) openCallLog();
+
+// When the user opens the call log:
+telephony.markMissedCallsRead();   // clears all of them
+```
+
+`missedCallNotificationsEnabled = false` turns them off.
+
+#### After a call
+
+When an incoming call brings the app to the front, the package moves it back
+behind the previous app (or the lock screen) when the call ends, answered or
+not. An app that was already open stays open. Turn this off with
+`telephony.returnToPreviousAppAfterCall = false`.
+
+#### Notification icons and colours
+
+Each kind of notification has its own icon and colour. The icon is also drawn
+as a coloured badge, because some phones show the app icon in place of the
+small one. To use your own, add a drawable or colour with the same name to
+your app (`android/app/src/main/res/`); Android then uses yours:
+
+| Notification | Drawable | Colour |
+| --- | --- | --- |
+| Incoming call | `telephony_kit_ic_call_incoming` | `telephony_kit_call_incoming` |
+| Second incoming call | `telephony_kit_ic_call_waiting` | `telephony_kit_call_waiting` |
+| Outgoing call | `telephony_kit_ic_call_outgoing` | `telephony_kit_call_outgoing` |
+| Ongoing call | `telephony_kit_ic_call_ongoing` | `telephony_kit_call_ongoing` |
+| Call on hold | `telephony_kit_ic_call_hold` | `telephony_kit_call_hold` |
+| Missed call | `telephony_kit_ic_call_missed` | `telephony_kit_call_missed` |
+| New message | `telephony_kit_ic_message` | `telephony_kit_message` |
+| Message with a one-time code | `telephony_kit_ic_message_code` | `telephony_kit_message_code` |
+| MMS | `telephony_kit_ic_message_media` | `telephony_kit_message_media` |
+
+Icons must be white shapes on a transparent background.
 
 </details>
 
@@ -337,10 +392,14 @@ clear it, and `missedCallNotificationsEnabled = false` turns it off.
 
 When the user leaves your app during a call (home button, another app), a
 small round bubble can float over other apps. Tapping it opens a panel with
-**Mute**, **Speaker**, **End** and **Open** (back to your call screen);
-while a call rings it shows **Answer** and **Decline**. The bubble can be
-dragged, snaps to the nearest edge, remembers its place, and hides when your
-app comes back or the call ends.
+the in-call actions: **Mute**, **Speaker**, **Bluetooth** (when a headset
+is connected; tap again for the next device), **Hold**/**Resume**, **Swap**
+(with a second call), a DTMF **Keypad**, **End** and **Open** (back to your
+call screen). While a call rings it shows **Answer**, **Decline** and, with
+another call live, **End & answer**. Tapping outside closes the panel, which
+opens towards the larger free part of the screen. The bubble can be dragged,
+snaps to the nearest edge, remembers its place, and hides when your app
+comes back or the call ends.
 
 It needs the "display over other apps" permission. Declare it:
 
@@ -1008,11 +1067,6 @@ final messages = telephony.searchSms(threadId: threads.first.threadId);
 telephony.incomingSms.listen((m) => print('${m.address}: ${m.body}'));
 telephony.smsChanges.listen((_) => reload());              // any change
 
-// MMS is read only: text, subject, addresses and attachment URIs.
-for (final mms in telephony.getMmsMessages(limit: 20)) {
-  print('${mms.addresses}: ${mms.text} ${mms.parts.where((p) => p.isImage)}');
-}
-
 // Changing messages is only allowed for the default SMS app.
 if (!telephony.isDefaultSmsApp) telephony.requestDefaultSmsApp();
 telephony.markSmsThreadRead(threadId);
@@ -1022,6 +1076,45 @@ telephony.deleteSmsThread(threadId);
 
 `defaultSmsPackage` can be null on devices where Android does not report one;
 use `isDefaultSmsApp` to check your own role.
+
+#### MMS
+
+```dart
+// Send a picture. With several numbers it is a group message.
+try {
+  await telephony.sendMms(
+    ['+201001234567'],
+    text: 'Look at this',
+    attachments: [
+      MmsAttachment(contentType: 'image/jpeg', name: 'photo.jpg', data: bytes),
+    ],
+  );
+} on TelephonyException catch (e) {
+  showError(e.message);   // for example: "Mobile data is turned off"
+}
+
+// Read. Pass a threadId for one conversation.
+for (final mms in telephony.getMmsMessages(limit: 20)) {
+  if (!mms.isDownloaded) {
+    await telephony.downloadMms(mms.id);   // default SMS app only
+    continue;
+  }
+  print('${mms.addresses}: ${mms.text}');
+  for (final part in mms.parts.where((p) => p.isImage)) {
+    showImage(Image.memory(telephony.getMmsPartData(part.id)));
+  }
+}
+
+telephony.messageChanges.listen((_) => reload());   // SMS and MMS
+```
+
+- Sending needs `SEND_SMS`, a SIM with MMS and mobile data. It also works when
+  your app is not the default SMS app.
+- Carriers limit the size, often to between 300 KB and 1 MB
+  (`mmsMaxMessageSize()`). JPEG, PNG and WebP pictures are made smaller to
+  fit. Other files, such as videos, are not: `sendMms` throws if they are too
+  large.
+- Receiving needs the default SMS app role, described in the next guide.
 
 </details>
 
@@ -1107,15 +1200,113 @@ While your app holds the role, the package:
 
 - stores each incoming SMS in the inbox (unread) and shows a notification
   per sender; turn them off with `smsNotificationsEnabled = false` and use
-  `incomingSms` to show your own;
+  `incomingSms` to show your own, or only mute them with
+  `smsNotificationSoundEnabled = false`;
+- adds a **Copy code** button to notifications of messages with a one-time
+  code (OTP), which copies the code without opening the app. The same rules
+  are available in Dart as `extractOneTimeCode(body)`, for example for a
+  copy button in your conversation screen. Translate the button with
+  `telephony.smsNotificationLabels = SmsNotificationLabels(copyCode: 'نسخ الرمز')`;
 - stores what `sendSms` sends: in the outbox while sending, then sent or
   failed;
 - sends "respond via message" quick replies when a call is rejected with a
-  text (also from `PhoneCall.reject(message:)`).
+  text (also from `PhoneCall.reject(message:)`);
+- downloads each new MMS, stores it and shows a notification. While roaming,
+  or with `mmsAutoDownload = false`, it only shows the notification, and you
+  get the message with `downloadMms(id)`.
 
-It does **not** download MMS: an incoming MMS only shows a "Multimedia
-message" notification, and sending MMS is not supported. Tell your users
-before they switch, or keep another messaging app as the default.
+</details>
+
+<details>
+<summary><b>🌐 Your own VoIP calls in the system call screen</b></summary>
+
+If your app makes its own internet calls, Android can show them in the
+phone's call screen, next to normal calls. The user can answer on the lock
+screen, on a Bluetooth headset or in the car, and put the call on hold when a
+normal call comes in.
+
+Android shows the call. **Your app carries the sound**, for example with
+WebRTC, and talks to your server.
+
+**1. Declare the service** inside `<application>`:
+
+```xml
+<service
+    android:name="dev.telephonykit.telephony_kit.TelephonyKitConnectionService"
+    android:permission="android.permission.BIND_TELECOM_CONNECTION_SERVICE"
+    android:exported="true">
+    <intent-filter>
+        <action android:name="android.telecom.ConnectionService" />
+    </intent-filter>
+</service>
+```
+
+Add `CALL_PHONE` if users can start calls.
+
+**2. Add the calling account.** Android turns it off until the user turns it
+on in the system settings:
+
+```dart
+final voip = telephony.voip;
+
+voip.registerAccount(label: 'My VoIP app');
+if (!voip.isAccountEnabled()) voip.openAccountSettings();
+```
+
+**3. Ring the phone or start a call:**
+
+```dart
+// Your server says that someone is calling.
+voip.reportIncomingCall(callId: id, address: '+201001234567', name: 'Mona');
+
+// The user calls someone.
+voip.startCall(callId: id, address: 'mona@example.com');
+```
+
+**4. Do what the user asks**, and tell Android what happens:
+
+```dart
+voip.events.listen((event) async {
+  final call = voip.call(event.callId);
+  switch (event) {
+    case VoipCallAnswered():
+      await connectSound(event.callId);
+      call?.setActive();                  // within 30 seconds
+    case VoipCallAdded(isIncoming: false):
+      await callServer(call!.address);
+      call.setActive();                   // when the other side answers
+    case VoipCallEnded(:final reason):
+      stopSound(event.callId);
+    case VoipMuteChanged(:final isMuted):
+      setMicrophone(on: !isMuted);
+    case VoipCallStateChanged(:final state):
+      pauseSound(state == VoipCallState.onHold);
+    case VoipCallAdded() ||
+        VoipDigitPressed() ||
+        VoipAudioRouteChanged() ||
+        VoipCallRefused():
+      break;
+  }
+});
+
+// The other side hung up:
+voip.call(id)?.end(VoipEndReason.remote);
+```
+
+Good to know:
+
+- Start listening to `events` when the app starts. The user can also call
+  through your account from another phone app. Android then opens your app, and
+  you get the events you missed.
+- To ring while your app is closed, send a push message and call
+  `reportIncomingCall` from its background handler. Do not listen to `events`
+  in that handler. When the user answers, the package opens your app, which
+  then gets the events. If the app does not open and call `setActive` within
+  30 seconds, the call ends.
+- If your app is also the default dialer, the same call is in
+  `telephony.calls`. Use `PhoneCall` for the call screen and `VoipCall` for
+  your side of the connection.
+- Emergency numbers always go through the SIM.
 
 </details>
 
@@ -1140,8 +1331,9 @@ before they switch, or keep another messaging app as the default.
 | Watch for contact, call log and SMS changes | the matching read permission |
 | Open the system contact screens | nothing |
 | USSD codes such as `*100#` | `CALL_PHONE`, Android 8.0+ |
-| Send SMS / search SMS, conversations, MMS (read), new SMS stream | `SEND_SMS` / `READ_SMS` |
-| Become the default SMS app: receive and store SMS, notifications, sms: links, quick replies; delete SMS, mark read | the SMS role and the package's SMS components in the manifest |
+| Send SMS and MMS | `SEND_SMS` |
+| Search SMS, conversations, MMS with pictures, new SMS stream | `READ_SMS` |
+| Become the default SMS app: receive and store SMS and MMS, notifications, sms: links, quick replies; delete SMS, mark read | the SMS role and the package's SMS components in the manifest |
 | Call forwarding and call waiting (through GSM codes) | `CALL_PHONE`, Android 8.0+ |
 | Phone numbers of the SIMs, mobile data and roaming state, eSIM, signal in dBm, nearby cells | `READ_PHONE_NUMBERS`, `READ_PHONE_STATE`, `ACCESS_FINE_LOCATION` for cells |
 | Default dialer and call screening roles | nothing |
@@ -1154,6 +1346,7 @@ before they switch, or keep another messaging app as the default.
 | SIM inserted, removed or swapped events | `READ_PHONE_STATE` |
 | Call screening with block rules | default dialer or call screening role, and the screening service declared |
 | System block list | the app is the default dialer |
+| Show your app's own VoIP calls in the system call screen | the VoIP service declared, and the user turns the account on |
 
 telephony_kit checks permissions but does not request them, because asking
 needs an activity result callback. Request them with a package such as
@@ -1179,7 +1372,7 @@ the ones you use in `android/app/src/main/AndroidManifest.xml`:
 <details>
 <summary><b>🧾 Full AndroidManifest.xml reference</b></summary>
 
-Every manifest entry the package can use (permissions, the dialer service and receiver, the call screening service, the default SMS app components) is in one file, with a comment on what each one is for:
+Every manifest entry the package can use (permissions, the dialer service and receiver, the call screening service, the default SMS app components, the VoIP service) is in one file, with a comment on what each one is for:
 
 **[skills/telephony-kit/references/manifest.md](https://github.com/mohamadElEaswy/telephony_kit/blob/main/skills/telephony-kit/references/manifest.md)**
 
@@ -1216,14 +1409,15 @@ jnigen bindings (lib/src/bindings.g.dart)
         CallNotifications, CallActionReceiver (notification buttons)
         CallActionActivity (answer and open the app from a notification)
         CallBubble (floating call controls over other apps)
-        NetworkMonitor, UssdHelper, SmsHelper
-        CallEventListener, ScreeningListener, NetworkEventListener,
-        ResultListener (implemented in Dart)
+        VoipCalls ◄── TelephonyKitConnectionService (bound by the system)
+        NetworkMonitor, UssdHelper, SmsHelper, MmsHelper
+        CallEventListener, VoipEventListener, ScreeningListener,
+        NetworkEventListener, ResultListener (implemented in Dart)
 ```
 
 Android only talks to services, receivers and abstract callback classes that
 are real Java subclasses, which cannot be generated from Dart. Those are the
-only Java code: the in-call and screening services, the notification button
+only Java code: the in-call, screening and VoIP services, the notification button
 receiver and its invisible activity, the floating call bubble (a window that
 must work while Flutter is not running), and small helpers for callbacks Android only offers as abstract
 classes (USSD, telephony callbacks, SMS results). jnigen generates Dart
@@ -1278,7 +1472,7 @@ your project's `AGENTS.md`.
 [`example/`](https://github.com/mohamadElEaswy/telephony_kit/tree/main/example)
 is a complete dialer: keypad with SIM choice and number formatting, recent
 calls grouped by day, call details with full history, contacts with infinite
-scroll, a messages tab, device and SIM info with USSD, call blocking, the
+scroll, a messages tab with pictures, a VoIP demo, device and SIM info with USSD, call blocking, the
 call bubble, and an in-call screen with every control.
 
 ```sh
