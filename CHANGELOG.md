@@ -20,8 +20,23 @@ Notifications
   "Copy code 123456" button that copies the code (marked sensitive on
   Android 13+) without opening the app. Translate it with
   `smsNotificationLabels` (`SmsNotificationLabels`).
+* New icons for outgoing, held and waiting calls and for MMS. Each kind also
+  has a colour and a badge, because some phones show the app icon in place of
+  the small icon.
+* Missed calls: one notification per number with its own count, grouped.
+  Tapping, swiping away or calling back marks that number as seen, so the
+  count no longer keeps growing. `takeMissedCallRequest()` tells the app to
+  open the call log.
+* `smsNotificationSoundEnabled`: message notifications without sound.
 * `extractOneTimeCode(body)` and `asciiDigits(text)`: the same OTP rules in
   Dart (English and Arabic keywords, Arabic-Indic digits, `123-456`).
+
+Calls
+* When a call that brought the app to the front ends, answered or not, the
+  app goes back behind the previous app or the lock screen. Turn it off with
+  `returnToPreviousAppAfterCall = false`.
+
+* `takeLaunchExtra(name)`: which launcher shortcut opened the app.
 
 Example
 * Conversation bubbles are selectable and offer "Copy code".

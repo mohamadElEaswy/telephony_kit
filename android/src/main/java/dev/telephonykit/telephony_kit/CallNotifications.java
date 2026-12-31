@@ -8,6 +8,7 @@ import android.app.Person;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Build;
+import android.telecom.Call;
 
 /** Incoming and ongoing call notifications shown by {@link CallManager}. */
 final class CallNotifications {
@@ -87,15 +88,27 @@ final class CallNotifications {
 
     Notification.Builder b =
         builder(context, CHANNEL_INCOMING)
-            .setSmallIcon(R.drawable.telephony_kit_ic_call_incoming)
             .setContentTitle(caller)
             .setContentText(waiting ? "Call waiting: answering holds the current call" : "Incoming call")
             .setCategory(Notification.CATEGORY_CALL)
             .setOngoing(true)
             .setContentIntent(content)
             .setFullScreenIntent(fullScreen, true);
+    int icon =
+        waiting
+            ? R.drawable.telephony_kit_ic_call_waiting
+            : R.drawable.telephony_kit_ic_call_incoming;
+    int color =
+        waiting ? R.color.telephony_kit_call_waiting : R.color.telephony_kit_call_incoming;
+    NotificationIcons.apply(context, b, icon, color);
     if (Build.VERSION.SDK_INT >= 31) {
-      Person person = new Person.Builder().setName(caller).setImportant(true).build();
+      // The call style shows the person's icon instead of the large icon.
+      Person person =
+          new Person.Builder()
+              .setName(caller)
+              .setImportant(true)
+              .setIcon(NotificationIcons.badge(context, icon, color))
+              .build();
       b.setStyle(Notification.CallStyle.forIncomingCall(person, decline, answer));
     } else {
       b.setPriority(Notification.PRIORITY_MAX);
@@ -114,14 +127,13 @@ final class CallNotifications {
   }
 
   @SuppressWarnings("deprecation")
-  static void showOngoing(Context context, String callId, String caller, String status, long connectedAt) {
+  static void showOngoing(Context context, String callId, String caller, String status, int state, long connectedAt) {
     NotificationManager nm = context.getSystemService(NotificationManager.class);
     if (nm == null) return;
     ensureChannels(context, nm);
     PendingIntent hangUp = actionIntent(context, CallActionReceiver.ACTION_HANG_UP, callId, 3);
     Notification.Builder b =
         builder(context, CHANNEL_ONGOING)
-            .setSmallIcon(R.drawable.telephony_kit_ic_call_ongoing)
             .setContentTitle(caller)
             .setContentText(status)
             .setCategory(Notification.CATEGORY_CALL)
@@ -132,6 +144,16 @@ final class CallNotifications {
             .addAction(
                 new Notification.Action.Builder(R.drawable.telephony_kit_ic_call_end, "Hang up", hangUp)
                     .build());
+    if (state == Call.STATE_HOLDING) {
+      NotificationIcons.apply(
+          context, b, R.drawable.telephony_kit_ic_call_hold, R.color.telephony_kit_call_hold);
+    } else if (state == Call.STATE_ACTIVE) {
+      NotificationIcons.apply(
+          context, b, R.drawable.telephony_kit_ic_call_ongoing, R.color.telephony_kit_call_ongoing);
+    } else {
+      NotificationIcons.apply(
+          context, b, R.drawable.telephony_kit_ic_call_outgoing, R.color.telephony_kit_call_outgoing);
+    }
     if (connectedAt > 0) {
       b.setWhen(connectedAt).setShowWhen(true).setUsesChronometer(true);
     }

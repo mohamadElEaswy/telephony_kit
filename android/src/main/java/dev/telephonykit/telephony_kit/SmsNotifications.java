@@ -19,8 +19,11 @@ public final class SmsNotifications {
   private SmsNotifications() {}
 
   static final String CHANNEL = "telephony_kit_messages";
+  /** Channels cannot change their sound later, so silent messages have their own. */
+  static final String CHANNEL_SILENT = "telephony_kit_messages_silent";
   private static final String PREFS = "telephony_kit_sms";
   private static final String KEY_ENABLED = "notifications";
+  private static final String KEY_SOUND = "notification_sound";
   private static final int MMS_ID = 0x7e20;
 
   // Labels, replaceable with setLabels for other languages.
@@ -62,6 +65,16 @@ public final class SmsNotifications {
     prefs(context).edit().putBoolean(KEY_ENABLED, enabled).apply();
   }
 
+  /** Whether new message notifications make a sound (default true). */
+  public static boolean isSoundEnabled(Context context) {
+    return prefs(context).getBoolean(KEY_SOUND, true);
+  }
+
+  /** Turns the sound on or off. Without it they still show. */
+  public static void setSoundEnabled(Context context, boolean enabled) {
+    prefs(context).edit().putBoolean(KEY_SOUND, enabled).apply();
+  }
+
   /** Removes the notification for messages from {@code address}. */
   public static void cancel(Context context, String address) {
     NotificationManager nm = context.getSystemService(NotificationManager.class);
@@ -75,7 +88,8 @@ public final class SmsNotifications {
     if (Build.VERSION.SDK_INT >= 23) {
       for (android.service.notification.StatusBarNotification n : nm.getActiveNotifications()) {
         if (n.getNotification() != null
-            && CHANNEL.equals(channelOf(n.getNotification()))) {
+            && (CHANNEL.equals(channelOf(n.getNotification()))
+                || CHANNEL_SILENT.equals(channelOf(n.getNotification())))) {
           nm.cancel(n.getId());
         }
       }
@@ -107,17 +121,28 @@ public final class SmsNotifications {
     if (!isEnabled(context)) return;
     NotificationManager nm = context.getSystemService(NotificationManager.class);
     if (nm == null) return;
+    boolean sound = isSoundEnabled(context);
     if (Build.VERSION.SDK_INT >= 26) {
-      nm.createNotificationChannel(
-          new NotificationChannel(CHANNEL, "Messages", NotificationManager.IMPORTANCE_HIGH));
+      nm.createNotificationChannel(channel(sound));
     }
     Notification.Builder b =
         Build.VERSION.SDK_INT >= 26
-            ? new Notification.Builder(context, CHANNEL)
+            ? new Notification.Builder(context, sound ? CHANNEL : CHANNEL_SILENT)
             : new Notification.Builder(context).setPriority(Notification.PRIORITY_HIGH);
-    b.setSmallIcon(
-            code.isEmpty() ? R.drawable.telephony_kit_ic_message : R.drawable.telephony_kit_ic_message_code)
-        .setContentTitle(title)
+    if (id == MMS_ID) {
+      NotificationIcons.apply(
+          context,
+          b,
+          R.drawable.telephony_kit_ic_message_media,
+          R.color.telephony_kit_message_media);
+    } else if (code.isEmpty()) {
+      NotificationIcons.apply(
+          context, b, R.drawable.telephony_kit_ic_message, R.color.telephony_kit_message);
+    } else {
+      NotificationIcons.apply(
+          context, b, R.drawable.telephony_kit_ic_message_code, R.color.telephony_kit_message_code);
+    }
+    b.setContentTitle(title)
         .setContentText(text)
         .setStyle(new Notification.BigTextStyle().bigText(text))
         .setCategory(Notification.CATEGORY_MESSAGE)
@@ -131,12 +156,29 @@ public final class SmsNotifications {
                   copyIntent(context, id, code))
               .build());
     }
-    if (Build.VERSION.SDK_INT < 26) b.setDefaults(Notification.DEFAULT_ALL);
+    if (Build.VERSION.SDK_INT < 26) {
+      b.setDefaults(
+          sound
+              ? Notification.DEFAULT_ALL
+              : Notification.DEFAULT_LIGHTS);
+    }
     try {
       nm.notify(id, b.build());
     } catch (RuntimeException ignored) {
       // POST_NOTIFICATIONS not granted.
     }
+  }
+
+  @android.annotation.TargetApi(26)
+  private static NotificationChannel channel(boolean sound) {
+    if (sound) {
+      return new NotificationChannel(CHANNEL, "Messages", NotificationManager.IMPORTANCE_HIGH);
+    }
+    NotificationChannel silent =
+        new NotificationChannel(
+            CHANNEL_SILENT, "Messages without sound", NotificationManager.IMPORTANCE_HIGH);
+    silent.setSound(null, null);
+    return silent;
   }
 
   /** Copies {@code code} through {@link CallActionReceiver}, without opening the app. */

@@ -516,9 +516,48 @@ notifications. Declare the receiver inside `<application>`:
 ```
 
 The `MODIFY_PHONE_STATE` permission means only the system phone service can
-trigger it. The notification shows the count and last caller with a Call
-back button. `markMissedCallsRead()` and `clearMissedCallNotification()`
-clear it, and `missedCallNotificationsEnabled = false` turns it off.
+trigger it. Each number gets its own notification with its own count and a
+Call back button, grouped when there are several. Tapping it, swiping it away
+or calling back marks that number's calls as seen (needs `WRITE_CALL_LOG`),
+so its next missed call counts from one.
+
+```dart
+// On start and on resume: a tapped missed call notification.
+if (telephony.takeMissedCallRequest() != null) openCallLog();
+
+// When the user opens the call log:
+telephony.markMissedCallsRead();   // clears all of them
+```
+
+`missedCallNotificationsEnabled = false` turns them off.
+
+### Launcher shortcuts
+
+Give each `<shortcut>` in `res/xml/shortcuts.xml` an intent with an extra,
+and read it without a method channel:
+
+```dart
+// On start and on resume:
+final tab = telephony.takeLaunchExtra('shortcut');   // for example 'recents'
+```
+
+`MainActivity` must keep the newest intent (`setIntent` in `onNewIntent`), as
+for dial links.
+
+### After a call
+
+When an incoming call brings the app to the front, the package moves it back
+behind the previous app (or the lock screen) when the call ends, answered or
+not. An app that was already open stays open. Turn this off with
+`telephony.returnToPreviousAppAfterCall = false`.
+
+### Notification icons
+
+Incoming, waiting, outgoing, ongoing, held and missed calls, messages,
+messages with a code and MMS each have an icon and a colour, also drawn as a
+badge because some phones show the app icon in place of the small one.
+Replace one by adding a drawable or colour with the same name to your app,
+such as `telephony_kit_ic_call_missed` or `telephony_kit_call_missed`.
 
 ### Call waiting
 
@@ -994,7 +1033,8 @@ While your app holds the role, the package:
 
 - stores each incoming SMS in the inbox (unread) and shows a notification
   per sender; turn them off with `smsNotificationsEnabled = false` and use
-  `incomingSms` to show your own;
+  `incomingSms` to show your own, or only mute them with
+  `smsNotificationSoundEnabled = false`;
 - adds a **Copy code** button to notifications of messages with a one-time
   code (OTP), which copies the code without opening the app. The same rules
   are available in Dart as `extractOneTimeCode(body)`, for example for a

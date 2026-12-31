@@ -6,7 +6,8 @@ import android.os.Bundle;
 
 /**
  * An invisible activity behind the Answer button and the body of the call
- * notifications, and behind the Open button of the call bubble.
+ * and missed call notifications, and behind the Open button of the call
+ * bubble.
  *
  * <p>Since Android 12 a notification button that runs a broadcast receiver
  * may not open an activity (the "notification trampoline" rule), so the app
@@ -21,6 +22,7 @@ public class CallActionActivity extends Activity {
   static final String ACTION_SHOW_CALL = "dev.telephonykit.telephony_kit.OPEN_CALL";
   static final String ACTION_END_AND_ANSWER =
       "dev.telephonykit.telephony_kit.OPEN_END_AND_ANSWER";
+  static final String ACTION_OPEN_MISSED = "dev.telephonykit.telephony_kit.OPEN_MISSED";
 
   @Override
   @SuppressWarnings("deprecation")
@@ -34,7 +36,15 @@ public class CallActionActivity extends Activity {
     } else if (ACTION_END_AND_ANSWER.equals(action) && callId != null) {
       CallManager.answerAndEndActive(callId);
     }
-    CallManager.requestCallScreen(this, callId);
+    if (ACTION_OPEN_MISSED.equals(action)) {
+      String number = intent.getStringExtra(CallActionReceiver.EXTRA_NUMBER);
+      MissedCallNotifications.requestOpen(number);
+      MissedCallNotifications.markSeen(this, number);
+      CallReturn.keepOpen();
+      CallManager.openApp(this);
+    } else {
+      CallManager.requestCallScreen(this, callId);
+    }
     finish();
     overridePendingTransition(0, 0);
   }
