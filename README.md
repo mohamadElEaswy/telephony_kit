@@ -65,7 +65,7 @@ throw.
 
 ```yaml
 dependencies:
-  telephony_kit: ^0.8.0
+  telephony_kit: ^0.13.0
 ```
 
 Minimum Android version is API 24 (Android 7.0).

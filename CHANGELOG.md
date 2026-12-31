@@ -36,6 +36,7 @@ Calls
   app goes back behind the previous app or the lock screen. Turn it off with
   `returnToPreviousAppAfterCall = false`.
 
+Launcher shortcuts
 * `takeLaunchExtra(name)`: which launcher shortcut opened the app.
 
 Example
